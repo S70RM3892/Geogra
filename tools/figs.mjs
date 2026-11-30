@@ -160,15 +160,15 @@ export function pie({ slices, title = '', size = 260, caption = '' }) {
 }
 
 // 帯グラフ: rows = [{name:'日本', values:[3,24,73]}], legend = ['農林水産業','P','Q']
-export function bands({ rows, legend, width = 560, caption = '' }) {
+export function bands({ rows, legend, width = 560, caption = '', fills: fillsOpt = null }) {
   const L = 70, R = 44, T = 40, rowH = 34, gap = 14;
   const height = T + rows.length * (rowH + gap) + 30;
-  const fills = ['#333', '#999', '#fff'];
+  const fills = fillsOpt || ['#333', '#999', '#fff'];
   const w = width - L - R;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
   s += `<rect width="${width}" height="${height}" fill="#fff"/>`;
   legend.forEach((lg, i) => {
-    const x = L + i * 150;
+    const x = L + i * Math.min(150, (width - L) / legend.length);
     s += `<rect x="${x}" y="12" width="16" height="12" fill="${fills[i]}" stroke="#000"/>`;
     s += `<text x="${x + 22}" y="23" font-size="13" ${FONT}>${esc(lg)}</text>`;
   });
