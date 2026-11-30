@@ -28,7 +28,7 @@ def fetch(url, cache):
     raise RuntimeError(url)
 
 def mosaic(layer, z, w, s, e, n, base='https://cyberjapandata.gsi.go.jp/xyz'):
-    ext = 'jpg' if layer in ('seamlessphoto',) else 'png'
+    ext = 'jpg' if layer in ('seamlessphoto', 'gazo1', 'gazo2', 'gazo3', 'gazo4') else 'png'
     x0, y0 = deg2num(w, n, z)
     x1, y1 = deg2num(e, s, z)
     tx0, ty0, tx1, ty1 = int(x0), int(y0), int(x1), int(y1)
