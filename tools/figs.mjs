@@ -1,0 +1,135 @@
+// 共通テスト風の図（白黒の地図・グラフ）をSVG文字列で作る
+import { readFileSync } from 'node:fs';
+import { feature, mesh } from 'topojson-client';
+import { geoPath, geoGraticule10, geoMercator } from 'd3-geo';
+import { geoRobinson } from 'd3-geo-projection';
+
+const here = new URL('.', import.meta.url).pathname;
+const topo50 = JSON.parse(readFileSync(here + 'node_modules/world-atlas/countries-50m.json'));
+const topo110 = JSON.parse(readFileSync(here + 'node_modules/world-atlas/countries-110m.json'));
+
+const FONT = `font-family="'Hiragino Mincho ProN','Yu Mincho','IPAMincho',serif"`;
+let clipSeq = 0;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function label(x, y, text, { size = 15, anchor = 'middle', box = true } = {}) {
+  const w = text.length * size * 0.75 + 6;
+  const h = size + 4;
+  const rect = box
+    ? `<rect x="${x - (anchor === 'middle' ? w / 2 : 0)}" y="${y - h + 4}" width="${w}" height="${h}" fill="#fff" stroke="none" opacity="0.85"/>`
+    : '';
+  return `${rect}<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" ${FONT} font-weight="bold">${esc(text)}</text>`;
+}
+
+// 地図: shaded = [{id:'356', fill:'#555', label:'B', at:[lon,lat]}], points = [{lon,lat,label,dx,dy}]
+export function map({
+  width = 640, height = 340, projection = 'robinson', extent = null, rotate = [-10, 0],
+  shaded = [], points = [], graticule = false, detail = 110, caption = '', marker = 'dot',
+}) {
+  const topo = detail === 50 ? topo50 : topo110;
+  const countries = feature(topo, topo.objects.countries);
+  const borders = mesh(topo, topo.objects.countries, (a, b) => a !== b);
+  let proj = projection === 'mercator' ? geoMercator() : geoRobinson().rotate(rotate);
+  if (extent) {
+    // extent: [[lonW, latS], [lonE, latN]]
+    const [[w, s], [e, n]] = extent;
+    const box = { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] };
+    proj = proj.fitExtent([[4, 4], [width - 4, height - 4]], { type: 'MultiPoint', coordinates: [[w, s], [e, n], [w, n], [e, s]] });
+    void box;
+  } else {
+    proj = proj.fitExtent([[4, 4], [width - 4, height - 4]], { type: 'Sphere' });
+  }
+  const path = geoPath(proj);
+  const fillOf = new Map(shaded.map((s) => [s.id, s.fill || '#666']));
+  const cid = 'clip' + (++clipSeq);
+  let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+  out += `<defs><clipPath id="${cid}"><rect width="${width}" height="${height}"/></clipPath></defs><g clip-path="url(#${cid})">`;
+  out += `<rect width="${width}" height="${height}" fill="#fff"/>`;
+  if (!extent) out += `<path d="${path({ type: 'Sphere' })}" fill="#fff" stroke="#000" stroke-width="1"/>`;
+  if (graticule) out += `<path d="${path(geoGraticule10())}" fill="none" stroke="#bbb" stroke-width="0.4"/>`;
+  for (const f of countries.features) {
+    const fill = fillOf.get(f.id) || '#e6e6e6';
+    out += `<path d="${path(f)}" fill="${fill}" stroke="none"/>`;
+  }
+  out += `<path d="${path(borders)}" fill="none" stroke="#777" stroke-width="0.4"/>`;
+  for (const s of shaded) {
+    if (!s.label) continue;
+    const [x, y] = proj(s.at);
+    out += label(x, y, s.label, { size: 16 });
+  }
+  for (const p of points) {
+    const [x, y] = proj([p.lon, p.lat]);
+    out += marker === 'dot'
+      ? `<circle cx="${x}" cy="${y}" r="4.5" fill="#000" stroke="#fff" stroke-width="1.2"/>`
+      : `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" fill="#000"/>`;
+    out += label(x + (p.dx ?? 0), y + (p.dy ?? -9), p.label, { size: 16 });
+  }
+  out += `<rect width="${width}" height="${height}" fill="none" stroke="#000" stroke-width="1"/>`;
+  out += `</g></svg>`;
+  return wrapFig(out, caption);
+}
+
+// 人口ピラミッド: male/female は 0-4歳から85歳以上までの割合（%、18階級）
+export function pyramid({ male, female, title, width = 230, height = 270, max = 12 }) {
+  const ages = male.length;
+  const top = 28, bottom = 34, mid = width / 2, gap = 16;
+  const barH = (height - top - bottom) / ages;
+  const scale = (mid - gap - 10) / max;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+  s += `<rect width="${width}" height="${height}" fill="#fff"/>`;
+  s += `<text x="${mid}" y="18" font-size="15" text-anchor="middle" ${FONT} font-weight="bold">${esc(title)}</text>`;
+  s += `<text x="${mid - gap - 4}" y="${top + 10}" font-size="10" text-anchor="end" ${FONT}>男</text>`;
+  s += `<text x="${mid + gap + 4}" y="${top + 10}" font-size="10" text-anchor="start" ${FONT}>女</text>`;
+  for (let i = 0; i < ages; i++) {
+    const y = height - bottom - (i + 1) * barH;
+    const wm = male[i] * scale, wf = female[i] * scale;
+    s += `<rect x="${mid - gap / 2 - wm}" y="${y}" width="${wm}" height="${barH - 0.6}" fill="#444"/>`;
+    s += `<rect x="${mid + gap / 2}" y="${y}" width="${wf}" height="${barH - 0.6}" fill="#999"/>`;
+    if (i % 4 === 0) s += `<text x="${mid}" y="${y + barH - 2}" font-size="8" text-anchor="middle" ${FONT}>${i * 5}</text>`;
+  }
+  const yAxis = height - bottom;
+  s += `<line x1="8" y1="${yAxis}" x2="${width - 8}" y2="${yAxis}" stroke="#000" stroke-width="0.8"/>`;
+  for (const v of [0, max / 2, max]) {
+    for (const dir of [-1, 1]) {
+      const x = mid + dir * (gap / 2 + v * scale);
+      s += `<line x1="${x}" y1="${yAxis}" x2="${x}" y2="${yAxis + 4}" stroke="#000"/>`;
+      s += `<text x="${x}" y="${yAxis + 15}" font-size="9" text-anchor="middle" ${FONT}>${v}</text>`;
+    }
+  }
+  s += `<text x="${mid}" y="${height - 4}" font-size="9" text-anchor="middle" ${FONT}>（%）</text>`;
+  s += `</svg>`;
+  return s;
+}
+
+// 折れ線グラフ: series = [{name:'ア', values:[...], dash:''}], xs = [1960, ...]
+export function lineChart({ xs, series, yMax = 100, yStep = 20, yLabel = '', width = 520, height = 300, caption = '' }) {
+  const L = 52, R = 50, T = 24, B = 40;
+  const x = (v) => L + ((v - xs[0]) / (xs[xs.length - 1] - xs[0])) * (width - L - R);
+  const y = (v) => height - B - (v / yMax) * (height - T - B);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+  s += `<rect width="${width}" height="${height}" fill="#fff"/>`;
+  for (let v = 0; v <= yMax; v += yStep) {
+    s += `<line x1="${L}" y1="${y(v)}" x2="${width - R}" y2="${y(v)}" stroke="${v === 0 ? '#000' : '#ccc'}" stroke-width="${v === 0 ? 1 : 0.6}"/>`;
+    s += `<text x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" ${FONT}>${v}</text>`;
+  }
+  s += `<line x1="${L}" y1="${y(0)}" x2="${L}" y2="${y(yMax)}" stroke="#000"/>`;
+  s += `<text x="${L - 6}" y="${T - 8}" font-size="11" text-anchor="end" ${FONT}>${esc(yLabel)}</text>`;
+  for (const v of xs) {
+    if (v % 10 !== 0) continue;
+    s += `<line x1="${x(v)}" y1="${y(0)}" x2="${x(v)}" y2="${y(0) + 4}" stroke="#000"/>`;
+    s += `<text x="${x(v)}" y="${y(0) + 18}" font-size="11" text-anchor="middle" ${FONT}>${v}</text>`;
+  }
+  s += `<text x="${width - R + 8}" y="${y(0) + 18}" font-size="11" ${FONT}>（年）</text>`;
+  for (const ser of series) {
+    const pts = xs.map((v, i) => `${x(v)},${y(ser.values[i])}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="${ser.dash || ''}"/>`;
+    const last = ser.values[ser.values.length - 1];
+    s += label(width - R + 14, y(last) + 5 + (ser.labelDy || 0), ser.name, { size: 15, anchor: 'start', box: false });
+  }
+  s += `</svg>`;
+  return wrapFig(s, caption);
+}
+
+function wrapFig(svg, caption) {
+  return caption ? `<figure>${svg}<figcaption>${esc(caption)}</figcaption></figure>` : svg;
+}
