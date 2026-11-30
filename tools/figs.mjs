@@ -192,3 +192,33 @@ export function bands({ rows, legend, width = 560, caption = '' }) {
   s += `<text x="${L + w}" y="${yb + 13}" font-size="10" text-anchor="start" ${FONT} dx="6">（%）</text>`;
   return wrapFig(s + `</svg>`, caption);
 }
+
+// 雨温図: temp[12]（℃）, prec[12]（mm）
+export function climograph({ temp, prec, title = '', width = 360, height = 280, tMin = -10, tMax = 30, pMax = 400 }) {
+  const L = 44, R = 46, T = 30, B = 34;
+  const w = width - L - R, h = height - T - B;
+  const xm = (i) => L + (i + 0.5) * (w / 12);
+  const yt = (v) => T + h - ((v - tMin) / (tMax - tMin)) * h;
+  const yp = (v) => T + h - (v / pMax) * h;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+  s += `<rect width="${width}" height="${height}" fill="#fff"/>`;
+  if (title) s += `<text x="${width / 2}" y="18" font-size="15" text-anchor="middle" ${FONT} font-weight="bold">${esc(title)}</text>`;
+  for (let v = tMin; v <= tMax; v += 10) {
+    s += `<line x1="${L}" y1="${yt(v)}" x2="${L + w}" y2="${yt(v)}" stroke="#ccc" stroke-width="0.6"/>`;
+    s += `<text x="${L - 5}" y="${yt(v) + 4}" font-size="10" text-anchor="end" ${FONT}>${v}</text>`;
+    const pv = ((v - tMin) / (tMax - tMin)) * pMax;
+    s += `<text x="${L + w + 5}" y="${yt(v) + 4}" font-size="10" ${FONT}>${Math.round(pv)}</text>`;
+  }
+  s += `<text x="${L - 5}" y="${T - 8}" font-size="10" text-anchor="end" ${FONT}>（℃）</text>`;
+  s += `<text x="${L + w + 5}" y="${T - 8}" font-size="10" ${FONT}>（mm）</text>`;
+  prec.forEach((p, i) => {
+    const bw = (w / 12) * 0.6;
+    s += `<rect x="${xm(i) - bw / 2}" y="${yp(p)}" width="${bw}" height="${T + h - yp(p)}" fill="#999" stroke="#000" stroke-width="0.6"/>`;
+  });
+  s += `<polyline points="${temp.map((t, i) => `${xm(i)},${yt(t)}`).join(' ')}" fill="none" stroke="#000" stroke-width="2"/>`;
+  temp.forEach((t, i) => { s += `<circle cx="${xm(i)}" cy="${yt(t)}" r="2.5" fill="#000"/>`; });
+  s += `<rect x="${L}" y="${T}" width="${w}" height="${h}" fill="none" stroke="#000"/>`;
+  for (let i = 0; i < 12; i++) s += `<text x="${xm(i)}" y="${T + h + 14}" font-size="10" text-anchor="middle" ${FONT}>${i + 1}</text>`;
+  s += `<text x="${L + w}" y="${T + h + 28}" font-size="10" text-anchor="end" ${FONT}>（月）</text>`;
+  return s + `</svg>`;
+}
