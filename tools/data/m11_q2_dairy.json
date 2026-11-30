@@ -1,0 +1,328 @@
+{
+ "source": "農林水産省「畜産統計」乳用牛飼養戸数・頭数累年統計 北海道 e-Stat statInfId=000040414814（公開2026-02-27）。各年2月1日現在。令和2年以降は牛個体識別全国データベース等による加工統計。",
+ "1960": {
+  "farms": 63690,
+  "head": 182810,
+  "head_per_farm": 2.9
+ },
+ "1961": {
+  "farms": 60900,
+  "head": 201490,
+  "head_per_farm": 3.3
+ },
+ "1962": {
+  "farms": 59550,
+  "head": 218740,
+  "head_per_farm": 3.7
+ },
+ "1963": {
+  "farms": 54900,
+  "head": 249180,
+  "head_per_farm": 4.5
+ },
+ "1964": {
+  "farms": 51610,
+  "head": 282320,
+  "head_per_farm": 5.5
+ },
+ "1965": {
+  "farms": 49630,
+  "head": 317690,
+  "head_per_farm": 6.4
+ },
+ "1966": {
+  "farms": 46080,
+  "head": 321710,
+  "head_per_farm": 7
+ },
+ "1967": {
+  "farms": 43300,
+  "head": 339400,
+  "head_per_farm": 7.8
+ },
+ "1968": {
+  "farms": 41110,
+  "head": 374400,
+  "head_per_farm": 9.1
+ },
+ "1969": {
+  "farms": 40970,
+  "head": 435340,
+  "head_per_farm": 10.7
+ },
+ "1970": {
+  "farms": 39290,
+  "head": 489200,
+  "head_per_farm": 12.5
+ },
+ "1971": {
+  "farms": 36480,
+  "head": 520200,
+  "head_per_farm": 14.3
+ },
+ "1972": {
+  "farms": 33930,
+  "head": 550200,
+  "head_per_farm": 16.2
+ },
+ "1973": {
+  "farms": 32070,
+  "head": 567900,
+  "head_per_farm": 17.7
+ },
+ "1974": {
+  "farms": 29050,
+  "head": 577000,
+  "head_per_farm": 19.9
+ },
+ "1975": {
+  "farms": 27380,
+  "head": 614800,
+  "head_per_farm": 22.5
+ },
+ "1976": {
+  "farms": 25200,
+  "head": 623800,
+  "head_per_farm": 24.7
+ },
+ "1977": {
+  "farms": 23600,
+  "head": 656700,
+  "head_per_farm": 27.8
+ },
+ "1978": {
+  "farms": 22900,
+  "head": 694300,
+  "head_per_farm": 30.4
+ },
+ "1979": {
+  "farms": 22200,
+  "head": 727300,
+  "head_per_farm": 32.8
+ },
+ "1981": {
+  "farms": 20200,
+  "head": 771000,
+  "head_per_farm": 38.2
+ },
+ "1982": {
+  "farms": 19400,
+  "head": 779200,
+  "head_per_farm": 40.2
+ },
+ "1983": {
+  "farms": 18500,
+  "head": 785400,
+  "head_per_farm": 42.5
+ },
+ "1984": {
+  "farms": 17900,
+  "head": 794800,
+  "head_per_farm": 44.4
+ },
+ "1985": {
+  "farms": 17400,
+  "head": 807800,
+  "head_per_farm": 46.4
+ },
+ "1986": {
+  "farms": 16800,
+  "head": 816200,
+  "head_per_farm": 48.6
+ },
+ "1987": {
+  "farms": 16300,
+  "head": 808200,
+  "head_per_farm": 49.6
+ },
+ "1988": {
+  "farms": 15700,
+  "head": 804300,
+  "head_per_farm": 51.2
+ },
+ "1989": {
+  "farms": 15400,
+  "head": 819300,
+  "head_per_farm": 53.2
+ },
+ "1990": {
+  "farms": 15000,
+  "head": 847400,
+  "head_per_farm": 56.5
+ },
+ "1991": {
+  "farms": 14600,
+  "head": 870300,
+  "head_per_farm": 59.6
+ },
+ "1992": {
+  "farms": 13900,
+  "head": 908100,
+  "head_per_farm": 65.3
+ },
+ "1993": {
+  "farms": 13300,
+  "head": 927200,
+  "head_per_farm": 69.7
+ },
+ "1994": {
+  "farms": 12600,
+  "head": 912500,
+  "head_per_farm": 72.4
+ },
+ "1995": {
+  "farms": 11900,
+  "head": 882900,
+  "head_per_farm": 74.2
+ },
+ "1996": {
+  "farms": 11400,
+  "head": 887700,
+  "head_per_farm": 77.9
+ },
+ "1997": {
+  "farms": 11000,
+  "head": 889100,
+  "head_per_farm": 80.8
+ },
+ "1998": {
+  "farms": 10600,
+  "head": 882400,
+  "head_per_farm": 83.2
+ },
+ "1999": {
+  "farms": 10300,
+  "head": 878200,
+  "head_per_farm": 85.3
+ },
+ "2000": {
+  "farms": 9950,
+  "head": 866900,
+  "head_per_farm": 87.1
+ },
+ "2001": {
+  "farms": 9640,
+  "head": 853700,
+  "head_per_farm": 88.6
+ },
+ "2002": {
+  "farms": 9400,
+  "head": 860000,
+  "head_per_farm": 91.5
+ },
+ "2003": {
+  "farms": 9200,
+  "head": 863500,
+  "head_per_farm": 93.9
+ },
+ "2004": {
+  "farms": 9030,
+  "head": 863700,
+  "head_per_farm": 95.6
+ },
+ "2005": {
+  "farms": 8830,
+  "head": 857500,
+  "head_per_farm": 97.1
+ },
+ "2006": {
+  "farms": 8590,
+  "head": 856100,
+  "head_per_farm": 99.7
+ },
+ "2007": {
+  "farms": 8310,
+  "head": 836000,
+  "head_per_farm": 100.6
+ },
+ "2008": {
+  "farms": 8090,
+  "head": 819400,
+  "head_per_farm": 101.3
+ },
+ "2009": {
+  "farms": 7860,
+  "head": 823200,
+  "head_per_farm": 104.7
+ },
+ "2010": {
+  "farms": 7690,
+  "head": 826800,
+  "head_per_farm": 107.5
+ },
+ "2011": {
+  "farms": 7500,
+  "head": 827900,
+  "head_per_farm": 110.4
+ },
+ "2012": {
+  "farms": 7270,
+  "head": 821900,
+  "head_per_farm": 113.1
+ },
+ "2013": {
+  "farms": 7130,
+  "head": 806800,
+  "head_per_farm": 113.2
+ },
+ "2014": {
+  "farms": 6900,
+  "head": 795400,
+  "head_per_farm": 115.3
+ },
+ "2015": {
+  "farms": 6680,
+  "head": 792400,
+  "head_per_farm": 118.6
+ },
+ "2016": {
+  "farms": 6490,
+  "head": 785700,
+  "head_per_farm": 121.1
+ },
+ "2017": {
+  "farms": 6310,
+  "head": 779400,
+  "head_per_farm": 123.5
+ },
+ "2018": {
+  "farms": 6140,
+  "head": 790900,
+  "head_per_farm": 128.8
+ },
+ "2019": {
+  "farms": 5990,
+  "head": 804500,
+  "head_per_farm": 134.3
+ },
+ "2020": {
+  "farms": 5840,
+  "head": 820900,
+  "head_per_farm": 140.6
+ },
+ "2021": {
+  "farms": 5710,
+  "head": 829900,
+  "head_per_farm": 145.3
+ },
+ "2022": {
+  "farms": 5560,
+  "head": 846100,
+  "head_per_farm": 152.2
+ },
+ "2023": {
+  "farms": 5380,
+  "head": 842700,
+  "head_per_farm": 156.6
+ },
+ "2024": {
+  "farms": 5170,
+  "head": 821500,
+  "head_per_farm": 158.9
+ },
+ "2025": {
+  "farms": 4970,
+  "head": 816800,
+  "head_per_farm": 164.3
+ }
+}

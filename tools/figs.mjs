@@ -1,12 +1,14 @@
 // 共通テスト風の図（白黒の地図・グラフ）をSVG文字列で作る
 import { readFileSync } from 'node:fs';
 import { feature, mesh } from 'topojson-client';
-import { geoPath, geoGraticule10, geoMercator } from 'd3-geo';
+import { geoPath, geoGraticule10, geoMercator, geoBounds, geoArea } from 'd3-geo';
 import { geoRobinson } from 'd3-geo-projection';
 
 const here = new URL('.', import.meta.url).pathname;
 const topo50 = JSON.parse(readFileSync(here + 'node_modules/world-atlas/countries-50m.json'));
 const topo110 = JSON.parse(readFileSync(here + 'node_modules/world-atlas/countries-110m.json'));
+let topo10 = null; // 島の小さい地図用（detail: 10）。重いので使うときだけ読む
+const getTopo10 = () => (topo10 ??= JSON.parse(readFileSync(here + 'node_modules/world-atlas/countries-10m.json')));
 
 const FONT = `font-family="'Hiragino Mincho ProN','Yu Mincho','IPAMincho',serif"`;
 let clipSeq = 0;
@@ -26,9 +28,27 @@ export function map({
   width = 640, height = 340, projection = 'robinson', extent = null, rotate = [-10, 0],
   shaded = [], points = [], graticule = false, detail = 110, caption = '', marker = 'dot', lines = [],
 }) {
-  const topo = detail === 50 ? topo50 : topo110;
-  const countries = feature(topo, topo.objects.countries);
-  const borders = mesh(topo, topo.objects.countries, (a, b) => a !== b);
+  const topo = detail === 10 ? getTopo10() : detail === 50 ? topo50 : topo110;
+  let countries = feature(topo, topo.objects.countries);
+  let borders;
+  if (detail === 10 && extent) {
+    // 10mは重いので、表示範囲（少し広げる）に掛かる国だけを描く
+    const [[w0, s0], [e0, n0]] = extent;
+    const hit = (f) => { const [[a, b], [c, d]] = geoBounds(f); return !(c < w0 - 2 || a > e0 + 2 || d < s0 - 2 || b > n0 + 2) || c < a; };
+    // 球面上で向きが逆の多角形（面積が半球より大きい）は、輪の向きを反転して直す
+    const fix = (f) => {
+      if (geoArea(f) <= 2 * Math.PI) return f;
+      const rev = (poly) => poly.map((ring) => ring.slice().reverse());
+      const g = f.geometry.type === 'Polygon' ? { type: 'Polygon', coordinates: rev(f.geometry.coordinates) }
+        : { type: 'MultiPolygon', coordinates: f.geometry.coordinates.map(rev) };
+      return { ...f, geometry: g };
+    };
+    const ids = new Set(countries.features.filter((f) => geoArea(f) <= 2 * Math.PI && hit(f)).map((f) => f.id));
+    countries = { ...countries, features: countries.features.filter((f) => ids.has(f.id)).map(fix) };
+    borders = mesh(topo, topo.objects.countries, (a, b) => a !== b && (ids.has(a.id) || ids.has(b.id)));
+  } else {
+    borders = mesh(topo, topo.objects.countries, (a, b) => a !== b);
+  }
   let proj = projection === 'mercator' ? geoMercator() : geoRobinson().rotate(rotate);
   if (extent) {
     // extent: [[lonW, latS], [lonE, latN]]
@@ -39,7 +59,8 @@ export function map({
   } else {
     proj = proj.fitExtent([[4, 4], [width - 4, height - 4]], { type: 'Sphere' });
   }
-  const path = geoPath(proj);
+  if (detail === 10 && extent) proj = proj.clipExtent([[-2, -2], [width + 2, height + 2]]); // 表示範囲の外を捨てて軽くする
+  const path = detail === 10 ? geoPath(proj).digits(1) : geoPath(proj);
   const fillOf = new Map(shaded.map((s) => [s.id, s.fill || '#666']));
   const cid = 'clip' + (++clipSeq);
   let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;

@@ -1,0 +1,107 @@
+{
+ "source": "照合用。農林水産省「市町村別農業産出額（推計）」e-Stat 北海道の表: 2022年 statInfId=000040156236、2023年 statInfId=000040260543、2024年 statInfId=000040477278（いずれも2026-11-30に取得）。単位1,000万円。畜産統計 乳用牛飼養戸数・頭数累年統計 北海道（statInfId=000040414814）の2019年（旧・新）の行。",
+ "municipal": {
+  "帯広市": {
+   "2022": {
+    "total": 2647,
+    "kousaku": 1869,
+    "chikusan": 778,
+    "nikugyu": 264,
+    "nyugyu": 465
+   },
+   "2023": {
+    "total": 2920,
+    "kousaku": 2112,
+    "chikusan": 808,
+    "nikugyu": 275,
+    "nyugyu": 479
+   },
+   "2024": {
+    "total": 3031,
+    "kousaku": 2038,
+    "chikusan": 993,
+    "nikugyu": 311,
+    "nyugyu": 615
+   }
+  },
+  "士幌町": {
+   "2022": {
+    "total": 2763,
+    "kousaku": 701,
+    "chikusan": 2062,
+    "nikugyu": 951,
+    "nyugyu": 1074
+   },
+   "2023": {
+    "total": 2908,
+    "kousaku": 768,
+    "chikusan": 2141,
+    "nikugyu": 1003,
+    "nyugyu": 1099
+   },
+   "2024": {
+    "total": 3473,
+    "kousaku": 860,
+    "chikusan": 2614,
+    "nikugyu": 1353,
+    "nyugyu": 1254
+   }
+  },
+  "更別村": {
+   "2022": {
+    "total": 1028,
+    "kousaku": 699,
+    "chikusan": 329,
+    "nikugyu": 52,
+    "nyugyu": 272
+   },
+   "2023": {
+    "total": 1083,
+    "kousaku": 751,
+    "chikusan": 332,
+    "nikugyu": 49,
+    "nyugyu": 277
+   },
+   "2024": {
+    "total": 1252,
+    "kousaku": 905,
+    "chikusan": 347,
+    "nikugyu": 42,
+    "nyugyu": 297
+   }
+  },
+  "大樹町": {
+   "2022": {
+    "total": 1629,
+    "kousaku": 152,
+    "chikusan": 1478,
+    "nikugyu": 122,
+    "nyugyu": 1351
+   },
+   "2023": {
+    "total": 1668,
+    "kousaku": 162,
+    "chikusan": 1506,
+    "nikugyu": 118,
+    "nyugyu": 1384
+   },
+   "2024": {
+    "total": 2069,
+    "kousaku": 205,
+    "chikusan": 1864,
+    "nikugyu": 120,
+    "nyugyu": 1648
+   }
+  }
+ },
+ "dairy_2019": {
+  "平.31(2019)（旧）": {
+   "farms": 5970,
+   "head": 801000
+  },
+  "平.31(2019)（新）": {
+   "farms": 5990,
+   "head": 804500
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "source": {
+  "terrarium": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+  "zoom": 8,
+  "borders": "Natural Earth 1:10m (world-atlas@2)",
+  "retrieved": "2026-11-30"
+ },
+ "extent": [
+  97.0,
+  5.4,
+  106.0,
+  20.8
+ ],
+ "image_px": [
+  680,
+  1199
+ ],
+ "native_px": [
+  1638,
+  2888
+ ],
+ "bands_m": [
+  [
+   -1000000000.0,
+   5
+  ],
+  [
+   5,
+   100
+  ],
+  [
+   100,
+   200
+  ],
+  [
+   200,
+   500
+  ],
+  [
+   500,
+   1000000000.0
+  ]
+ ],
+ "gray": [
+  0,
+  236,
+  200,
+  150,
+  95
+ ],
+ "tha_shares": [
+  2.56,
+  24.83,
+  28.39,
+  25.77,
+  18.46
+ ],
+ "lt5_share_in_lower_chao_phraya_box": 58.2,
+ "lt5_share_in_northeast_box": 0.07,
+ "northeast_box_shares": [
+  0.01,
+  0.87,
+  63.75,
+  30.87,
+  4.5
+ ],
+ "samples": {
+  "バンコク": {
+   "center_m": 10.0,
+   "median_5x5_m": 8.0
+  },
+  "アユタヤ": {
+   "center_m": 7.0,
+   "median_5x5_m": 8.0
+  },
+  "サムットプラカーン": {
+   "center_m": 6.0,
+   "median_5x5_m": 5.0
+  },
+  "ナコンサワン": {
+   "center_m": 35.0,
+   "median_5x5_m": 31.0
+  },
+  "コンケン": {
+   "center_m": 155.0,
+   "median_5x5_m": 160.0
+  },
+  "ナコーンラーチャシーマー": {
+   "center_m": 189.0,
+   "median_5x5_m": 185.0
+  },
+  "ウボンラーチャターニー": {
+   "center_m": 128.0,
+   "median_5x5_m": 127.0
+  },
+  "ノーンカーイ": {
+   "center_m": 164.0,
+   "median_5x5_m": 166.0
+  },
+  "チェンマイ": {
+   "center_m": 317.0,
+   "median_5x5_m": 316.0
+  },
+  "ハートヤイ": {
+   "center_m": 15.0,
+   "median_5x5_m": 12.0
+  }
+ }
+}

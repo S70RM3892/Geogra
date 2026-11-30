@@ -1,0 +1,5 @@
+{"source": "AWS Terrain Tiles terrarium z11 (https://elevation-tiles-prod.s3.amazonaws.com/terrarium/11/{x}/{y}.png), retrieved 2026-11-30",
+ "method": "line M(14.1E,12.5N)-N(19.4E,20.3N), sampled every 0.5 km, single pixel, no smoothing (check for Q5 option 2)",
+ "segments_km": {"50-100 (Lake Chad)": {"min": 279.7, "max": 286.0},
+                 "100-500 (ridge between lake and low)": {"min": 245.0, "max": 375.0, "max_at_km": 263.0},
+                 "500-680 (NE low, Bodele west)": {"min": 173.0, "max": 253.0}}}

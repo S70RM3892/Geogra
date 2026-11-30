@@ -18,6 +18,10 @@ for p in parts:
             extra_styles.append(st)
     m = re.search(r'<main>(.*)</main>', html, flags=re.S)
     body = m.group(1) if m else re.search(r'<body>(.*)</body>', html, flags=re.S).group(1)
+    # 図の内部ID（clipPath・pattern・marker など）が大問どうしで重ならないよう、大問ごとに接頭辞を付ける
+    pre = f'd{len(bodies) + 1}-'
+    for v in set(re.findall(r'\sid="([^"]+)"', body)):
+        body = body.replace(f' id="{v}"', f' id="{pre}{v}"').replace(f'url(#{v})', f'url(#{pre}{v})').replace(f'href="#{v}"', f'href="#{pre}{v}"')
     body = re.sub(r'<h1>', '<h2 class="dai">', body, count=1)
     body = re.sub(r'</h1>', '</h2>', body, count=1)
     bodies.append(f'<div class="daimon">{body}</div>')
