@@ -101,14 +101,17 @@ ol.opts li{margin:6px 0;padding-left:1.6em;text-indent:-1.6em}
 <p class="lead">人口と都市に関する次の問い（問1〜6）に答えよ。</p>
 
 <section>
-<p><span class="q">問1</span>　次の図1中のA〜Dは、ブラジル・インド・中国・インドネシアのいずれかの国を示したものである。下の表1は、A〜Dのいずれかの国について、人口に関する指標を示したものである。表1に該当する国として最も適当なものを、図1中のA〜Dのうちから一つ選べ。<span class="mark">1</span></p>
+<p><span class="q">問1</span>　次の図1中のA〜Dは、人口の多いアジアと南アメリカの4か国を示したものであり、下の表1中のア〜エは、A〜Dのいずれかの国の人口に関する指標である。図1中のBに該当するものを、表1中のア〜エのうちから一つ選べ。<span class="mark">1</span></p>
 <p class="figtitle">図1</p>
 ${fig1}
 <p class="figtitle">表1</p>
-<table><tr><th>合計特殊出生率</th><th>65歳以上人口の割合</th><th>都市人口率</th></tr>
-<tr><td>約2.0</td><td>約7%</td><td>約36%</td></tr></table>
-<p class="src">統計年次は2020年代前半。World Bank資料などにより作成。数値は概数。</p>
-<ol class="opts"><li>①　A</li><li>②　B</li><li>③　C</li><li>④　D</li></ol>
+<table><tr><th></th><th>総人口</th><th>65歳以上人口の割合</th><th>都市人口率</th></tr>
+<tr><th>ア</th><td>約14.1億人</td><td>約14%</td><td>約65%</td></tr>
+<tr><th>イ</th><td>約2.2億人</td><td>約10%</td><td>約88%</td></tr>
+<tr><th>ウ</th><td>約14.4億人</td><td>約7%</td><td>約36%</td></tr>
+<tr><th>エ</th><td>約2.8億人</td><td>約7%</td><td>約58%</td></tr></table>
+<p class="src">統計年次は2023年ごろ。World Bank資料により作成。数値は概数。</p>
+<ol class="opts"><li>①　ア</li><li>②　イ</li><li>③　ウ</li><li>④　エ</li></ol>
 </section>
 
 <section>
