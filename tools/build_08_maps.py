@@ -24,7 +24,7 @@ def scalebar(d, x, y, px, text):
     d.text((x + px - 12, y - 28), text, font=FS, fill='black')
 
 MPP = 156543.03 * np.cos(np.radians(35.645)) / 2 ** 15 / SC
-PTS1 = {'A': (300, 130), 'B': (480, 227), 'C': (440, 400), 'D': (740, 500)}  # 縮小後の座標
+PTS1 = {'A': (300, 130), 'B': (480, 227), 'C': (440, 400), 'D': (690, 525)}  # 縮小後の座標
 
 def finish(im, pts, title=None):
     d = ImageDraw.Draw(im)
@@ -85,11 +85,13 @@ for yy in range(Hh):
             real[yy, xx] = min(cols, key=lambda cc: (cc[0][0] - r) ** 2 + (cc[0][1] - gg) ** 2 + (cc[0][2] - b) ** 2)[1]
 land = ~water
 yy, xx = np.mgrid[0:Hh, 0:Ww]
+yy, xx = np.mgrid[0:Hh, 0:Ww]
 # 作り物1: 標高が高いところほど深い（実際と逆の関係）
 fake1 = np.where(h >= 3, 2, np.where(h >= 1.5, 1, 0))
-# 作り物2: 実際の想定を東西に反転したもの（模様は同じで分布が違う）
-fake2 = real[:, ::-1].copy()
-fake2[land & (fake2 < 0)] = 1
+# 作り物2: 実際の想定の模様を残したまま、海に近いほど深くなるようにずらしたもの
+t1 = (xx / Ww + yy / Hh) / 2
+fake2 = np.where(real >= 0, real, 1) + np.where(t1 > 0.6, 1, 0) - np.where(t1 < 0.4, 1, 0)
+fake2 = np.clip(fake2, 0, 2)
 fills3 = [215, 140, 60]
 def cls3(arr, mask):
     c = np.full(h.shape, 255, np.uint8)
@@ -100,5 +102,5 @@ labs3 = ['0.5m未満', '0.5〜3m', '3m以上']
 variants = {'real': cls3(real, land & (real >= 0)), 'coast': cls3(fake1, land), 'river': cls3(fake2, land)}
 order = {'サ': 'coast', 'シ': 'river', 'ス': 'real'}
 for t, k in order.items():
-    render(variants[k], fills3, labs3, t).resize((int(Ww * SC * 0.62), int(Hh * SC * 0.62)), Image.LANCZOS).save(os.path.join(OUT, f'fig_hz_{t}.png'))
+    render(variants[k], fills3, labs3, t).resize((int(Ww * SC * 0.8), int(Hh * SC * 0.8)), Image.LANCZOS).save(os.path.join(OUT, f'fig_hz_{t}.png'))
 print('done')
