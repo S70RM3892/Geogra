@@ -24,7 +24,7 @@ def scalebar(d, x, y, px, text):
     d.text((x + px - 12, y - 28), text, font=FS, fill='black')
 
 MPP = 156543.03 * np.cos(np.radians(35.645)) / 2 ** 15 / SC
-PTS1 = {'A': (300, 130), 'B': (480, 227), 'C': (440, 400)}  # 縮小後の座標
+PTS1 = {'A': (300, 130), 'B': (480, 227), 'C': (440, 400), 'D': (740, 500)}  # 縮小後の座標
 
 def finish(im, pts, title=None):
     d = ImageDraw.Draw(im)
@@ -48,36 +48,57 @@ finish(old, PTS1, '1960年代').save(os.path.join(OUT, 'fig_1960s.png'))
 finish(mid, PTS1, '1970年代後半').save(os.path.join(OUT, 'fig_1970s.png'))
 finish(now, PTS1, '現在').save(os.path.join(OUT, 'fig_now.png'))
 
-# 高潮の浸水想定（3階級）と標高
-std = ImageOps.grayscale(g.mosaic('std', 15, W, S, E, N).convert('RGB'))
-std = Image.eval(std, lambda v: 150 + v * 105 // 255).convert('RGB')
-hz = g.mosaic('03_hightide_l2_shinsuishin_data', 15, W, S, E, N, base='https://disaportaldata.gsi.go.jp/raster').convert('RGBA')
-classes = [((247, 245, 169), 0), ((255, 216, 192), 1), ((255, 183, 183), 2), ((255, 145, 145), 2), ((242, 133, 201), 2), ((220, 122, 220), 2)]
-fills = [(220, 220, 220), (150, 150, 150), (70, 70, 70)]
-sp, hp = std.load(), hz.load()
-for yy in range(std.height):
-    for xx in range(std.width):
-        r, gg, b, a = hp[xx, yy]
-        if a < 60:
-            continue
-        best = min(classes, key=lambda c: (c[0][0] - r) ** 2 + (c[0][1] - gg) ** 2 + (c[0][2] - b) ** 2)
-        f = fills[best[1]]; o = sp[xx, yy]
-        sp[xx, yy] = tuple((f[i] * 3 + o[i]) // 4 for i in range(3))
-std = std.resize((int(std.width * SC), int(std.height * SC)), Image.LANCZOS)
-PTS2 = {'P': (250, 160), 'Q': (640, 330)}
-d = ImageDraw.Draw(std)
-lx, ly = std.width - 210, std.height - 160
-d.rectangle((lx - 8, ly - 6, std.width - 10, ly + 118), fill='white', outline='black', width=2)
-for i, t in enumerate(['0.5m未満', '0.5〜3m', '3m以上']):
-    d.rectangle((lx, ly + 4 + i * 36, lx + 30, ly + 28 + i * 36), fill=fills[i], outline='black')
-    d.text((lx + 40, ly + 5 + i * 36), t, font=FS, fill='black')
-finish(std, PTS2).save(os.path.join(OUT, 'fig_hightide.png'))
-
+# 標高の段彩図と、浸水想定図3案（1つは実際の想定、2つは作り物）
 dem = g.mosaic('dem5a_png', 15, W, S, E, N).convert('RGBA')
 a = np.array(dem).astype(np.int64); x = a[..., 0] * 65536 + a[..., 1] * 256 + a[..., 2]
 h = np.where(x < 2 ** 23, x, x - 2 ** 24) * 0.01
-h = np.where((x == 2 ** 23) | (a[..., 3] == 0), np.nan, h)
-for t, (px, py) in PTS2.items():
-    X, Y = int(px / SC), int(py / SC)
-    print(t, 'elev', round(float(np.nanmean(h[Y - 4:Y + 5, X - 4:X + 5])), 2))
-print('mpp', MPP)
+nodata = (x == 2 ** 23) | (a[..., 3] == 0)
+h = np.where(nodata, np.nan, h)
+water = nodata | (h < -1)
+Hh, Ww = h.shape
+def render(cls_img, fills, labels, title):
+    im = Image.fromarray(cls_img).convert('RGB')
+    im = im.resize((int(Ww * SC), int(Hh * SC)), Image.NEAREST)
+    d = ImageDraw.Draw(im)
+    lx, ly = im.width - 200, im.height - 40 * len(labels) - 30
+    d.rectangle((lx - 8, ly - 6, im.width - 10, ly + 40 * len(labels) - 4), fill='white', outline='black', width=2)
+    for i, (f, t) in enumerate(zip(fills, labels)):
+        d.rectangle((lx, ly + 4 + i * 36, lx + 30, ly + 28 + i * 36), fill=(f, f, f), outline='black')
+        d.text((lx + 40, ly + 5 + i * 36), t, font=FS, fill='black')
+    if title:
+        lab(d, 12, 12, title)
+    scalebar(d, 24, im.height - 22, int(500 / MPP), '500m')
+    d.rectangle((0, 0, im.width - 1, im.height - 1), outline='black', width=2)
+    return im
+# 段彩図
+c = np.full(h.shape, 255, np.uint8)
+c[(h < 1)] = 60; c[(h >= 1) & (h < 2)] = 120; c[(h >= 2) & (h < 3)] = 180; c[h >= 3] = 230; c[water] = 255
+render(c, [60, 120, 180, 230], ['1m未満', '1〜2m', '2〜3m', '3m以上'], None).save(os.path.join(OUT, 'fig_elev.png'))
+# 実際の高潮浸水想定
+hz = np.array(g.mosaic('03_hightide_l2_shinsuishin_data', 15, W, S, E, N, base='https://disaportaldata.gsi.go.jp/raster').convert('RGBA')).astype(int)
+cols = [((247, 245, 169), 0), ((255, 216, 192), 1), ((255, 183, 183), 2), ((255, 145, 145), 2), ((242, 133, 201), 2), ((220, 122, 220), 2)]
+real = np.full(h.shape, -1, int)
+for yy in range(Hh):
+    for xx in range(Ww):
+        r, gg, b, al = hz[yy, xx]
+        if al > 60:
+            real[yy, xx] = min(cols, key=lambda cc: (cc[0][0] - r) ** 2 + (cc[0][1] - gg) ** 2 + (cc[0][2] - b) ** 2)[1]
+land = ~water
+yy, xx = np.mgrid[0:Hh, 0:Ww]
+# 作り物1: 標高が高いところほど深い（実際と逆の関係）
+fake1 = np.where(h >= 3, 2, np.where(h >= 1.5, 1, 0))
+# 作り物2: 実際の想定を東西に反転したもの（模様は同じで分布が違う）
+fake2 = real[:, ::-1].copy()
+fake2[land & (fake2 < 0)] = 1
+fills3 = [215, 140, 60]
+def cls3(arr, mask):
+    c = np.full(h.shape, 255, np.uint8)
+    for k, f in enumerate(fills3):
+        c[(arr == k) & mask] = f
+    return c
+labs3 = ['0.5m未満', '0.5〜3m', '3m以上']
+variants = {'real': cls3(real, land & (real >= 0)), 'coast': cls3(fake1, land), 'river': cls3(fake2, land)}
+order = {'サ': 'coast', 'シ': 'river', 'ス': 'real'}
+for t, k in order.items():
+    render(variants[k], fills3, labs3, t).resize((int(Ww * SC * 0.62), int(Hh * SC * 0.62)), Image.LANCZOS).save(os.path.join(OUT, f'fig_hz_{t}.png'))
+print('done')
