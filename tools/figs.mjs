@@ -24,7 +24,7 @@ function label(x, y, text, { size = 15, anchor = 'middle', box = true } = {}) {
 // 地図: shaded = [{id:'356', fill:'#555', label:'B', at:[lon,lat]}], points = [{lon,lat,label,dx,dy}]
 export function map({
   width = 640, height = 340, projection = 'robinson', extent = null, rotate = [-10, 0],
-  shaded = [], points = [], graticule = false, detail = 110, caption = '', marker = 'dot',
+  shaded = [], points = [], graticule = false, detail = 110, caption = '', marker = 'dot', lines = [],
 }) {
   const topo = detail === 50 ? topo50 : topo110;
   const countries = feature(topo, topo.objects.countries);
@@ -56,6 +56,11 @@ export function map({
     if (!s.label) continue;
     const [x, y] = proj(s.at);
     out += label(x, y, s.label, { size: 16 });
+  }
+  for (const ln of lines) {
+    out += `<path d="${path({ type: 'LineString', coordinates: ln.coords })}" fill="none" stroke="#000" stroke-width="2.2"/>`;
+    const [lx, ly] = proj(ln.coords[ln.coords.length - 1]);
+    out += label(lx + 6, ly + 6, ln.label, { size: 15, anchor: 'start' });
   }
   for (const p of points) {
     const [x, y] = proj([p.lon, p.lat]);

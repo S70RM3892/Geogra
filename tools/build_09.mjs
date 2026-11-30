@@ -18,22 +18,37 @@ const mark = (n) => `<span class="mark">${n}</span>`;
 const v = (c, k, y, d = 1) => { const x = W[c][k][y]; return x.toFixed(d); };
 const tbl = (head, rows) => `<table><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table>`;
 
+const PR = JSON.parse(readFileSync(here + 'data/andes_profiles.json', 'utf-8'));
 const regionMap = map({ width: 520, height: 620, extent: [[-84, -45], [-60, 13]], rotate: [72, 0], detail: 110,
-  points: [
-    { lon: -74.07, lat: 4.71, label: 'ア', dx: 16, dy: 0 }, { lon: -78.47, lat: -0.18, label: 'イ', dx: -18, dy: 0 },
-    { lon: -77.04, lat: -12.05, label: 'ウ', dx: -18, dy: 0 }, { lon: -68.15, lat: -16.5, label: 'エ', dx: 16, dy: 0 }] });
+  lines: ['A', 'B', 'C', 'D'].map((k) => ({ label: k, coords: [[PR[k].lon0, PR[k].lat], [PR[k].lon1, PR[k].lat]] })) });
+const FONT = `font-family="'Hiragino Mincho ProN','Yu Mincho','IPAMincho',serif"`;
+function prof(title, ys) {
+  const width = 330, height = 180, L = 46, R = 10, T = 24, B = 28, yMax = 6000;
+  const w = width - L - R, h = height - T - B;
+  const x = (i) => L + (i / (ys.length - 1)) * w, y = (v) => T + h - (Math.max(0, v) / yMax) * h;
+  let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="#fff"/>`;
+  o += `<text x="${width / 2}" y="16" font-size="14" text-anchor="middle" ${FONT} font-weight="bold">${title}</text>`;
+  for (let v = 0; v <= yMax; v += 2000) o += `<line x1="${L}" y1="${y(v)}" x2="${L + w}" y2="${y(v)}" stroke="${v ? '#ccc' : '#000'}"/><text x="${L - 4}" y="${y(v) + 4}" font-size="10" text-anchor="end" ${FONT}>${v}</text>`;
+  o += `<text x="${L - 4}" y="${T - 6}" font-size="10" text-anchor="end" ${FONT}>(m)</text>`;
+  o += `<polygon points="${L},${y(0)} ${ys.map((v, i) => `${x(i)},${y(v)}`).join(' ')} ${L + w},${y(0)}" fill="#999" stroke="#000" stroke-width="1"/>`;
+  o += `<rect x="${L}" y="${T}" width="${w}" height="${h}" fill="none" stroke="#000"/>`;
+  o += `<text x="${L}" y="${T + h + 14}" font-size="10" ${FONT}>西</text><text x="${L + w}" y="${T + h + 14}" font-size="10" text-anchor="end" ${FONT}>東</text>`;
+  o += `<text x="${L + w / 2}" y="${T + h + 24}" font-size="10" text-anchor="middle" ${FONT}>（距離は約900km）</text>`;
+  return o + '</svg>';
+}
+const profOrder = [['①', 'D'], ['②', 'A'], ['③', 'C'], ['④', 'B']];
 
 const P = `
 <h1>第6問　アンデス山脈に沿った国々（配点 17）</h1>
 <p class="meta">解答番号 1 〜 5 ／ 目標 10分 ／ 演習09（新しい作問手順）</p>
 <p class="lead">南アメリカ大陸の西部には、アンデス山脈が南北に連なり、コロンビア、エクアドル、ペルー、ボリビア、チリなどの国々がある。この地域に関する次の問い（問1〜5）に答えよ。</p>
 <p class="figtitle">図1</p>${regionMap}
-<p class="src">図中のア〜エは都市を示す。</p>
+<p class="src">図中の線A〜Dは問1で用いる。</p>
 
 <section>
-<p><span class="q">問1</span>　次の文は、図1中のア〜エのいずれかの都市について述べたものである。この文に該当する都市として最も適当なものを、図1中のア〜エのうちから一つ選べ。${mark(1)}</p>
-<div class="memo">赤道のすぐ近くに位置するが、標高約2,800mの高地にあるため、年間を通じて月平均気温が14℃前後とほとんど変わらない。</div>
-<ol class="opts"><li>①　ア</li><li>②　イ</li><li>③　ウ</li><li>④　エ</li></ol>
+<p><span class="q">問1</span>　図1中の線A〜Dは、いずれも太平洋岸から東へ約900kmの区間を示している。次の①〜④は、線A〜Dのいずれかに沿った地形の断面図である。線Cに沿った断面図として最も適当なものを、次の①〜④のうちから一つ選べ。なお、断面図は左端が西（太平洋側）で、高さを強調して表現している。${mark(1)}</p>
+<div class="row">${profOrder.map(([t, k]) => prof(t, PR[k].prof)).join('')}</div>
+<p class="src">AWS Terrain Tiles（SRTMなど）の標高データにより作成。海面下は0mとして表示。</p>
 </section>
 
 <section>
@@ -45,11 +60,11 @@ ${two3('鉱石・金属', ['Ｘ', 'Ｙ'], 'ボリビア', ['サ', 'シ', 'ス'])
 </section>
 
 <section>
-<p><span class="q">問3</span>　次の表2は、アンデス山脈に沿った5か国と日本の、国土面積に占める森林の割合を示したものである。表2を参考に、この地域について述べた下の文章中の下線部①〜④のうちから、<b>適当でないもの</b>を一つ選べ。${mark(3)}</p>
+<p><span class="q">問3</span>　次の表2は、アンデス山脈に沿った5か国と日本について、国土面積に占める森林の割合を2000年と2020年で示したものである。表2を参考に、この地域について述べた下の文章中の下線部①〜④のうちから、<b>適当でないもの</b>を一つ選べ。${mark(3)}</p>
 <p class="figtitle">表2</p>
-${tbl(['', 'コロンビア', 'エクアドル', 'ペルー', 'ボリビア', 'チリ', '日本'], [['森林の割合（%）', v('COL', 'forest', '2020'), v('ECU', 'forest', '2020'), v('PER', 'forest', '2020'), v('BOL', 'forest', '2020'), v('CHL', 'forest', '2020'), v('JPN', 'forest', '2020')]])}
-<p class="src">統計年次は2020年。World Bank資料（FAOの推計）により作成。</p>
-<div class="memo">エクアドルでは、①<u>国内で人口が最大の都市は首都キトではなく、太平洋岸の港湾都市グアヤキルである</u>。アンデス山脈に沿った国々は、②<u>国土の大部分が乾燥した高原や山地で占められているため、チリを除く4か国でも森林は国土の2割に満たない</u>。ペルーの太平洋沿岸では、③<u>沖合を流れる寒流の影響で雨がほとんど降らず、砂漠が広がっている</u>。チリは、④<u>銅鉱石の産出量が世界で最も多く、銅は最大の輸出品となっている</u>。</div>
+${tbl(['', '2000年（%）', '2020年（%）'], ['COL', 'ECU', 'PER', 'BOL', 'CHL', 'JPN'].map((c, i) => [['コロンビア', 'エクアドル', 'ペルー', 'ボリビア', 'チリ', '日本'][i], v(c, 'forest', '2000'), v(c, 'forest', '2020')]))}
+<p class="src">World Bank資料（FAOの推計）により作成。</p>
+<div class="memo">コロンビア、エクアドル、ペルー、ボリビアでは、①<u>国土のおよそ半分が森林であり、その多くはアンデス山脈の東側に広がるアマゾン川流域の熱帯林である</u>。これらの4か国ではいずれも森林の割合が低下しており、②<u>2000年から2020年にかけての低下の幅は、エクアドルが最も大きい</u>。一方、チリは、③<u>5か国の中で森林の割合が最も低く、2000年から2020年にかけても森林の割合が低下し続けた</u>。ペルーの太平洋沿岸では、④<u>沖合を流れる寒流の影響で雨がほとんど降らず、砂漠が広がっている</u>。</div>
 </section>
 
 <section>
@@ -65,21 +80,21 @@ ${choices(['ア', 'イ', 'ウ'], perm3('エクアドル', 'ペルー', 'ボリ�
 </section>
 
 <section>
-<p><span class="q">問5</span>　ペルーとチリの人口分布について、ナオさんとケンさんが次の表4を見ながら話している。会話文中の空欄Ａには語句カかキのいずれか、空欄Ｂには文ｆかｇのいずれかが当てはまる。空欄Ａ・Ｂに当てはまるものの組合せとして最も適当なものを、下の①〜④のうちから一つ選べ。${mark(5)}</p>
+<p><span class="q">問5</span>　ペルー、チリ、ボリビアの人口分布について、ナオさんとケンさんが次の表4を見ながら話している。会話文中の空欄Ａには語句カかキのいずれか、空欄Ｂには文ｆかｇのいずれかが当てはまる。空欄Ａ・Ｂに当てはまるものの組合せとして最も適当なものを、下の①〜④のうちから一つ選べ。${mark(5)}</p>
 <p class="figtitle">表4</p>
-${tbl(['', '都市人口率（%）', '都市人口に占める最大都市の人口の割合（%）'], [['ペルー', v('PER', 'urban', '2023'), v('PER', 'lcity_share', '2023')], ['チリ', v('CHL', 'urban', '2023'), v('CHL', 'lcity_share', '2023')]])}
-<p class="src">統計年次は2023年。最大都市は都市圏の人口。World Bank資料により作成。</p>
+${tbl(['', '総人口（万人）', '国内最大の都市の人口（万人）'], [['ペルー', (W.PER.pop['2023'] / 1e4).toFixed(0), (W.PER.lcity['2023'] / 1e4).toFixed(0)], ['チリ', (W.CHL.pop['2023'] / 1e4).toFixed(0), (W.CHL.lcity['2023'] / 1e4).toFixed(0)], ['ボリビア', (W.BOL.pop['2023'] / 1e4).toFixed(0), (W.BOL.lcity['2023'] / 1e4).toFixed(0)]])}
+<p class="src">統計年次は2023年。都市の人口は都市圏の人口。World Bank資料により作成。</p>
 <div class="memo">
-<b>ナオ</b>：両国とも、都市人口の約4割が最大の都市に住んでいるんだね。<br>
-<b>ケン</b>：総人口に占める割合に直すと、両国とも約（　Ａ　）になるよ。<br>
-<b>ナオ</b>：どちらも最大の都市は首都だよね。首都にこれほど人口が集まっているのは、（　Ｂ　）からだと考えられるね。
+<b>ナオ</b>：ペルーとチリでは、国内最大の都市に総人口の約（　Ａ　）が住んでいるんだね。<br>
+<b>ケン</b>：ボリビアは、その割合がずっと低いね。<br>
+<b>ナオ</b>：ボリビアでこの割合が低いのは、（　Ｂ　）からだと考えられるよ。
 </div>
-<p>Ａ　カ　3分の1　　キ　2分の1<br>
-Ｂ　ｆ　政治・経済の機能が首都に集中し、地方の農村や高地から仕事を求めて多くの人が移り住んできた<br>
-　　ｇ　首都が標高3,000m以上の涼しい高地にあり、暑い低地から多くの人が移り住んできた</p>
+<p>Ａ　カ　3分の1　　キ　4分の1<br>
+Ｂ　ｆ　憲法上の首都と政府所在地が別の都市にあり、さらに東部の低地では農業開発とともに大きな都市が成長して、人口が複数の都市に分散している<br>
+　　ｇ　国土の大部分が標高4,000m以上の高原で都市が発達しにくく、国民の大部分が農村に住んでいる</p>
 ${two2('Ａ', ['カ', 'キ'], 'Ｂ', ['ｆ', 'ｇ'])}
 </section>
-<p class="src" style="margin-top:32px">統計の出典：World Bank, World Development Indicators（2026年11月取得）。地図：Natural Earth（world-atlas）。</p>`;
+<p class="src" style="margin-top:32px">統計の出典：World Bank, World Development Indicators（2026年11月取得）。標高：AWS Terrain Tiles。地図：Natural Earth（world-atlas）。</p>`;
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
