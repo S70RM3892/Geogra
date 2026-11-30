@@ -115,7 +115,7 @@ export function lineChart({ xs, series, yMax = 100, yStep = 20, yLabel = '', wid
   s += `<line x1="${L}" y1="${y(0)}" x2="${L}" y2="${y(yMax)}" stroke="#000"/>`;
   s += `<text x="${L - 6}" y="${T - 8}" font-size="11" text-anchor="end" ${FONT}>${esc(yLabel)}</text>`;
   for (const v of xs) {
-    if (v % 10 !== 0) continue;
+    if (v % 5 !== 0) continue;
     s += `<line x1="${x(v)}" y1="${y(0)}" x2="${x(v)}" y2="${y(0) + 4}" stroke="#000"/>`;
     s += `<text x="${x(v)}" y="${y(0) + 18}" font-size="11" text-anchor="middle" ${FONT}>${v}</text>`;
   }
@@ -132,4 +132,63 @@ export function lineChart({ xs, series, yMax = 100, yStep = 20, yLabel = '', wid
 
 function wrapFig(svg, caption) {
   return caption ? `<figure>${svg}<figcaption>${esc(caption)}</figcaption></figure>` : svg;
+}
+
+// 円グラフ: slices = [{label:'オーストラリア', value:54}]（値は%）
+export function pie({ slices, title = '', size = 260, caption = '' }) {
+  const r = size * 0.36, cx = size / 2, cy = size / 2 + 12;
+  const fills = ['#333', '#777', '#aaa', '#ddd', '#fff'];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size + 20}" width="${size}" height="${size + 20}">`;
+  s += `<rect width="${size}" height="${size + 20}" fill="#fff"/>`;
+  s += `<text x="${cx}" y="16" font-size="16" text-anchor="middle" ${FONT} font-weight="bold">${esc(title)}</text>`;
+  let a0 = -Math.PI / 2;
+  slices.forEach((sl, i) => {
+    const a1 = a0 + (sl.value / 100) * 2 * Math.PI;
+    const large = a1 - a0 > Math.PI ? 1 : 0;
+    const p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    s += `<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} Z" fill="${sl.fill || fills[i % fills.length]}" stroke="#000" stroke-width="1"/>`;
+    const am = (a0 + a1) / 2, lr = r * 0.62;
+    const dark = (sl.fill || fills[i % fills.length]) === '#333';
+    const tx = cx + lr * Math.cos(am), ty = cy + lr * Math.sin(am);
+    s += `<text x="${tx}" y="${ty - 2}" font-size="11" text-anchor="middle" ${FONT} fill="${dark ? '#fff' : '#000'}">${esc(sl.label)}</text>`;
+    s += `<text x="${tx}" y="${ty + 12}" font-size="11" text-anchor="middle" ${FONT} fill="${dark ? '#fff' : '#000'}">${sl.value}</text>`;
+    a0 = a1;
+  });
+  s += `<text x="${size - 6}" y="${size + 14}" font-size="10" text-anchor="end" ${FONT}>（%）</text>`;
+  return wrapFig(s + `</svg>`, caption);
+}
+
+// 帯グラフ: rows = [{name:'日本', values:[3,24,73]}], legend = ['農林水産業','P','Q']
+export function bands({ rows, legend, width = 560, caption = '' }) {
+  const L = 70, R = 44, T = 40, rowH = 34, gap = 14;
+  const height = T + rows.length * (rowH + gap) + 30;
+  const fills = ['#333', '#999', '#fff'];
+  const w = width - L - R;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`;
+  s += `<rect width="${width}" height="${height}" fill="#fff"/>`;
+  legend.forEach((lg, i) => {
+    const x = L + i * 150;
+    s += `<rect x="${x}" y="12" width="16" height="12" fill="${fills[i]}" stroke="#000"/>`;
+    s += `<text x="${x + 22}" y="23" font-size="13" ${FONT}>${esc(lg)}</text>`;
+  });
+  rows.forEach((row, j) => {
+    const y = T + j * (rowH + gap);
+    s += `<text x="${L - 10}" y="${y + rowH / 2 + 5}" font-size="14" text-anchor="end" ${FONT} font-weight="bold">${esc(row.name)}</text>`;
+    let x = L;
+    row.values.forEach((v, i) => {
+      const bw = (v / 100) * w;
+      s += `<rect x="${x}" y="${y}" width="${bw}" height="${rowH}" fill="${fills[i]}" stroke="#000" stroke-width="0.8"/>`;
+      if (bw > 22) s += `<text x="${x + bw / 2}" y="${y + rowH / 2 + 5}" font-size="12" text-anchor="middle" ${FONT} fill="${fills[i] === '#333' ? '#fff' : '#000'}">${v}</text>`;
+      x += bw;
+    });
+  });
+  const yb = height - 22;
+  for (let v = 0; v <= 100; v += 20) {
+    const x = L + (v / 100) * w;
+    s += `<line x1="${x}" y1="${yb - 4}" x2="${x}" y2="${yb}" stroke="#000"/><text x="${x}" y="${yb + 13}" font-size="10" text-anchor="middle" ${FONT}>${v}</text>`;
+  }
+  s += `<line x1="${L}" y1="${yb}" x2="${L + w}" y2="${yb}" stroke="#000"/>`;
+  s += `<text x="${L + w}" y="${yb + 13}" font-size="10" text-anchor="start" ${FONT} dx="6">（%）</text>`;
+  return wrapFig(s + `</svg>`, caption);
 }
