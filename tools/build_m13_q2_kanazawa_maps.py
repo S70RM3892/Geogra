@@ -205,17 +205,17 @@ def dem5(z, w, s, e, n):
     h = np.where(x < 2 ** 23, x, x - 2 ** 24) * 0.01
     h = np.where((x == 2 ** 23) | (a[..., 3] == 0), np.nan, h)
     h10 = np.array(Image.fromarray(dem(14, w, s, e, n).astype(np.float32)).resize((h.shape[1], h.shape[0]), Image.BILINEAR))
-    return np.where(np.isnan(h), h10, h)
+    return np.where(np.isnan(h), h10, h), h
 
 
-h2 = dem5(z2, W2, S2, E2, N2)
+h2, h5raw = dem5(z2, W2, S2, E2, N2)
 mpp2 = 156543.03 * math.cos(math.radians(36.59)) / 2 ** z2
 sh2 = hillshade(h2, mpp2)
-BANDS = [(-99, 2, 255), (2, 5, 232), (5, 10, 205), (10, 20, 172), (20, 50, 135), (50, 9999, 95)]
+BANDS = [(-99, 2, 255), (2, 5, 226), (5, 10, 194), (10, 20, 156), (20, 50, 112), (50, 9999, 70)]
 cls = np.full(h2.shape, 255.0)
 for lo, hi, gv in BANDS:
     cls[(h2 >= lo) & (h2 < hi)] = gv
-img = cls * (0.72 + 0.28 * sh2)
+img = cls * (0.80 + 0.20 * sh2)
 wat2 = water_mask(z2, W2, S2, E2, N2)
 sea2, _ = split_water(wat2, 600)
 sea2 = sea2 | np.isnan(h2)
@@ -224,6 +224,7 @@ _, r16 = split_water(w16, 300)
 r16 = ndimage.binary_closing(r16, structure=np.ones((3, 3)), iterations=10)
 riv2 = np.array(Image.fromarray((r16 * 255).astype(np.uint8)).resize((h2.shape[1], h2.shape[0]), Image.BOX)) > 60
 riv2 = ndimage.binary_dilation(riv2, iterations=1) & ~sea2
+riv_full = riv2.copy()
 img[riv2] = 40
 img[sea2] = 255
 im2 = Image.fromarray(img.clip(0, 255).astype(np.uint8)).convert('RGB')
@@ -245,11 +246,50 @@ def px2(lon, lat):
     return x * sc2, y * sc2
 
 
+# 断面線（北東─南西方向。Ａ－Ｂは地点Ｐ、Ｃ－Ｄは地点Ｒを通る。どちらも長さ2.0km）
+KX, KY = 111.320 * math.cos(math.radians(36.58)), 110.95
+
+
+def along(c, km, az=45):
+    return (c[0] + km * math.sin(math.radians(az)) / KX, c[1] + km * math.cos(math.radians(az)) / KY)
+
+
+PP = (D['q2']['P']['lon'], D['q2']['P']['lat'])
+RR = (D['q2']['R']['lon'], D['q2']['R']['lat'])
+SECT = [('Ａ', 'Ｂ', 'Ｐ', along(PP, -0.60), along(PP, 1.40), 0.60),
+        ('Ｃ', 'Ｄ', 'Ｒ', along(RR, -0.80), along(RR, 1.20), 0.80)]
+NS = 400
+profiles = []
+for a_, b_, pn, p0, p1, off in SECT:
+    hs, rv = [], []
+    for i in range(NS + 1):
+        t = i / NS
+        lon, lat = p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t
+        x, y = g.to_px(lon, lat, z2, W2, N2)
+        xi, yi = int(x), int(y)
+        win = h5raw[yi - 1:yi + 2, xi - 1:xi + 2]  # 5mメッシュのみ（水面は欠測→あとで両岸を結ぶ）
+        hs.append(float(np.nanmedian(win)) if np.isfinite(win).any() else np.nan)
+        rv.append(bool(riv_full[yi - 2:yi + 3, xi - 2:xi + 3].any()))
+    hs = np.array(hs)
+    ok = np.isfinite(hs)
+    hs = np.interp(np.arange(NS + 1), np.where(ok)[0], hs[ok]).tolist()
+    profiles.append({'a': a_, 'b': b_, 'pt': pn, 'p0': p0, 'p1': p1, 'off': off, 'h': hs, 'riv': rv})
+    xa, ya = px2(*p0)
+    xb, yb = px2(*p1)
+    d.line((xa, ya, xb, yb), fill='white', width=7)
+    d.line((xa, ya, xb, yb), fill='black', width=3)
+    for t_, (xx, yy), dx, dy in [(a_, (xa, ya), -36, 0), (b_, (xb, yb), 8, -30)]:
+        label(d, xx + dx, yy + dy, t_, F(26))
+info['q2_sections'] = [{'a': s_['a'], 'b': s_['b'], 'p0': s_['p0'], 'p1': s_['p1'],
+                        'h_every_100m': [round(s_['h'][i], 1) for i in range(0, NS + 1, NS // 20)],
+                        'river_km': sorted({round(i / NS * 2.0, 2) for i, r in enumerate(s_['riv']) if r})} for s_ in profiles]
+
 for nm, (lon, lat) in [(n, (D['q2'][n]['lon'], D['q2'][n]['lat'])) for n in 'PQR']:
     x, y = px2(lon, lat)
     d.ellipse((x - 9, y - 9, x + 9, y + 9), fill='white', outline='black', width=3)
     d.ellipse((x - 3, y - 3, x + 3, y + 3), fill='black')
-    label(d, x + 14, y - 34, nm, F(30))
+    lx_, ly_ = {'P': (-44, -40), 'Q': (14, -34), 'R': (-44, -40)}[nm]
+    label(d, x + lx_, y + ly_, nm, F(30))
 cx, cy = px2(*CASTLE)
 castle(d, cx, cy, 11)
 sx, sy = px2(*STATION)
@@ -268,30 +308,92 @@ x = 10
 for (lo, hi, gv), t in zip(BANDS, ['2m未満', '2〜5m', '5〜10m', '10〜20m', '20〜50m', '50m以上']):
     dl.rectangle((x, 18, x + 40, 48), fill=(gv, gv, gv), outline='black', width=2)
     dl.text((x + 48, 20), t, font=F(22), fill='black')
-    x += 48 + dl.textlength(t, font=F(22)) + 26
+    x += 48 + dl.textlength(t, font=F(22)) + 22
 dl.line((x, 33, x + 36, 33), fill=(40, 40, 40), width=6)
 dl.text((x + 44, 20), '河川', font=F(22), fill='black')
-x += 44 + 60
+x += 44 + 56
 castle(dl, x + 12, 33, 11)
 dl.text((x + 30, 20), '金沢城跡', font=F(22), fill='black')
-x += 30 + 100
+x += 30 + 98
 station(dl, x + 10, 33, 9)
 dl.text((x + 26, 20), '金沢駅', font=F(22), fill='black')
-fig2 = Image.new('RGB', (im2.width, im2.height + 70), 'white')
+
+# 断面図（2本を同じ縮尺で上下に並べる）
+PW, PH = im2.width, 340
+ML, MR, MT, MB = 86, 30, 40, 52
+YMAX = 80
+secs = []
+for s_ in profiles:
+    pim = Image.new('RGB', (PW, PH), 'white')
+    dp = ImageDraw.Draw(pim)
+    gw, gh = PW - ML - MR, PH - MT - MB
+    fx = lambda km: ML + km / 2.0 * gw  # noqa: E731
+    fy = lambda v: MT + gh - v / YMAX * gh  # noqa: E731
+    for v in range(0, YMAX + 1, 20):
+        dp.line((ML, fy(v), ML + gw, fy(v)), fill=(0, 0, 0) if v == 0 else (190, 190, 190), width=2 if v == 0 else 1)
+        dp.text((ML - 10, fy(v)), f'{v}', font=F(22), fill='black', anchor='rm')
+    for km10 in range(0, 21, 5):
+        km = km10 / 10
+        dp.line((fx(km), MT + gh, fx(km), MT + gh + 8), fill='black', width=2)
+        dp.text((fx(km), MT + gh + 12), f'{km:g}', font=F(22), fill='black', anchor='ma')
+    dp.text((ML + gw, PH - 4), '（km）', font=F(20), fill='black', anchor='rd')
+    dp.text((ML - 10, MT - 26), '（m）', font=F(20), fill='black', anchor='rm')
+    hs = np.array(s_['h'])
+    pts = [(fx(i / NS * 2.0), fy(v)) for i, v in enumerate(hs)]
+    dp.polygon([(fx(0), fy(0))] + pts + [(fx(2.0), fy(0))], fill=(200, 200, 200))
+    dp.line(pts, fill='black', width=3)
+    # 河川の位置（▼）
+    runs, cur = [], None
+    for i, r in enumerate(s_['riv']):
+        if r and cur is None:
+            cur = i
+        if not r and cur is not None:
+            runs.append((cur, i - 1)); cur = None
+    if cur is not None:
+        runs.append((cur, NS))
+    for i0, i1 in runs:
+        im_ = (i0 + i1) // 2
+        xr, yr = fx(im_ / NS * 2.0), fy(float(np.nanmin(hs[i0:i1 + 1])))
+        dp.polygon([(xr - 10, yr - 34), (xr + 10, yr - 34), (xr, yr - 16)], fill='black')
+        dp.text((xr, yr - 40), '河川', font=F(20), fill='black', anchor='md')
+    # 地点
+    ip = int(round(s_['off'] / 2.0 * NS))
+    xp, yp = fx(s_['off']), fy(hs[ip])
+    dp.line((xp, yp, xp, yp - 46), fill='black', width=2)
+    dp.ellipse((xp - 9, yp - 9, xp + 9, yp + 9), fill='white', outline='black', width=3)
+    dp.ellipse((xp - 3, yp - 3, xp + 3, yp + 3), fill='black')
+    label(dp, xp, yp - 58, s_['pt'], F(26), anchor='mm')
+    dp.text((ML + 8, MT + 4), s_['a'], font=F(28), fill='black')
+    dp.text((ML + gw - 8, MT + 4), s_['b'], font=F(28), fill='black', anchor='ra')
+    dp.rectangle((ML, MT, ML + gw, MT + gh), outline='black', width=2)
+    secs.append(pim)
+cap = Image.new('RGB', (PW, 44), 'white')
+ImageDraw.Draw(cap).text((PW // 2, 22), '地図中の線Ａ－Ｂ、Ｃ－Ｄに沿った断面（同じ縮尺）', font=F(24), fill='black', anchor='mm')
+fig2 = Image.new('RGB', (im2.width, im2.height + 70 + 44 + PH * 2), 'white')
 fig2.paste(im2, (0, 0))
 fig2.paste(leg, (0, im2.height))
+fig2.paste(cap, (0, im2.height + 70))
+for i, pim in enumerate(secs):
+    fig2.paste(pim, (0, im2.height + 70 + 44 + PH * i))
 fig2.save(os.path.join(OUT, 'fig2_relief.png'), optimize=True)
-print('fig2', fig2.size)
+gwid = PW - ML - MR
+info['q2_vex'] = round(((PH - MT - MB) / YMAX) / (gwid / 2000), 2)
+print('fig2', fig2.size, 'vertical exaggeration', info['q2_vex'])
+for s_ in info['q2_sections']:
+    print(s_)
 
 # ───────── 図3（問3）新旧の写真と地図 ─────────
 W3, S3, E3, N3 = 136.6185, 36.5755, 136.6500, 36.5990
 z3 = 16
 X = (136.6325, 36.5862)  # 金沢市中央卸売市場
 Y = (136.6256, 36.5944)  # 石川県庁
+INSET = (500, 450, 1280, 1040)  # 現在の地図（ズーム16の画素）のうち拡大して示す範囲
 for nm, layer in [('fig3_1960s', 'ort_old10'), ('fig3_1970s', 'gazo1'), ('fig3_now', 'seamlessphoto'), ('fig3_map', 'std')]:
     im = g.mosaic(layer, z3, W3, S3, E3, N3).convert('RGB')
     if layer == 'std':
         im = im.convert('L').convert('RGB')
+    if layer == 'std':
+        base3 = im.copy()
     d = ImageDraw.Draw(im)
     if nm in ('fig3_now', 'fig3_map'):
         for t, p in [('X', X), ('Y', Y)]:
@@ -300,6 +402,14 @@ for nm, layer in [('fig3_1960s', 'ort_old10'), ('fig3_1970s', 'gazo1'), ('fig3_n
             d.ellipse((x - 4, y - 4, x + 4, y + 4), fill='black')
             label(d, x + 18, y - 44, t, F(40))
     if nm == 'fig3_map':
+        # 拡大図の範囲（破線の枠）
+        x0i, y0i, x1i, y1i = INSET
+        for k in range(x0i, x1i, 28):
+            d.line((k, y0i, min(k + 16, x1i), y0i), fill='black', width=5)
+            d.line((k, y1i, min(k + 16, x1i), y1i), fill='black', width=5)
+        for k in range(y0i, y1i, 28):
+            d.line((x0i, k, x0i, min(k + 16, y1i)), fill='black', width=5)
+            d.line((x1i, k, x1i, min(k + 16, y1i)), fill='black', width=5)
         north(d, im.width - 60, 24, 1.3)
         scalebar(d, im.width - 360, im.height - 46, km_px(z3, 36.587, 0.5), '500m', F(28))
     cap = {'fig3_1960s': '1960年代', 'fig3_1970s': '1970年代後半', 'fig3_now': '現在の写真', 'fig3_map': '現在の地図'}[nm]
@@ -308,5 +418,20 @@ for nm, layer in [('fig3_1960s', 'ort_old10'), ('fig3_1970s', 'gazo1'), ('fig3_n
     im = im.resize((im.width * 3 // 5, im.height * 3 // 5), Image.LANCZOS)
     im.save(os.path.join(OUT, nm + '.png'))
     print(nm, im.size)
+
+
+# 現在の地図の拡大図（ズーム16の画素をそのまま使う）
+ins = base3.crop(INSET)
+d = ImageDraw.Draw(ins)
+x, y = g.to_px(*X, z3, W3, N3)
+x, y = x - INSET[0], y - INSET[1]
+d.ellipse((x - 10, y - 10, x + 10, y + 10), fill='white', outline='black', width=3)
+d.ellipse((x - 3, y - 3, x + 3, y + 3), fill='black')
+label(d, x - 46, y - 50, 'X', F(30))
+label(d, 12, 10, '現在の地図（破線の枠内の拡大）', F(28))
+scalebar(d, ins.width - 200, ins.height - 22, km_px(z3, 36.587, 0.1), '100m', F(22))
+d.rectangle((1, 1, ins.width - 2, ins.height - 2), outline='black', width=3)
+ins.save(os.path.join(OUT, 'fig3_inset.png'))
+print('fig3_inset', ins.size)
 
 json.dump(info, open(os.path.join(OUT, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
