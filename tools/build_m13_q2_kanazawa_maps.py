@@ -1,7 +1,8 @@
 """通し演習13 第2問（金沢市の地域調査）の図を作る。
 先に build_m13_q2_kanazawa_data.py を実行して tools/data/m13_q2_kanazawa.json を作っておくこと。
 - 図1（問1）: 500mメッシュの3指標（人口密度・人口増減率・65歳以上人口の割合）を、それぞれ3等分した階級で塗った3枚の地図
-- 図2（問2）: 標高段彩（標高タイル dem_png z14）と陰影、河川、地点P〜R
+- 図2（問2）: (a) 標高段彩（標高タイル dem5a_png z15、欠測は dem_png z14）と陰影、河川、地点P〜R
+            (b) 同じ範囲の洪水浸水想定（想定最大規模）の浸水深の階級（重ねるハザードマップ 01_flood_l2_shinsuishin_data z15）
 - 図3（問3）: 1961〜69年の写真（ort_old10）、1974〜78年の写真（gazo1）、現在の写真（seamlessphoto）、現在の地図（std）
 出力: tools/data/m13_q2/*.png
 """
@@ -246,50 +247,32 @@ def px2(lon, lat):
     return x * sc2, y * sc2
 
 
-# 断面線（北東─南西方向。Ａ－Ｂは地点Ｐ、Ｃ－Ｄは地点Ｒを通る。どちらも長さ2.0km）
-KX, KY = 111.320 * math.cos(math.radians(36.58)), 110.95
+HZB = 'https://disaportaldata.gsi.go.jp/raster'
+# 洪水浸水想定（想定最大規模）の浸水深の階級（重ねるハザードマップの凡例色）
+DEPTH_COL = {(247, 245, 169): 0, (255, 216, 192): 1, (255, 183, 183): 2, (255, 145, 145): 2,
+             (242, 133, 201): 2, (220, 122, 220): 2}  # 0: 0.5m未満、1: 0.5〜3m、2: 3m以上
 
 
-def along(c, km, az=45):
-    return (c[0] + km * math.sin(math.radians(az)) / KX, c[1] + km * math.cos(math.radians(az)) / KY)
+def depth_classes(z, w, s, e, n):
+    a = np.array(g.mosaic('01_flood_l2_shinsuishin_data', z, w, s, e, n, base=HZB).convert('RGBA')).astype(int)
+    c = np.full(a.shape[:2], -1)
+    for col, k in DEPTH_COL.items():
+        m = (a[..., 3] > 0) & (abs(a[..., 0] - col[0]) <= 2) & (abs(a[..., 1] - col[1]) <= 2) & (abs(a[..., 2] - col[2]) <= 2)
+        c[m] = k
+    return c
 
 
-PP = (D['q2']['P']['lon'], D['q2']['P']['lat'])
-RR = (D['q2']['R']['lon'], D['q2']['R']['lat'])
-SECT = [('Ａ', 'Ｂ', 'Ｐ', along(PP, -0.60), along(PP, 1.40), 0.60),
-        ('Ｃ', 'Ｄ', 'Ｒ', along(RR, -0.80), along(RR, 1.20), 0.80)]
-NS = 400
-profiles = []
-for a_, b_, pn, p0, p1, off in SECT:
-    hs, rv = [], []
-    for i in range(NS + 1):
-        t = i / NS
-        lon, lat = p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t
-        x, y = g.to_px(lon, lat, z2, W2, N2)
-        xi, yi = int(x), int(y)
-        win = h5raw[yi - 1:yi + 2, xi - 1:xi + 2]  # 5mメッシュのみ（水面は欠測→あとで両岸を結ぶ）
-        hs.append(float(np.nanmedian(win)) if np.isfinite(win).any() else np.nan)
-        rv.append(bool(riv_full[yi - 2:yi + 3, xi - 2:xi + 3].any()))
-    hs = np.array(hs)
-    ok = np.isfinite(hs)
-    hs = np.interp(np.arange(NS + 1), np.where(ok)[0], hs[ok]).tolist()
-    profiles.append({'a': a_, 'b': b_, 'pt': pn, 'p0': p0, 'p1': p1, 'off': off, 'h': hs, 'riv': rv})
-    xa, ya = px2(*p0)
-    xb, yb = px2(*p1)
-    d.line((xa, ya, xb, yb), fill='white', width=7)
-    d.line((xa, ya, xb, yb), fill='black', width=3)
-    for t_, (xx, yy), dx, dy in [(a_, (xa, ya), -36, 0), (b_, (xb, yb), 8, -30)]:
-        label(d, xx + dx, yy + dy, t_, F(26))
-info['q2_sections'] = [{'a': s_['a'], 'b': s_['b'], 'p0': s_['p0'], 'p1': s_['p1'],
-                        'h_every_100m': [round(s_['h'][i], 1) for i in range(0, NS + 1, NS // 20)],
-                        'river_km': sorted({round(i / NS * 2.0, 2) for i, r in enumerate(s_['riv']) if r})} for s_ in profiles]
+def mark_points(d, pxf, lab_off):
+    for nm in 'PQR':
+        x, y = pxf(D['q2'][nm]['lon'], D['q2'][nm]['lat'])
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill='white', outline='black', width=3)
+        d.ellipse((x - 3, y - 3, x + 3, y + 3), fill='black')
+        lx_, ly_ = lab_off[nm]
+        label(d, x + lx_, y + ly_, nm, F(30))
 
-for nm, (lon, lat) in [(n, (D['q2'][n]['lon'], D['q2'][n]['lat'])) for n in 'PQR']:
-    x, y = px2(lon, lat)
-    d.ellipse((x - 9, y - 9, x + 9, y + 9), fill='white', outline='black', width=3)
-    d.ellipse((x - 3, y - 3, x + 3, y + 3), fill='black')
-    lx_, ly_ = {'P': (-44, -40), 'Q': (14, -34), 'R': (-44, -40)}[nm]
-    label(d, x + lx_, y + ly_, nm, F(30))
+
+LABOFF = {'P': (-44, -40), 'Q': (14, -34), 'R': (-44, -40)}
+mark_points(d, px2, LABOFF)
 cx, cy = px2(*CASTLE)
 castle(d, cx, cy, 11)
 sx, sy = px2(*STATION)
@@ -297,6 +280,7 @@ station(d, sx, sy, 9)
 for t, (lon, lat) in [('浅野川', (136.6800, 36.5640)), ('犀川', (136.6290, 36.5600))]:
     x, y = px2(lon, lat)
     label(d, x, y, t, F(24), box=False)
+label(d, 16, 14, '（a）標高', F(30))
 north(d, im2.width - 50, 20)
 kp2 = km_px(z2, 36.59, 1) * sc2
 scalebar(d, im2.width - 230, im2.height - 26, kp2, '1km', F(22))
@@ -318,69 +302,66 @@ x += 30 + 98
 station(dl, x + 10, 33, 9)
 dl.text((x + 26, 20), '金沢駅', font=F(22), fill='black')
 
-# 断面図（2本を同じ縮尺で上下に並べる）
-PW, PH = im2.width, 340
-ML, MR, MT, MB = 86, 30, 40, 52
-YMAX = 80
-secs = []
-for s_ in profiles:
-    pim = Image.new('RGB', (PW, PH), 'white')
-    dp = ImageDraw.Draw(pim)
-    gw, gh = PW - ML - MR, PH - MT - MB
-    fx = lambda km: ML + km / 2.0 * gw  # noqa: E731
-    fy = lambda v: MT + gh - v / YMAX * gh  # noqa: E731
-    for v in range(0, YMAX + 1, 20):
-        dp.line((ML, fy(v), ML + gw, fy(v)), fill=(0, 0, 0) if v == 0 else (190, 190, 190), width=2 if v == 0 else 1)
-        dp.text((ML - 10, fy(v)), f'{v}', font=F(22), fill='black', anchor='rm')
-    for km10 in range(0, 21, 5):
-        km = km10 / 10
-        dp.line((fx(km), MT + gh, fx(km), MT + gh + 8), fill='black', width=2)
-        dp.text((fx(km), MT + gh + 12), f'{km:g}', font=F(22), fill='black', anchor='ma')
-    dp.text((ML + gw, PH - 4), '（km）', font=F(20), fill='black', anchor='rd')
-    dp.text((ML - 10, MT - 26), '（m）', font=F(20), fill='black', anchor='rm')
-    hs = np.array(s_['h'])
-    pts = [(fx(i / NS * 2.0), fy(v)) for i, v in enumerate(hs)]
-    dp.polygon([(fx(0), fy(0))] + pts + [(fx(2.0), fy(0))], fill=(200, 200, 200))
-    dp.line(pts, fill='black', width=3)
-    # 河川の位置（▼）
-    runs, cur = [], None
-    for i, r in enumerate(s_['riv']):
-        if r and cur is None:
-            cur = i
-        if not r and cur is not None:
-            runs.append((cur, i - 1)); cur = None
-    if cur is not None:
-        runs.append((cur, NS))
-    for i0, i1 in runs:
-        im_ = (i0 + i1) // 2
-        xr, yr = fx(im_ / NS * 2.0), fy(float(np.nanmin(hs[i0:i1 + 1])))
-        dp.polygon([(xr - 10, yr - 34), (xr + 10, yr - 34), (xr, yr - 16)], fill='black')
-        dp.text((xr, yr - 40), '河川', font=F(20), fill='black', anchor='md')
-    # 地点
-    ip = int(round(s_['off'] / 2.0 * NS))
-    xp, yp = fx(s_['off']), fy(hs[ip])
-    dp.line((xp, yp, xp, yp - 46), fill='black', width=2)
-    dp.ellipse((xp - 9, yp - 9, xp + 9, yp + 9), fill='white', outline='black', width=3)
-    dp.ellipse((xp - 3, yp - 3, xp + 3, yp + 3), fill='black')
-    label(dp, xp, yp - 58, s_['pt'], F(26), anchor='mm')
-    dp.text((ML + 8, MT + 4), s_['a'], font=F(28), fill='black')
-    dp.text((ML + gw - 8, MT + 4), s_['b'], font=F(28), fill='black', anchor='ra')
-    dp.rectangle((ML, MT, ML + gw, MT + gh), outline='black', width=2)
-    secs.append(pim)
-cap = Image.new('RGB', (PW, 44), 'white')
-ImageDraw.Draw(cap).text((PW // 2, 22), '地図中の線Ａ－Ｂ、Ｃ－Ｄに沿った断面（同じ縮尺）', font=F(24), fill='black', anchor='mm')
-fig2 = Image.new('RGB', (im2.width, im2.height + 70 + 44 + PH * 2), 'white')
+# （b）浸水の深さ（同じ範囲・同じ縮尺）
+dc = depth_classes(z2, W2, S2, E2, N2)
+assert dc.shape == h2.shape, (dc.shape, h2.shape)
+# 細かな斑点をならす（3×3の最頻値）
+dcs = np.argmax(np.stack([ndimage.uniform_filter((dc == k).astype(float), size=3) for k in (-1, 0, 1, 2)]), axis=0) - 1
+DGREY = {-1: 255, 0: 236, 1: 196, 2: 92}
+img3 = np.full(h2.shape, 255.0)
+for k, gv in DGREY.items():
+    img3[dcs == k] = gv
+seaF = np.isnan(h2) | split_water(wat2, 600)[0]
+rv_edge = riv_full & ~ndimage.binary_erosion(riv_full, iterations=2)
+img3[riv_full] = 255
+img3[rv_edge] = 30
+img3[seaF] = 255
+im3 = Image.fromarray(img3.clip(0, 255).astype(np.uint8)).convert('RGB')
+im3 = im3.resize(im2.size, Image.LANCZOS)
+d3 = ImageDraw.Draw(im3)
+for y, x in zip(*np.where(e2)):
+    d3.point((x, y), fill='black')
+for k in range(-im3.height, im3.width, 14):
+    for t in range(0, im3.height, 2):
+        x = k + t
+        if 0 <= x < im3.width and sea2[t, x]:
+            d3.point((x, t), fill=(120, 120, 120))
+mark_points(d3, px2, LABOFF)
+cx, cy = px2(*CASTLE)
+castle(d3, cx, cy, 11)
+sx, sy = px2(*STATION)
+station(d3, sx, sy, 9)
+for t, (lon, lat) in [('浅野川', (136.6800, 36.5640)), ('犀川', (136.6290, 36.5600))]:
+    x, y = px2(lon, lat)
+    label(d3, x, y, t, F(24), box=False)
+label(d3, 16, 14, '（b）河川が氾濫した場合に想定される浸水の深さ', F(30))
+north(d3, im3.width - 50, 20)
+scalebar(d3, im3.width - 230, im3.height - 26, kp2, '1km', F(22))
+d3.rectangle((1, 1, im3.width - 2, im3.height - 2), outline='black', width=3)
+leg3 = Image.new('RGB', (im3.width, 70), 'white')
+dl = ImageDraw.Draw(leg3)
+x = 10
+for k, t in [(-1, '浸水なし'), (0, '0.5m未満'), (1, '0.5〜3m'), (2, '3m以上')]:
+    gv = DGREY[k]
+    dl.rectangle((x, 18, x + 40, 48), fill=(gv, gv, gv), outline='black', width=2)
+    dl.text((x + 48, 20), t, font=F(22), fill='black')
+    x += 48 + dl.textlength(t, font=F(22)) + 26
+dl.rectangle((x, 26, x + 40, 40), fill='white', outline=(30, 30, 30), width=2)
+dl.text((x + 48, 20), '河川', font=F(22), fill='black')
+# 地点の周りの階級（ズーム15、7×7画素）を記録
+info['q2_depth_around'] = {}
+for nm in 'PQR':
+    xx, yy = g.to_px(D['q2'][nm]['lon'], D['q2'][nm]['lat'], z2, W2, N2)
+    win = dcs[int(yy) - 3:int(yy) + 4, int(xx) - 3:int(xx) + 4].ravel().tolist()
+    info['q2_depth_around'][nm] = {str(k): win.count(k) for k in sorted(set(win))}
+print('depth class around points', info['q2_depth_around'])
+fig2 = Image.new('RGB', (im2.width, (im2.height + 70) * 2 + 24), 'white')
 fig2.paste(im2, (0, 0))
 fig2.paste(leg, (0, im2.height))
-fig2.paste(cap, (0, im2.height + 70))
-for i, pim in enumerate(secs):
-    fig2.paste(pim, (0, im2.height + 70 + 44 + PH * i))
+fig2.paste(im3, (0, im2.height + 70 + 24))
+fig2.paste(leg3, (0, im2.height * 2 + 70 + 24))
 fig2.save(os.path.join(OUT, 'fig2_relief.png'), optimize=True)
-gwid = PW - ML - MR
-info['q2_vex'] = round(((PH - MT - MB) / YMAX) / (gwid / 2000), 2)
-print('fig2', fig2.size, 'vertical exaggeration', info['q2_vex'])
-for s_ in info['q2_sections']:
-    print(s_)
+print('fig2', fig2.size)
 
 # ───────── 図3（問3）新旧の写真と地図 ─────────
 W3, S3, E3, N3 = 136.6185, 36.5755, 136.6500, 36.5990
