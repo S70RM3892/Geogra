@@ -1,0 +1,71 @@
+{
+ "source": {
+  "dem": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+  "zoom": 7,
+  "borders": "Natural Earth 10m (world-atlas countries-10m)",
+  "retrieved": "2026-12-01"
+ },
+ "classes_m": [
+  "<50",
+  "50-200",
+  "200-500",
+  ">=500"
+ ],
+ "countries": {
+  "VNM": {
+   "shares_pct": [
+    29.2,
+    16.3,
+    21.2,
+    33.2
+   ],
+   "mean_elev_m": 396.0,
+   "check_le5m_pct": 16.4,
+   "pixels": 245642
+  },
+  "NLD": {
+   "shares_pct": [
+    97.2,
+    2.8,
+    0.1,
+    0.0
+   ],
+   "mean_elev_m": 9.0,
+   "check_le5m_pct": 60.1,
+   "pixels": 67006
+  },
+  "BGD": {
+   "shares_pct": [
+    89.0,
+    9.1,
+    1.6,
+    0.3
+   ],
+   "mean_elev_m": 27.0,
+   "check_le5m_pct": 12.9,
+   "pixels": 111840
+  },
+  "EGY": {
+   "shares_pct": [
+    9.2,
+    26.7,
+    48.4,
+    15.7
+   ],
+   "mean_elev_m": 302.0,
+   "check_le5m_pct": 4.3,
+   "pixels": 843468
+  },
+  "JPN": {
+   "shares_pct": [
+    18.7,
+    23.5,
+    29.1,
+    28.7
+   ],
+   "mean_elev_m": 381.0,
+   "check_le5m_pct": 5.7,
+   "pixels": 406663
+  }
+ }
+}

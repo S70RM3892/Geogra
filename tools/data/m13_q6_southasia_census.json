@@ -1,0 +1,24 @@
+{
+  "note": "通し演習13 第6問 問3で使う、各国の国勢調査による宗教別人口の割合（%）と総人口。2026-12-01にウェブ検索で複数の資料と照合して確認した値。",
+  "religion_pct": {
+    "インド": {"year": 2011, "ヒンドゥー教": 79.8, "イスラーム": 14.2, "仏教": 0.7, "キリスト教": 2.3, "その他": 3.0, "その他の内訳": "シク教1.7、ジャイナ教0.4、その他・不詳0.9"},
+    "バングラデシュ": {"year": 2022, "ヒンドゥー教": 7.95, "イスラーム": 91.04, "仏教": 0.61, "キリスト教": 0.30, "その他": 0.10},
+    "ネパール": {"year": 2021, "ヒンドゥー教": 81.19, "イスラーム": 5.09, "仏教": 8.21, "キリスト教": 1.76, "その他": 3.75, "その他の内訳": "キラント教3.17など"},
+    "スリランカ": {"year": 2012, "ヒンドゥー教": 12.6, "イスラーム": 9.7, "仏教": 70.2, "キリスト教": 7.4, "その他": 0.1}
+  },
+  "population": {
+    "インド": {"year": 2011, "total": 1210854977, "muslim": 172245158, "src": "Census of India 2011（C-01 宗教別人口）。ムスリム17.22千万人＝14.2%。"},
+    "バングラデシュ": {"year": 2022, "total": 165158616, "src": "Bangladesh Bureau of Statistics, Population and Housing Census 2022（速報・最終の集計人口）"},
+    "ネパール": {"year": 2021, "total": 29164578, "src": "National Statistics Office, National Population and Housing Census 2021"},
+    "スリランカ": {"year": 2012, "total": 20359439, "src": "Department of Census and Statistics, Census of Population and Housing 2012"}
+  },
+  "checked_with": [
+    "https://www.pewresearch.org/religion/2021/09/21/religious-composition-of-india/",
+    "https://gulfnews.com/world/asia/india/india-has-798-hindus-142-muslims-census-1.1572882",
+    "https://www.tbsnews.net/bangladesh/hindu-population-bangladesh-decreases-further-466170",
+    "https://www.thedailystar.net/node/3080646",
+    "https://theprint.in/world/nepals-81-19-per-cent-population-is-hindu-even-as-followers-of-hinduism-buddhism-decline-and-islam-christians-increase/1611622",
+    "https://www.statistics.gov.lk/abstract2021/CHAP2",
+    "https://en.wikipedia.org/wiki/Religion_in_Sri_Lanka"
+  ]
+}
