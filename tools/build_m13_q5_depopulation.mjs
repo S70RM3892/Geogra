@@ -181,18 +181,18 @@ function fig3pyr() {
 
 // =====================================================================
 // 問4 空き家（2003年・2023年）
-// タ＝大阪市、チ＝鹿児島県、ツ＝山梨県。凡例 サ＝賃貸・売却用及び二次的住宅を除く空き家、シ＝賃貸用の空き家。
+// タ＝大阪市、チ＝鹿児島県、ツ＝山口県。凡例 サ＝賃貸・売却用及び二次的住宅を除く空き家、シ＝賃貸用の空き家。
+// 売却用の空き家と二次的住宅は1つの凡例にまとめる（別荘の多さなどで県が決まらないように）。
 // 正解 ③（鹿児島県＝チ、賃貸・売却用及び二次的住宅を除く空き家＝サ）
 // =====================================================================
 const Q4 = D.q4;
-const Q4R = [['タ', '大阪市'], ['チ', '鹿児島県'], ['ツ', '山梨県']];
-const Q4SEG = [['other', 'サ', '#222', null], ['rent', 'シ', '#9a9a9a', null], ['sale', '売却用の空き家', '#fff', null], ['second', '二次的住宅', 'url(#hatch4)', null]];
+const Q4R = [['タ', '大阪市'], ['チ', '鹿児島県'], ['ツ', '山口県']];
+const Q4SEG = [['other', 'サ', '#222', null], ['rent', 'シ', '#9a9a9a', null], ['ss', '売却用の空き家・二次的住宅', '#fff', null]];
 function fig4() {
-  const width = 600, height = 330, L = 112, R = 60, T = 18, B = 84, xMax = 25;
+  const width = 600, height = 306, L = 112, R = 60, T = 18, B = 84, xMax = 25;
   const w = width - L - R;
   const x = (v) => L + (v / xMax) * w;
   let o = svgOpen(width, height);
-  o += `<defs><pattern id="hatch4" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#000" stroke-width="1.2"/></pattern></defs>`;
   const rows = [];
   for (const [sym, name] of [['全国', '全国'], ...Q4R]) for (const y of ['2003', '2023']) rows.push([sym, name, y]);
   const bh = 17, gap = 5, groupGap = 12;
@@ -203,7 +203,7 @@ function fig4() {
     if (prev && prev !== sym) y += groupGap;
     if (prev !== sym) o += txt(L - 78, y + bh + 5, sym, { size: sym.length > 1 ? 13 : 16, bold: sym.length === 1 });
     o += txt(L - 6, y + 12, yy + '年', { size: 11, anchor: 'end' });
-    const r = Q4[name][yy].rates;
+    const r0 = Q4[name][yy].rates, r = { ...r0, ss: r0.sale + r0.second };
     let acc = 0;
     for (const [k, , fill] of Q4SEG) {
       o += `<rect x="${x(acc).toFixed(1)}" y="${y}" width="${(x(acc + r[k]) - x(acc)).toFixed(1)}" height="${bh}" fill="${fill}" stroke="#000" stroke-width="0.7"/>`;
@@ -219,8 +219,8 @@ function fig4() {
   o += txt(L + w + 22, yb + 14, '（%）', { size: 11 });
   // 凡例
   const ly = yb + 30;
-  [['サ', '#222'], ['シ', '#9a9a9a'], ['売却用の空き家', '#fff'], ['二次的住宅', 'url(#hatch4)']].forEach(([s, fill], i) => {
-    const lx = L - 40 + i * 120;
+  [['サ', '#222'], ['シ', '#9a9a9a'], ['売却用の空き家・二次的住宅', '#fff']].forEach(([s, fill], i) => {
+    const lx = L - 20 + i * 110;
     o += `<rect x="${lx}" y="${ly}" width="18" height="12" fill="${fill}" stroke="#000" stroke-width="0.7"/>` + txt(lx + 24, ly + 11, s, { size: s.length === 1 ? 14 : 12, anchor: 'start', bold: s.length === 1 });
   });
   o += txt(L + w / 2, ly + 34, '数値は住宅総数に占める空き家の割合（空き家率）', { size: 11 });
@@ -326,7 +326,7 @@ ${choices(['Ａ', 'Ｂ', 'Ｃ'], perm3('カ', 'キ', 'ク'))}
 </section>
 
 <section>
-<p><span class="q">問4</span>　人口が減少する中で、空き家の増加が問題となっている。次の図4は、全国と、大阪市、鹿児島県、山梨県のいずれかであるタ〜ツについて、住宅総数に占める空き家の割合を、空き家の種類別に2003年と2023年について示したものであり、表5は、タ〜ツの空き家のうち一戸建の住宅の割合を示したものである。図4中の凡例サとシは、賃貸用の空き家、賃貸・売却用及び二次的住宅を除く空き家のいずれかである。鹿児島県に該当する記号と、賃貸・売却用及び二次的住宅を除く空き家に該当する凡例との組合せとして最も適当なものを、下の①〜⑥のうちから一つ選べ。${mark(23)}</p>
+<p><span class="q">問4</span>　人口が減少する中で、空き家の増加が問題となっている。次の図4は、全国と、大阪市、鹿児島県、山口県のいずれかであるタ〜ツについて、住宅総数に占める空き家の割合を、空き家の種類別に2003年と2023年について示したものであり、表5は、タ〜ツの空き家のうち一戸建の住宅の割合を示したものである。図4中の凡例サとシは、賃貸用の空き家、賃貸・売却用及び二次的住宅を除く空き家のいずれかである。鹿児島県に該当する記号と、賃貸・売却用及び二次的住宅を除く空き家に該当する凡例との組合せとして最も適当なものを、下の①〜⑥のうちから一つ選べ。${mark(23)}</p>
 <p class="figtitle">図4</p>
 ${fig4()}
 <p class="src" style="text-align:left">賃貸・売却用及び二次的住宅を除く空き家は、転勤・入院などのため居住世帯が長期にわたって不在の住宅や、建て替えなどのために取り壊すことになっている住宅など。二次的住宅は、別荘や、ふだん住んでいる住宅とは別に、残業で遅くなったときに寝泊まりするなどたまに使う住宅。<br>住宅・土地統計調査により作成。</p>

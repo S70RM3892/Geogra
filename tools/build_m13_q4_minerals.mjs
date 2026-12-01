@@ -263,8 +263,12 @@ chk(['IDN', 'CAN', 'AUS'].every((c) => ssr(c, 2024, 'coal') > 100 && ssr(c, 2024
 chk(ssr('IDN', 2024, 'oil') < 100 && ssr('AUS', 2024, 'oil') < 100 && ssr('CAN', 2024, 'oil') > 100, 'oil direction');
 // 問1
 chk(andes < 50, 'A: Andes < 50%'); chk(LI.AUS > LI.CHL && LI.CHL > LI.CHN && LI.CHN > LI.ARG, 'Li order AUS>CHL>CHN>ARG');
-chk(AT.AUS[1] < 0 && LI.AUS / (LI.CHL + LI.CHN) > 1.15, 'B: largest (AUS, S. hemisphere) > 2nd + 3rd, with a margin readable from the circles');
-chk(LI.AUS + LI.CHL + LI.CHN > 90 && LI.CHN < 20, 'C: top3 > 90% true, but China (N. hemisphere) < 20% -> C false');
+// Ｂ: 最大のオーストラリア（南半球）は2位チリの1.5倍を上回る（実際は約2倍。円は凡例の50とほぼ同じ／20よりやや大きい）
+chk(AT.AUS[1] < 0 && AT.CHL[1] < 0 && LI.AUS / LI.CHL > 1.8, 'B: largest (AUS, S. hemisphere) > 1.5 x 2nd (CHL), with a wide margin');
+// Ｃ: 上位3か国は別々の大陸（前半は正しい）。北半球の中国は 15.5% × 14.6万t ≒ 2.3万t で、5万t（34%以上＝2位チリの円より大きい必要）に遠く届かない
+const LI_TOT = us('lithium_t_li', 'Total6', 2022);
+chk(Math.round(LI_TOT / 1000) / 10 === 14.6, 'note: world Li total 14.6万t');
+chk(AT.CHN[1] > 0 && LI.CHN * LI_TOT / 100 < 25000 && 50000 / LI_TOT * 100 > LI.CHL, 'C false: China (N. hemisphere) ~2.3万t, far below 5万t');
 // 問3: 精錬に必要な電力量の割合（1.5万kWh/t）
 const AL = Object.fromEntries(Q3.map(([s, c, n]) => [c, { al: us('aluminum_kt', n, 2021), gen: Math.round(ow(c, 2021, 'electricity_generation') * 10) }]));
 const shr = (c) => (AL[c].al * 1.5 / 10) / AL[c].gen; // 千t×1.5万kWh = AL×0.15 億kWh、÷ 発電量（億kWh）
@@ -295,10 +299,10 @@ const P = `
 <div class="maps">
 ${['ア', 'イ', 'ウ'].map((s) => circleMap(FIG1[s], { title: s })).join('\n')}
 </div>
-<p class="src">統計年次は2022年。生産量は、コバルトとリチウムは金属の含有量、ボーキサイトは鉱石の重量による。世界の生産量の1%以上を占める国・地域のみを示した。リチウムの世界の生産量には、統計が公表されていないアメリカ合衆国を含まない。USGS（アメリカ地質調査所）の資料により作成。</p>
+<p class="src">統計年次は2022年。生産量は、コバルトとリチウムは金属の含有量、ボーキサイトは鉱石の重量による。世界の生産量の1%以上を占める国・地域のみを示した。リチウムの世界の生産量は14.6万tで、統計が公表されていないアメリカ合衆国を含まない。USGS（アメリカ地質調査所）の資料により作成。</p>
 <p>Ａ　アンデス山脈の高地に分布する塩湖の、塩分を多く含む地下水（かん水）からの生産が、世界の生産量の過半を占めている。<br>
-Ｂ　最大の生産国は南半球にあって、塩湖のかん水ではなく岩石中の鉱石を採掘して生産しており、その生産量は、2位と3位の国の生産量の合計を上回っている。<br>
-Ｃ　生産量の上位3か国の合計は世界の生産量の9割を超え、そのうち北半球にある国の生産量は、世界の生産量の2割を超えている。</p>
+Ｂ　最大の生産国は南半球にあって、塩湖のかん水ではなく岩石中の鉱石を採掘して生産しており、その生産量は、2位の国の生産量の1.5倍を上回っている。<br>
+Ｃ　生産量の上位3か国はそれぞれ異なる大陸にあり、そのうち北半球にある国の生産量は、5万tを上回っている。</p>
 ${choices(['図', '文'], [['ア', 'ア', 'ア', 'イ', 'イ', 'イ', 'ウ', 'ウ', 'ウ'], ['Ａ', 'Ｂ', 'Ｃ', 'Ａ', 'Ｂ', 'Ｃ', 'Ａ', 'Ｂ', 'Ｃ']])}
 </section>
 

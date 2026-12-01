@@ -133,8 +133,8 @@ def q3():
     return out
 
 
-# ---------------- 問4 空き家（山梨県・鹿児島県・大阪市・全国） ----------------
-Q4 = ('全国', '山梨県', '鹿児島県', '大阪市')
+# ---------------- 問4 空き家（山口県・鹿児島県・大阪市・全国） ----------------
+Q4 = ('全国', '山口県', '鹿児島県', '大阪市')
 
 
 def clean(s):
@@ -388,6 +388,12 @@ def shapes():
 
 def main():
     import sys
+    if sys.argv[1:] == ['q4']:  # 問4（空き家）だけを取り直して、既存の JSON に加える
+        d = json.load(open(OUT))
+        d['q4'] = q4()
+        json.dump(d, open(OUT, 'w'), ensure_ascii=False)
+        print('wrote', OUT, os.path.getsize(OUT) // 1024, 'KB')
+        return
     if sys.argv[1:] == ['q5_status']:  # 在留資格別の構成だけを取り直して、既存の JSON に加える
         d = json.load(open(OUT))
         d['q5_status'] = q5_status()

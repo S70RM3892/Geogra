@@ -27,7 +27,10 @@ for p in parts:
     bodies.append(f'<div class="daimon">{body}</div>')
     k = json.load(open(os.path.join(p, 'key.json'), encoding='utf-8'))
     keys += k['keys']; points += k['points']; ns += k['n']
-    kai.append(open(os.path.join(p, 'kaisetsu.md'), encoding='utf-8').read())
+    md = open(os.path.join(p, 'kaisetsu.md'), encoding='utf-8').read()
+    # 見出しを「## 問k　解答番号N　…」にそろえる（採点画面が問ごとに解説を差し込むため）
+    md = re.sub(r'^## 問(\d+)\s*[（(](\d+)[）)]\s*', r'## 問\1　解答番号\2　', md, flags=re.M)
+    kai.append(md)
 
 assert len(keys) == 30, f'マーク数が30でない: {len(keys)}'
 assert sum(points) == 100, f'配点の合計が100でない: {sum(points)}'
