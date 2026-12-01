@@ -48,6 +48,9 @@ h2.dai{{font-size:18px;border:2px solid #000;padding:4px 10px;display:inline-blo
 <p>大問6題（第1問13点・第2問12点・第3問21点・第4問17点・第5問20点・第6問17点）。最初から最後まで通して解くこと。</p></div>
 {''.join(bodies)}
 </main></body></html>'''
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from compress_images import compress_text, thin_paths  # noqa: E402
+page = compress_text(thin_paths(page))
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
 json.dump({'keys': keys, 'points': points, 'n': ns}, open(os.path.join(out, 'key.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 open(os.path.join(out, 'kaisetsu.md'), 'w', encoding='utf-8').write(f'# 通し演習{mid} 解答・解説\n\n' + '\n\n'.join(kai))
