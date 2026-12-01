@@ -77,7 +77,8 @@ const LI = (() => { // リチウム 2022年（リチウム含有量）。アメ�
   const y = 2022, tot = us('lithium_t_li', 'Total6', y);
   const v = {
     AUS: us('lithium_t_li', 'Australia, spodumene', y),
-    CHL: us('lithium_t_li', 'Chile, subsurface brine|Lithium carbonate', y) + us('lithium_t_li', 'Chile, subsurface brine|Lithium chloride', y) + us('lithium_t_li', 'Chile, subsurface brine|Lithium hydroxide', y),
+    // 水酸化リチウムは炭酸リチウムからつくるため、USGSの世界合計には含まれない（表の注4）。二重計上を避けて除く
+    CHL: us('lithium_t_li', 'Chile, subsurface brine|Lithium carbonate', y) + us('lithium_t_li', 'Chile, subsurface brine|Lithium chloride', y),
     CHN: us('lithium_t_li', 'China, lithium carbonate', y),
     ARG: us('lithium_t_li', 'Argentina, subsurface brine|Lithium carbonate', y) + us('lithium_t_li', 'Argentina, subsurface brine|Lithium chloride', y),
     BRA: us('lithium_t_li', 'Brazil, concentrate', y),
@@ -261,7 +262,8 @@ chk(ssr('IND', 2000, 'coal') < 100 && ssr('IND', 2024, 'coal') < 100 && ssr('IND
 chk(['IDN', 'CAN', 'AUS'].every((c) => ssr(c, 2024, 'coal') > 100 && ssr(c, 2024, 'gas') > 100), 'IDN/CAN/AUS coal & gas exporters');
 chk(ssr('IDN', 2024, 'oil') < 100 && ssr('AUS', 2024, 'oil') < 100 && ssr('CAN', 2024, 'oil') > 100, 'oil direction');
 // 問1
-chk(andes < 50, 'A: Andes < 50%'); chk(LI.AUS > LI.CHL && LI.CHL > LI.CHN && LI.CHN > LI.ARG, 'B: Li order AUS>CHL>CHN>ARG');
+chk(andes < 50, 'A: Andes < 50%'); chk(LI.AUS > LI.CHL && LI.CHL > LI.CHN && LI.CHN > LI.ARG, 'Li order AUS>CHL>CHN>ARG');
+chk(AT.AUS[1] < 0 && LI.AUS / (LI.CHL + LI.CHN) > 1.15, 'B: largest (AUS, S. hemisphere) > 2nd + 3rd, with a margin readable from the circles');
 chk(LI.AUS + LI.CHL + LI.CHN > 90 && LI.CHN < 20, 'C: top3 > 90% true, but China (N. hemisphere) < 20% -> C false');
 // 問3: 精錬に必要な電力量の割合（1.5万kWh/t）
 const AL = Object.fromEntries(Q3.map(([s, c, n]) => [c, { al: us('aluminum_kt', n, 2021), gen: Math.round(ow(c, 2021, 'electricity_generation') * 10) }]));
@@ -295,7 +297,7 @@ ${['ア', 'イ', 'ウ'].map((s) => circleMap(FIG1[s], { title: s })).join('\n')}
 </div>
 <p class="src">統計年次は2022年。生産量は、コバルトとリチウムは金属の含有量、ボーキサイトは鉱石の重量による。世界の生産量の1%以上を占める国・地域のみを示した。リチウムの世界の生産量には、統計が公表されていないアメリカ合衆国を含まない。USGS（アメリカ地質調査所）の資料により作成。</p>
 <p>Ａ　アンデス山脈の高地に分布する塩湖の、塩分を多く含む地下水（かん水）からの生産が、世界の生産量の過半を占めている。<br>
-Ｂ　生産量の上位3か国のうち2か国は南半球にあり、そのうち最大の生産国では、塩湖のかん水ではなく、岩石中の鉱石を採掘して生産している。<br>
+Ｂ　最大の生産国は南半球にあって、塩湖のかん水ではなく岩石中の鉱石を採掘して生産しており、その生産量は、2位と3位の国の生産量の合計を上回っている。<br>
 Ｃ　生産量の上位3か国の合計は世界の生産量の9割を超え、そのうち北半球にある国の生産量は、世界の生産量の2割を超えている。</p>
 ${choices(['図', '文'], [['ア', 'ア', 'ア', 'イ', 'イ', 'イ', 'ウ', 'ウ', 'ウ'], ['Ａ', 'Ｂ', 'Ｃ', 'Ａ', 'Ｂ', 'Ｃ', 'Ａ', 'Ｂ', 'Ｃ']])}
 </section>

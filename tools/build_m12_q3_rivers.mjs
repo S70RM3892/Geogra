@@ -50,12 +50,13 @@ const ratio = (a) => { const m = mean(a); return a.map((v) => v / m); };
 const mk = (s, cx, cy) => s.sq ? `<rect x="${cx - 3}" y="${cy - 3}" width="6" height="6" fill="#fff" stroke="#000" stroke-width="1.3"/>`
   : s.open ? `<circle cx="${cx}" cy="${cy}" r="3" fill="#fff" stroke="#000" stroke-width="1.3"/>` : `<circle cx="${cx}" cy="${cy}" r="2.6" fill="#000"/>`;
 // 月別の折れ線グラフ（共通）
-function monthChart({ series, yMax, yStep, yLabel, width = 300, height = 210, title = '', legendPos = null, ref = null, fmt = (v) => v }) {
+function monthChart({ series, yMax, yStep, yLabel, width = 300, height = 210, title = '', legendPos = null, ref = null, fmt = (v) => v, minor = 0 }) {
   const L = 46, R = 10, T = title ? 30 : 16, B = 30;
   const w = width - L - R, h = height - T - B;
   const x = (m) => L + ((m - 0.5) / 12) * w, y = (v) => T + h - (v / yMax) * h;
   let o = svgOpen(width, height);
   if (title) o += txt(width / 2, 18, title, { size: 15, bold: true });
+  if (minor) for (let v = minor; v < yMax - 1e-9; v += minor) o += `<line x1="${L}" y1="${y(v)}" x2="${L + w}" y2="${y(v)}" stroke="#eee"/>`;
   for (let v = 0; v <= yMax + 1e-9; v += yStep) o += `<line x1="${L}" y1="${y(v)}" x2="${L + w}" y2="${y(v)}" stroke="${v ? '#ddd' : '#000'}"/>` + txt(L - 5, y(v) + 4, fmt(v), { size: 10, anchor: 'end' });
   if (ref != null) o += `<line x1="${L}" y1="${y(ref)}" x2="${L + w}" y2="${y(ref)}" stroke="#000" stroke-dasharray="4 3"/>`;
   for (let m = 1; m <= 12; m++) o += txt(x(m), T + h + 14, m, { size: 10 });
@@ -124,11 +125,11 @@ const basel = clim(742, 1965, 1984), rees = clim(745, 1965, 1984);
 const ishi = clim(173, 1965, 1984), chik = clim(168, 1965, 1984);
 const fig5a = monthChart({
   series: [{ v: k1(rees), name: 'レース（下流）' }, { v: k1(basel), name: 'バーゼル（上流）', open: true, dash: '5 3' }],
-  yMax: 3.5, yStep: 0.5, yLabel: '（千m³/秒）', width: 360, height: 240, title: 'ライン川', legendPos: [200, 186], fmt: (v) => v.toFixed(1),
+  yMax: 3.5, yStep: 0.5, minor: 0.25, yLabel: '（千m³/秒）', width: 360, height: 280, title: 'ライン川', legendPos: [200, 226], fmt: (v) => v.toFixed(1),
 });
 const fig5b = monthChart({
   series: [{ v: ishi, name: '石狩川（石狩大橋）' }, { v: chik, name: '筑後川（瀬ノ下）', open: true, dash: '5 3' }],
-  yMax: 1200, yStep: 200, yLabel: '（m³/秒）', width: 360, height: 240, title: '日本の河川', legendPos: [170, 52],
+  yMax: 1200, yStep: 200, minor: 100, yLabel: '（m³/秒）', width: 360, height: 280, title: '日本の河川', legendPos: [170, 52],
 });
 const f2 = (v) => (v / 1000).toFixed(2);
 const nm = (st, col) => D.normals[st].months.map((r) => r[col]);
@@ -235,8 +236,8 @@ ${fig4}
 <p class="figtitle">表2</p>
 ${tab2}
 <p class="src">1991〜2020年の平年値。気象庁の資料により作成。</p>
-<div class="memo">ライン川のバーゼルでは、①<u>6月の流量が1月の約2倍になる。これは、アルプス山脈に積もった雪や氷河が、気温の上昇とともに融けるためである</u>。一方、下流のレースでは、②<u>流量が最も多いのは冬から春先で、夏から秋には少なくなる。ただし6〜8月には、レースの流量の半分以上を、バーゼルより上流の流域から流れてきた水が占めている</u>。<br>
-日本の河川では、石狩川は、③<u>4月の流量が最も多く、3月の約4倍になる。旭川では4月の降水量は3月より少ないが、月平均気温が4月に0℃を上回るので、冬の間に積もった雪が一気に融けて川に流れ込むためである</u>。筑後川は、④<u>7月の流量が最も多く、6月の約1.5倍になる。日田の降水量も7月には6月の1.5倍近くに増えており、7月の増水は、梅雨末期に雨の量が増えることによって説明できる</u>。</div>
+<div class="memo">ライン川のバーゼルでは、①<u>6月の流量が1月の約2倍になる。これは、アルプス山脈に積もった雪や氷河が、気温の上昇とともに融けるためである</u>。一方、下流のレースでは、②<u>流量が最も多いのは冬から春先で、夏から秋には少なくなる。ただし6〜11月には、どの月も、レースの流量の半分以上を、バーゼルより上流の流域から流れてきた水が占めている</u>。<br>
+日本の河川では、石狩川は、③<u>4月の流量が最も多く、3月の約4倍になる。旭川では4月の降水量は3月より少ないが、月平均気温が4月に0℃を上回るので、冬の間に積もった雪が一気に融けて川に流れ込むためである</u>。筑後川は、④<u>7月の流量が最も多く、6月の約1.5倍になる。日田の7月の降水量は6月よりわずかに多い程度であるが、6月から続く梅雨の雨で流域の土壌が水を多く含んだ状態になっているため、7月には降った雨のうち川に流れ出す割合が大きくなると考えられる</u>。</div>
 </section>
 
 <section>

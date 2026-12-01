@@ -2,6 +2,7 @@
 // データ: tools/data/m12_q4_services.json
 //   'wb'    … World Bank WDI（tools/build_m12_q4_services_data.py が取得）
 //   'estat' … e-Stat（商業動態統計・経済センサス・国勢調査・統計GIS。tools/build_m12_q4_services_estat.py が取得）
+//   'gsi'   … 国土地理院ベクトルタイル（図4の高速道路・鉄道・IC・熊本市役所。tools/build_m12_q4_services_gsi.py が取得）
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 const here = new URL('.', import.meta.url).pathname;
 const style = readFileSync(here + 'page_style.html', 'utf-8');
@@ -131,7 +132,7 @@ function fig4() {
   const X = (lon) => (lon - ext.w) * kx * sx, Y = (lat) => (ext.n - lat) * sx;
   const cls = (d) => (d >= 1000 ? 3 : d >= 500 ? 2 : d >= 100 ? 1 : 0);
   const FILL = ['#f2f2f2', '#c8c8c8', '#8c8c8c', '#4a4a4a'];
-  let o = svgOpen(width, height + 70);
+  let o = svgOpen(width, height + 88);
   o += `<defs><pattern id="hatch4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#999" stroke-width="1"/></pattern>`;
   o += `<pattern id="sea4" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fff"/><circle cx="3.5" cy="3.5" r="0.7" fill="#888"/></pattern>`;
   o += `<clipPath id="clip4"><rect x="0" y="0" width="${width}" height="${height}"/></clipPath></defs>`;
@@ -143,12 +144,35 @@ function fig4() {
     const d = v.rings.map((r) => 'M' + r.map(([lo, la]) => `${X(lo).toFixed(1)},${Y(la).toFixed(1)}`).join('L') + 'Z').join('');
     o += `<path d="${d}" fill="${fill}" stroke="#000" stroke-width="${isOut ? 0.6 : 0.9}" stroke-linejoin="round" fill-rule="evenodd"/>`;
   }
+  // 鉄道（JR・私鉄。路面電車は除く）と高速道路（国土地理院ベクトルタイル）
+  const G = J.gsi;
+  const pd = (line) => 'M' + line.map(([lo, la]) => `${X(lo).toFixed(1)},${Y(la).toFixed(1)}`).join('L');
+  const railD = G.rail.map((r) => pd(r.line)).join('');
+  const mwD = G.motorway.map(pd).join('');
+  o += `<path d="${railD}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="butt"/>`;
+  o += `<path d="${railD}" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="7 5"/>`;
+  o += `<path d="${railD}" fill="none" stroke="#000" stroke-width="0.8"/>`;
+  o += `<path d="${mwD}" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<path d="${mwD}" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // インターチェンジ（スマートインターチェンジを含む）とジャンクション
+  for (const v of Object.values(G.ic)) {
+    const [lo, la] = v.lonlat;
+    o += `<rect x="${(X(lo) - 4.5).toFixed(1)}" y="${(Y(la) - 4.5).toFixed(1)}" width="9" height="9" fill="#fff" stroke="#000" stroke-width="1.6"/>`;
+  }
+  // 熊本市役所（◎）
+  const [hx, hy] = [X(G.city_hall[0]), Y(G.city_hall[1])];
+  o += `<circle cx="${hx}" cy="${hy}" r="8" fill="#fff" stroke="#000" stroke-width="1.6"/><circle cx="${hx}" cy="${hy}" r="3.6" fill="#fff" stroke="#000" stroke-width="1.6"/>`;
   o += `</g><rect x="0" y="0" width="${width}" height="${height}" fill="none" stroke="#000"/>`;
   // 記号（各市町村の小地域の頂点の重心付近に置き、見やすい位置へ微調整）
-  const at = { '43442': [130.792, 32.737], '43216': [130.770, 32.890], '43447': [131.090, 32.680] };
+  const at = { '43442': [130.737, 32.774], '43216': [130.770, 32.890], '43447': [131.090, 32.680] };
   const name = { '43442': 'Ａ', '43216': 'Ｂ', '43447': 'Ｃ' };
+  // Ａは町域が細いので，記号を北側に置き，引き出し線で町域を指す
+  const leadA = [130.752, 32.7455];
+  o += `<line x1="${X(at['43442'][0])}" y1="${Y(at['43442'][1])}" x2="${X(leadA[0])}" y2="${Y(leadA[1])}" stroke="#fff" stroke-width="3.5"/>`;
+  o += `<line x1="${X(at['43442'][0])}" y1="${Y(at['43442'][1])}" x2="${X(leadA[0])}" y2="${Y(leadA[1])}" stroke="#000" stroke-width="1.3"/>`;
+  o += `<circle cx="${X(leadA[0])}" cy="${Y(leadA[1])}" r="2.6" fill="#000" stroke="#fff" stroke-width="1"/>`;
   for (const [c, [lo, la]] of Object.entries(at)) o += lbl(X(lo), Y(la) + 6, name[c], 17);
-  o += lbl(X(130.690), Y(32.815) + 5, '熊本市', 14);
+  o += lbl(X(130.640), Y(32.770) + 5, '熊本市', 14);
   o += lbl(X(131.19), Y(32.57), '宮崎県', 12);
   o += txt(X(130.53), Y(32.79), '有明海', { size: 12, anchor: 'start' });
   // 方位と縮尺
@@ -169,6 +193,12 @@ function fig4() {
   });
   o += `<rect x="${lx + 148}" y="${height + 38}" width="18" height="13" fill="url(#hatch4)" stroke="#000" stroke-width="0.8"/>` + txt(lx + 171, height + 49, '熊本県外', { size: 11.5, anchor: 'start' });
   o += `<rect x="${lx + 256}" y="${height + 38}" width="18" height="13" fill="url(#sea4)" stroke="#000" stroke-width="0.8"/>` + txt(lx + 279, height + 49, '海域', { size: 11.5, anchor: 'start' });
+  // 線と記号の凡例
+  const ly = height + 74;
+  o += `<line x1="${lx}" y1="${ly}" x2="${lx + 30}" y2="${ly}" stroke="#000" stroke-width="3.2"/>` + txt(lx + 36, ly + 4, '高速道路', { size: 11.5, anchor: 'start' });
+  o += `<rect x="${lx + 98}" y="${ly - 4.5}" width="9" height="9" fill="#fff" stroke="#000" stroke-width="1.6"/>` + txt(lx + 112, ly + 4, 'インターチェンジ・ジャンクション', { size: 11.5, anchor: 'start' });
+  o += `<line x1="${lx + 318}" y1="${ly}" x2="${lx + 352}" y2="${ly}" stroke="#000" stroke-width="3" stroke-dasharray="7 5"/><line x1="${lx + 318}" y1="${ly}" x2="${lx + 352}" y2="${ly}" stroke="#000" stroke-width="0.8"/>` + txt(lx + 358, ly + 4, '鉄道（路面電車を除く）', { size: 11.5, anchor: 'start' });
+  o += `<circle cx="${lx + 504}" cy="${ly}" r="7" fill="#fff" stroke="#000" stroke-width="1.4"/><circle cx="${lx + 504}" cy="${ly}" r="3.2" fill="#fff" stroke="#000" stroke-width="1.4"/>` + txt(lx + 516, ly + 4, '熊本市役所', { size: 11.5, anchor: 'start' });
   return o + '</svg>';
 }
 const retail = (gc) => C[gc]['I2_小売業'].emp;
@@ -179,17 +209,20 @@ const row4 = ([s, c]) => {
   return [s, (ch > 0 ? '+' : ch < 0 ? '−' : '') + Math.abs(ch).toFixed(1), p.day_night_ratio.toFixed(1), ((retail(c) / p.pop2020) * 1000).toFixed(1)];
 };
 
-// ---------- 問5: サービス輸出額の内訳（2023年）＋時差 ----------
-// Ｐ=フィリピン, Ｑ=マレーシア。マニラ（東経120度）とアメリカ合衆国東部（西経75度）の時差は13時間。
-// 東部の9時〜17時は、マニラの22時〜翌6時（カ）。正解 ①（Ｐ・カ）
-const Q5 = [['日本', 'JPN'], ['Ｐ', 'PHL'], ['Ｑ', 'MYS']];
+// ---------- 問5: サービス輸出額とその内訳（2023年）＋時差 ----------
+// Ｐ=アイルランド, Ｑ=フィリピン。どちらも「通信・コンピュータ・業務サービスなど」が7〜8割（79.0と73.5、比1.07）。
+// 決め手は保険・金融（9.5と0.8）、旅行（1.8と18.9）、サービス輸出額（4,315億ドルと483億ドル、日本は2,087億ドル）。
+// 時差: マニラ（東経120度、夏時間なし）とアメリカ合衆国西部（西経120度、7月は夏時間で1時間進む）。
+// 標準時の差は16時間、夏時間中は15時間。西部の8時〜17時は、フィリピンの23時〜翌8時（カ）。
+// キ（1時〜10時）は夏時間の1時間を逆向きに足して17時間差とした誤り。正解 ③（Ｑ・カ）
+const Q5 = [['日本', 'JPN'], ['Ｐ', 'IRL'], ['Ｑ', 'PHL']];
 const K5 = ['BX.GSR.TRVL.ZS', 'BX.GSR.TRAN.ZS', 'BX.GSR.INSF.ZS', 'BX.GSR.CMCP.ZS'];
 const comp5 = (c) => {
   const v = K5.map((k) => Math.round(g(c, k, 2023) * 10) / 10);
   return [...v, Math.round((100 - v.reduce((a, b) => a + b, 0)) * 10) / 10];
 };
 function fig5() {
-  const width = 600, L = 56, R = 34, T = 64, rowH = 34, gap = 16, w = width - L - R;
+  const width = 600, L = 56, R = 96, T = 64, rowH = 34, gap = 16, w = width - L - R;
   const height = T + Q5.length * (rowH + gap) + 26;
   const fills = ['#fff', '#bbb', '#000', '#666', 'url(#dots5)'];
   const legend = ['旅行', '輸送', '保険・金融', '通信・コンピュータ・業務サービスなど', 'その他'];
@@ -197,6 +230,7 @@ function fig5() {
   o += `<defs><pattern id="dots5" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1" fill="#000"/></pattern></defs>`;
   const lpos = [[L, 14], [L + 76, 14], [L + 152, 14], [L + 262, 14], [L, 36]];
   legend.forEach((s, i) => { const [x, y] = lpos[i]; o += `<rect x="${x}" y="${y}" width="18" height="12" fill="${fills[i]}" stroke="#000" stroke-width="0.8"/>` + txt(x + 24, y + 11, s, { size: 12, anchor: 'start' }); });
+  o += txt(L + w + R / 2 + 4, T - 18, 'サービス輸出額', { size: 11 }) + txt(L + w + R / 2 + 4, T - 5, '（億ドル）', { size: 11 });
   Q5.forEach(([s, c], j) => {
     const y = T + j * (rowH + gap);
     o += txt(L - 10, y + rowH / 2 + 5, s, { size: s.length > 1 ? 13 : 15, anchor: 'end', bold: s.length === 1 });
@@ -211,6 +245,7 @@ function fig5() {
       }
       x += bw;
     });
+    o += txt(L + w + R / 2 + 4, y + rowH / 2 + 5, okD(c, 2023), { size: 13 });
   });
   const yb = height - 20;
   for (let v = 0; v <= 100; v += 20) { const x = L + (v / 100) * w; o += `<line x1="${x}" y1="${yb - 4}" x2="${x}" y2="${yb}" stroke="#000"/>` + txt(x, yb + 13, v, { size: 10 }); }
@@ -262,10 +297,10 @@ ${choices(['コンビニエンスストア', 'ドラッグストア', '家電大
 </section>
 
 <section>
-<p><span class="q">問4</span>　大型の商業施設の立地は，地方都市の周辺でも変化している。次の図4は，熊本県の熊本市とその周辺の市町村を，人口密度によって塗り分けたものであり，図中のＡ〜Ｃは市町村を示している。また，表4は，熊本市と，Ａ〜Ｃのいずれかであるア〜ウについて，人口増減率，昼夜間人口比率，人口千人当たりの小売業従業者数を示したものである。Ａ〜Ｃとア〜ウとの正しい組合せを，下の①〜⑥のうちから一つ選べ。${mark(18)}</p>
+<p><span class="q">問4</span>　大型の商業施設の立地は，地方都市の周辺でも変化している。次の図4は，熊本県の熊本市とその周辺の市町村を人口密度によって塗り分け，高速道路と鉄道などを示したものであり，図中のＡ〜Ｃは市町村を示している。また，表4は，熊本市と，Ａ〜Ｃのいずれかであるア〜ウについて，人口増減率，昼夜間人口比率，人口千人当たりの小売業従業者数を示したものである。Ａ〜Ｃとア〜ウとの正しい組合せを，下の①〜⑥のうちから一つ選べ。${mark(18)}</p>
 <p class="figtitle">図4</p>
 ${fig4()}
-<p class="src">市町村の範囲は2020年。人口密度は2020年。国勢調査などにより作成。</p>
+<p class="src">市町村の範囲と人口密度は2020年。高速道路，鉄道，インターチェンジ・ジャンクション（スマートインターチェンジを含む）は2026年12月時点の国土地理院の地図による。国勢調査などにより作成。</p>
 <p class="figtitle">表4</p>
 ${tbl(['', '人口増減率（%）<br>2015〜2020年', '昼夜間人口比率<br>2020年', '人口千人当たりの<br>小売業従業者数（人）'], Q4.map(row4))}
 <p class="src">昼夜間人口比率は，夜間人口（常住人口）100人当たりの昼間人口。昼間人口は，通勤・通学による人口の移動のみを考慮したもの。小売業従業者数は2021年，人口千人当たりの値は2020年の人口による。国勢調査，経済センサスにより作成。</p>
@@ -273,15 +308,15 @@ ${choices(['Ａ', 'Ｂ', 'Ｃ'], perm3('ア', 'イ', 'ウ'))}
 </section>
 
 <section>
-<p><span class="q">問5</span>　情報通信技術の発達により，電話による問い合わせへの対応（コールセンター）などの業務を，賃金水準の低い国の企業に委託する動きが広がった。次の図5は，日本と，フィリピン，マレーシアのいずれかであるＰ・Ｑについて，サービス輸出額の内訳を示したものである。また，下の文章は，フィリピンのコールセンターについて述べたものである。フィリピンに該当するものと，文章中の空欄Ｘに当てはまる語句との組合せとして最も適当なものを，下の①〜④のうちから一つ選べ。${mark(19)}</p>
+<p><span class="q">問5</span>　情報通信技術の発達により，問い合わせへの対応（コールセンター）や事務処理，ソフトウェアの開発などの業務を，国外の企業に委託する動きが広がった。次の図5は，日本と，アイルランド，フィリピンのいずれかであるＰ・Ｑについて，サービス輸出額とその内訳を示したものである。また，下の文章は，フィリピンのコールセンターでの勤務について述べたものである。フィリピンに該当するものと，文章中の空欄Ｘに当てはまる語句との組合せとして最も適当なものを，下の①〜④のうちから一つ選べ。${mark(19)}</p>
 <p class="figtitle">図5</p>
 ${fig5()}
 <p class="src">統計年次は2023年。通信・コンピュータ・業務サービスなどには，通信，コンピュータ，情報のほか，法務・会計・事務処理などの業務サービス，特許などの使用料，建設などを含む。その他は，四つの項目のいずれにも含まれないもの。World Bank資料により作成。</p>
-<div class="memo">フィリピンでは，英語を話す人が多いことなどから，アメリカ合衆国の企業の問い合わせ対応を受託するコールセンターが多く立地している。フィリピンの標準時は東経120度，アメリカ合衆国東部の標準時は西経75度の経線を基準としている。フィリピンのコールセンターで，アメリカ合衆国東部の午前9時から午後5時までの問い合わせに対応する場合，フィリピンの時刻では（　Ｘ　）に勤務することになる。なお，夏時間は考えないものとする。</div>
-<p>Ｘ　カ　午後10時から翌日の午前6時まで　　キ　午後8時から翌日の午前4時まで</p>
+<div class="memo">フィリピンの標準時は東経120度の経線を基準としており，夏時間は採用していない。アメリカ合衆国西部の標準時は西経120度の経線を基準としており，3月から11月までの夏時間の期間には，時刻を標準時より1時間進める。7月に，フィリピンのコールセンターで，アメリカ合衆国西部の時刻で午前8時から午後5時までの問い合わせに対応する場合，フィリピンの時刻では（　Ｘ　）に勤務することになる。</div>
+<p>Ｘ　カ　午後11時から翌日の午前8時まで　　キ　午前1時から午前10時まで</p>
 ${two2('フィリピン', ['Ｐ', 'Ｑ'], 'Ｘ', ['カ', 'キ'])}
 </section>
-<p class="src" style="margin-top:32px">統計の出典：World Bank, World Development Indicators（2026年11月取得）。経済産業省「商業動態統計」，総務省・経済産業省「経済センサス‐活動調査」（2021年），総務省「国勢調査」（2020年），境界データは e-Stat 統計GIS（いずれも e-Stat により2026年12月取得）。</p>`;
+<p class="src" style="margin-top:32px">統計の出典：World Bank, World Development Indicators（2026年11月取得）。経済産業省「商業動態統計」，総務省・経済産業省「経済センサス‐活動調査」（2021年），総務省「国勢調査」（2020年），境界データは e-Stat 統計GIS（いずれも e-Stat により2026年12月取得）。図4の高速道路・鉄道などは国土地理院ベクトルタイル（2026年12月取得）。</p>`;
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">

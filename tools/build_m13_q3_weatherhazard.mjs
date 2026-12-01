@@ -3,6 +3,8 @@
 //         tools/data/m13_q3/saga.png・maps.json（tools/build_m13_q3_weatherhazard_maps.py が作成）
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { map } from './figs.mjs';
+import { feature } from 'topojson-client';
+import { geoPath, geoConicEquidistant, geoGraticule } from 'd3-geo';
 const here = new URL('.', import.meta.url).pathname;
 const style = readFileSync(here + 'page_style.html', 'utf-8');
 const outDir = new URL('../practice/m13_q3_weatherhazard/', import.meta.url).pathname;
@@ -28,18 +30,56 @@ const f1 = (x) => x.toFixed(1);
 
 // ---------- 問1: 台風の月別接近数（地方別） ----------
 // A=四国地方, B=関東甲信地方, C=伊豆諸島・小笠原諸島。ア=関東甲信, イ=伊豆・小笠原, ウ=四国（正解 ⑤）
-// 四国と関東甲信は年間の接近数がともに3.3個で、年間の数では決まらない。7月と10月の比較で決まる。
+// 四国と関東甲信は年間の接近数がともに3.3個で、年間の数では決まらない。図1（7月と10月の経路）と図2の7月・10月の値を突き合わせて決まる。
 const TY = D.typhoon.rows;
 const Q1 = [['ア', '関東甲信地方'], ['イ', '伊豆諸島、小笠原諸島'], ['ウ', '四国地方']];
-const fig1map = map({
-  width: 420, height: 400, extent: [[126, 25.5], [146, 41.5]], rotate: [-136, 0], detail: 50,
-  points: [
-    { lon: 133.5, lat: 33.6, label: 'A', dx: -14, dy: -10 },
-    { lon: 138.9, lat: 36.1, label: 'B', dx: -16, dy: -8 },
-    { lon: 139.8, lat: 33.1, label: 'C', dx: 16, dy: 4 },
-    { lon: 142.2, lat: 27.1, label: 'C', dx: 16, dy: 4 },
-  ],
-});
+// 図1: 7月と10月の台風の経路（2001〜2020年）。tools/build_m13_q3_weatherhazard_tracks.py が作成
+const TR = JSON.parse(readFileSync(here + 'data/m13_q3/tracks.json', 'utf-8'));
+const topo50 = JSON.parse(readFileSync(here + 'node_modules/world-atlas/countries-50m.json', 'utf-8'));
+const land50 = feature(topo50, topo50.objects.countries);
+const Q1PTS = [
+  { lon: 133.5, lat: 33.6, label: 'A', dx: -13, dy: -9 },
+  { lon: 138.9, lat: 36.1, label: 'B', dx: -14, dy: -9 },
+  { lon: 139.8, lat: 33.1, label: 'C', dx: 14, dy: 5 },
+  { lon: 142.2, lat: 27.1, label: 'C', dx: 14, dy: 5 },
+];
+function fig1tracks() {
+  const pw = 340, ph = 330, gap = 10, width = pw * 2 + gap, height = ph + 26;
+  const ext = [[121, 21], [149, 43]];
+  let o = svgOpen(width, height);
+  o += `<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#333"/></marker>`;
+  ['7', '10'].forEach((_, k) => { o += `<clipPath id="c1${k}"><rect x="${k * (pw + gap)}" y="24" width="${pw}" height="${ph}"/></clipPath>`; });
+  o += '</defs>';
+  ['7', '10'].forEach((m, k) => {
+    const ox = k * (pw + gap), oy = 24;
+    const proj = geoConicEquidistant().parallels([25, 40]).rotate([-135, 0]).fitExtent([[ox + 2, oy + 2], [ox + pw - 2, oy + ph - 2]], { type: 'MultiPoint', coordinates: [ext[0], ext[1], [ext[0][0], ext[1][1]], [ext[1][0], ext[0][1]]] });
+    const path = geoPath(proj);
+    o += `<g clip-path="url(#c1${k})"><rect x="${ox}" y="${oy}" width="${pw}" height="${ph}" fill="#fff"/>`;
+    for (const f of land50.features) o += `<path d="${path(f)}" fill="#d4d4d4" stroke="#888" stroke-width="0.4"/>`;
+    o += `<path d="${path(geoGraticule().step([10, 10]).extent([[110, 10], [160, 50]])())}" fill="none" stroke="#999" stroke-width="0.5" stroke-dasharray="3 3"/>`;
+    for (const sg of TR.months[m].segments) {
+      o += `<path d="${path({ type: 'LineString', coordinates: sg.pts })}" fill="none" stroke="#333" stroke-width="0.7" stroke-opacity="0.8" marker-end="url(#ah1)"/>`;
+    }
+    for (const p of Q1PTS) {
+      const [x, y] = proj([p.lon, p.lat]);
+      o += `<circle cx="${x}" cy="${y}" r="5" fill="#000" stroke="#fff" stroke-width="1.5"/>`;
+      o += `<rect x="${x + p.dx - 8}" y="${y + p.dy - 13}" width="16" height="17" fill="#fff" stroke="#000" stroke-width="0.8"/>` + txt(x + p.dx, y + p.dy, p.label, { size: 14, bold: true });
+    }
+    // 緯線・経線の値
+    for (const la of [30, 40]) { const [, y] = proj([121, la]); o += txt(ox + 4, y - 3, `${la}°N`, { size: 9, anchor: 'start', fill: '#555' }); }
+    for (const lo of [130, 140]) { const [x] = proj([lo, 21]); o += txt(x + 3, oy + ph - 5, `${lo}°E`, { size: 9, anchor: 'start', fill: '#555' }); }
+    // 300kmのものさし（北緯25度付近、東経145度から西へ）
+    const [sx0, sy0] = proj([148.2, 22.6]);
+    const dlon = 300 / (111.32 * Math.cos(22.6 * Math.PI / 180));
+    const [sx1] = proj([148.2 - dlon, 22.6]);
+    o += `<rect x="${sx1 - 4}" y="${sy0 - 16}" width="${sx0 - sx1 + 8}" height="22" fill="#fff" opacity="0.9"/>`;
+    o += `<line x1="${sx1}" y1="${sy0}" x2="${sx0}" y2="${sy0}" stroke="#000" stroke-width="2"/><line x1="${sx1}" y1="${sy0 - 4}" x2="${sx1}" y2="${sy0 + 3}" stroke="#000"/><line x1="${sx0}" y1="${sy0 - 4}" x2="${sx0}" y2="${sy0 + 3}" stroke="#000"/>`;
+    o += txt((sx0 + sx1) / 2, sy0 - 5, '300km', { size: 10 });
+    o += `</g><rect x="${ox}" y="${oy}" width="${pw}" height="${ph}" fill="none" stroke="#000"/>`;
+    o += txt(ox + pw / 2, 17, `${m}月`, { size: 15, bold: true });
+  });
+  return o + '</svg>';
+}
 function fig1bars() {
   const pw = 228, ph = 190, gap = 6;
   const width = pw * 3 + gap * 2, height = ph;
@@ -277,10 +317,10 @@ const P = `
 <p class="lead">気象とそれに伴う災害に関する次の問い（問1〜6）に答えよ。</p>
 
 <section>
-<p><span class="q">問1</span>　台風が日本に接近する時期は、地域によって異なる。次の図1中のＡ〜Ｃは、日本のいくつかの地方の位置を示したものであり、図2中のア〜ウは、Ａ〜Ｃのいずれかの地方について、台風の月別の平均接近数を示したものである。Ａ〜Ｃとア〜ウとの正しい組合せを、下の①〜⑥のうちから一つ選べ。${mark(9)}</p>
+<p><span class="q">問1</span>　台風が日本に接近する時期は、地域によって異なる。次の図1は、7月と10月について、2001〜2020年に台風の中心が通過した経路を示したものであり、図中のＡ〜Ｃは日本のいくつかの地方の位置を示している。また、図2中のア〜ウは、Ａ〜Ｃのいずれかの地方について、台風の月別の平均接近数を示したものである。図1と図2をもとに、Ａ〜Ｃとア〜ウとの正しい組合せを、下の①〜⑥のうちから一つ選べ。${mark(9)}</p>
 <p class="figtitle">図1</p>
-${fig1map}
-<p class="src">Ａは四国地方、Ｂは関東甲信地方、Ｃは伊豆諸島と小笠原諸島（Ｃの地点は2か所）。</p>
+${fig1tracks()}
+<p class="src">線は、その月（日本時間）のうちに台風であった間の、6時間ごとの中心の位置を結んだもので、矢印は進んだ向きを示す。Ａは四国地方、Ｂは関東甲信地方、Ｃは伊豆諸島と小笠原諸島（Ｃの地点は2か所）。気象庁「台風位置表」により作成。</p>
 <p class="figtitle">図2</p>
 ${fig1bars()}
 <p class="src">接近数は、台風の中心がその地方のいずれかの気象官署などから300km以内に入った台風の数。1991〜2020年の平均値。値が0.05個未満の月は棒を描いていない。気象庁資料により作成。</p>
@@ -324,7 +364,7 @@ ${tbl(['', '満潮位の最高<br>（m）', '干潮位の最低<br>（m）', '1�
   ['大阪', m2(TD.OS.max_high_cm_TP), m2(TD.OS.min_low_cm_TP), m2(TD.OS.max_daily_range_cm)]])}</div>
 </div>
 <p class="src">表2は地理院タイル（標高）による周辺の値の中央値。表3は2025年の天文潮位の推算値で、潮位は標高で示した。大浦は図6の範囲の南約15kmにある。気象庁資料により作成。</p>
-<div class="memo">佐賀平野の海岸部は、干潟を堤防で囲んで陸地にする干拓によって南へ広がってきた。図6をみると、高潮による浸水が想定される範囲は、①<u>海岸線から北へ10km以上離れたところまで広がっている</u>。表2をみると、②<u>地点クは海岸に近いが、内陸の地点キより標高が高い</u>。表3をみると、有明海は潮位差が大きく、③<u>大浦の満潮位の最高は大阪の2倍以上で、大潮の満潮のころには地点キの標高を上回る</u>。このため、台風の接近が大潮の満潮と重なると浸水の危険が高まる。また、図6と表2・表3を合わせてみると、④<u>表2の地点のうち、浸水深が5m以上と想定される区域にある地点の標高は、いずれも大浦の満潮位の最高より低い</u>。</div>
+<div class="memo">佐賀平野の海岸部は、干潟を堤防で囲んで陸地にする干拓によって南へ広がってきた。図6をみると、高潮による浸水が想定される範囲は、①<u>海岸線から北へ10km以上離れたところまで広がっている</u>。図6と表2・表3を合わせてみると、②<u>表2の地点のうち、浸水深の区分が最も浅い区域にある地点は、標高が最も高いが、その標高でも大浦の1日の潮位差の最大に及ばない</u>。表3をみると、有明海は潮位差が大きく、③<u>大浦の満潮位の最高は大阪の2倍以上で、大潮の満潮のころには地点キの標高を上回る</u>。このため、台風の接近が大潮の満潮と重なると浸水の危険が高まる。また、④<u>表2の地点のうち、浸水深が5m以上と想定される区域にある地点の標高は、いずれも大浦の満潮位の最高より低い</u>。</div>
 </section>
 
 <section>

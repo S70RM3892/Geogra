@@ -266,31 +266,41 @@ const hh = (c) => m(c).hh;
 const pct = (a, b) => f1((a / b) * 100);
 const two3 = (h1, a, h2, b) => choices([h1, h2], [[a[0], a[0], a[1], a[1], a[2], a[2]], [b[0], b[1], b[0], b[1], b[0], b[1]]]);
 
-// ========== 問6: 4つの市町の昼夜間人口比率の変化（1990年との差） ==========
-// ①＝摂津市、②＝田尻町、③＝泉南市、④＝泉佐野市（正解 ④ 泉佐野市）
-// 1990→1995年に流入人口が増えた3市町（空港島に区域をもつ）のうち、流入人口の増加数÷夜間人口で泉佐野市（約＋10）を田尻町（約＋57）・泉南市（約＋6）と分ける。
-const Q6 = [['①', '27224', ''], ['②', '27362', '7,4'], ['③', '27228', '2,3'], ['④', '27213', '10,3,2,3']];
+// ========== 問6: 4つの市町の昼夜間人口比率の変化（空港の開港後、1995年との差） ==========
+// ①＝泉南市、②＝泉佐野市、③＝摂津市、④＝田尻町（正解 ② 泉佐野市）
+// 表5の1995→2005年の（流入人口の増減−流出人口の増減）÷夜間人口で、泉佐野市（約−0.4）を田尻町（約−5〜−6）・摂津市（約＋4）・泉南市（約＋7）と分ける。
+// 泉佐野市は流入人口が増えた（＋1,019）が、流出人口がそれ以上に増えた（＋1,433）。差の絶対値は田尻町（−380）とほぼ同じで、夜間人口で割って初めて分かれる。
+const Q6 = [['①', '27228', '2,3', 'sq'], ['②', '27213', '', 'ci'], ['③', '27224', '8,4', 'tr'], ['④', '27362', '10,3,2,3', 'di']];
 const Q6TAB = [['泉佐野市', '27213'], ['摂津市', '27224'], ['泉南市', '27228'], ['田尻町', '27362']];
-const DNY = ['1990', '1995', '2000', '2005', '2010', '2015', '2020'];
-const d6 = (c, yy) => Math.round((dn(c, yy).ratio - dn(c, '1990').ratio) * 10) / 10;
+const DNY = ['1995', '2000', '2005', '2010', '2015', '2020'];
+const BASE6 = '1995', Y6B = '2005';
+const d6 = (c, yy) => Math.round((dn(c, yy).ratio - dn(c, BASE6).ratio) * 10) / 10;
+const sgn = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
+const marker = (k, x, y) => {
+  if (k === 'sq') return `<rect x="${(x - 3.2).toFixed(1)}" y="${(y - 3.2).toFixed(1)}" width="6.4" height="6.4" fill="#fff" stroke="#000" stroke-width="1.3"/>`;
+  if (k === 'tr') return `<path d="M${x.toFixed(1)},${(y - 4.2).toFixed(1)} l4,7 h-8 z" fill="#000"/>`;
+  if (k === 'di') return `<path d="M${x.toFixed(1)},${(y - 4.5).toFixed(1)} l4,4.5 l-4,4.5 l-4,-4.5 z" fill="#fff" stroke="#000" stroke-width="1.3"/>`;
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#000"/>`;
+};
 function fig6done() {
-  const width = 600, height = 330, L = 50, R = 110, T = 22, B = 40, y0 = -10, y1 = 60;
+  const width = 600, height = 380, L = 50, R = 120, T = 22, B = 40, y0 = -30, y1 = 10;
   const w = width - L - R, h = height - T - B;
-  const x = (yy) => L + ((+yy - 1990) / 30) * w, y = (v) => T + h - ((v - y0) / (y1 - y0)) * h;
+  const x = (yy) => L + ((+yy - 1995) / 25) * w, y = (v) => T + h - ((v - y0) / (y1 - y0)) * h;
   let o = svgOpen(width, height);
-  for (let v = y0; v <= y1; v += 5) o += `<line x1="${L}" y1="${y(v)}" x2="${L + w}" y2="${y(v)}" stroke="${v === 0 ? '#555' : v % 10 ? '#eee' : '#ccc'}"/>` + (v % 10 ? '' : txt(L - 6, y(v) + 4, v > 0 ? '+' + v : v, { anchor: 'end' }));
+  for (let v = y0; v <= y1; v += 1) o += `<line x1="${L}" y1="${y(v)}" x2="${L + w}" y2="${y(v)}" stroke="${v === 0 ? '#444' : v % 5 ? '#f1f1f1' : '#c8c8c8'}"/>` + (v % 5 ? '' : txt(L - 6, y(v) + 4, v > 0 ? '+' + v : v === 0 ? '0' : '−' + -v, { anchor: 'end' }));
   for (const yy of DNY) o += `<line x1="${x(yy)}" y1="${y(y0)}" x2="${x(yy)}" y2="${y(y0) + 4}" stroke="#000"/>` + txt(x(yy), y(y0) + 17, yy);
   o += txt(L + w, y(y0) + 32, '（年）', { anchor: 'end', size: 10 }) + txt(L - 6, T - 8, 'ポイント', { anchor: 'start', size: 10 });
   o += `<rect x="${L}" y="${T}" width="${w}" height="${h}" fill="none" stroke="#000"/>`;
   for (const [, c, dash] of Q6) {
     const pts = DNY.map((yy) => `${x(yy).toFixed(1)},${y(d6(c, yy)).toFixed(1)}`).join(' ');
-    o += `<polyline points="${pts}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="${dash}"/>`;
-    DNY.forEach((yy) => { o += `<circle cx="${x(yy).toFixed(1)}" cy="${y(d6(c, yy)).toFixed(1)}" r="2.2" fill="#000"/>`; });
+    o += `<polyline points="${pts}" fill="none" stroke="#000" stroke-width="1.8" stroke-dasharray="${dash}"/>`;
   }
+  for (const [, c, , mk] of Q6) DNY.forEach((yy) => { o += marker(mk, x(yy), y(d6(c, yy))); });
   const lx = L + w + 18, ly = T + 16; // 凡例（線種）は図の外に置く
-  o += `<rect x="${lx - 8}" y="${ly - 12}" width="96" height="${Q6.length * 17 + 8}" fill="#fff" stroke="#000" stroke-width="0.6"/>`;
-  Q6.forEach(([s, , dash], i) => {
-    o += `<line x1="${lx}" y1="${ly + i * 17}" x2="${lx + 50}" y2="${ly + i * 17}" stroke="#000" stroke-width="2" stroke-dasharray="${dash}"/>` + txt(lx + 58, ly + i * 17 + 5, s, { size: 14, bold: true, anchor: 'start' });
+  o += `<rect x="${lx - 8}" y="${ly - 12}" width="106" height="${Q6.length * 19 + 6}" fill="#fff" stroke="#000" stroke-width="0.6"/>`;
+  Q6.forEach(([s, , dash, mk], i) => {
+    const yy = ly + i * 19;
+    o += `<line x1="${lx}" y1="${yy}" x2="${lx + 56}" y2="${yy}" stroke="#000" stroke-width="1.8" stroke-dasharray="${dash}"/>` + marker(mk, lx + 28, yy) + txt(lx + 66, yy + 5, s, { size: 14, bold: true, anchor: 'start' });
   });
   return o + '</svg>';
 }
@@ -405,16 +415,16 @@ ${two3('Ｄ', ['サ', 'シ', 'ス'], 'Ｘ', ['ｆ', 'ｇ'])}
 </section>
 
 <section>
-<p><span class="q">問6</span>　ミナトさんたちは，大阪湾の埋立地にある関西国際空港の対岸の市町と，大阪市の北東に接する摂津市について，昼夜間人口比率の変化を調べた。次の図6は，図7に示した4市町について，昼夜間人口比率の1990年の値との差の推移を示したものであり，表5は，それらの市町の夜間人口と流入人口を示したものである。図6中の①〜④は，泉佐野市，摂津市，泉南市，田尻町のいずれかである。泉佐野市に該当するものを，図6中の①〜④のうちから一つ選べ。${mark(25)}</p>
+<p><span class="q">問6</span>　ミナトさんたちは，大阪湾の埋立地にある関西国際空港の対岸の市町と，大阪市の北東に接する摂津市について，空港が開港した1994年より後の昼夜間人口比率の変化を調べた。次の図6は，図7に示した4市町について，昼夜間人口比率の1995年の値との差の推移を示したものであり，表5は，それらの市町の夜間人口と，流入人口・流出人口の増減を示したものである。図6中の①〜④は，泉佐野市，摂津市，泉南市，田尻町のいずれかである。泉佐野市に該当するものを，図6中の①〜④のうちから一つ選べ。${mark(25)}</p>
 <div class="row">${fig6done()}</div>
 <p class="figtitle">図6</p>
-<p class="src">各年の昼夜間人口比率から，その市町の1990年の昼夜間人口比率を引いた値（ポイント）。昼夜間人口比率は，夜間人口100に対する昼間人口の値。国勢調査により作成。</p>
+<p class="src">各年の昼夜間人口比率から，その市町の1995年の昼夜間人口比率を引いた値（ポイント）。昼夜間人口比率は，夜間人口100に対する昼間人口の値。国勢調査により作成。</p>
 <div class="row">${fig7()}${fig7b()}</div>
 <p class="figtitle">図7</p>
 <p class="src">左の図の灰色は4市町。右の図は空港の付近の拡大図で，太線は4市町のうち3市町の境界。</p>
 <p class="figtitle">表5</p>
-${tbl(['', '夜間人口<br>1990年（人）', '夜間人口<br>1995年（人）', '流入人口<br>1990年（人）', '流入人口<br>1995年（人）'], Q6TAB.map(([name, c]) => [name, fmt(dn(c, '1990').night), fmt(dn(c, '1995').night), fmt(dn(c, '1990').in), fmt(dn(c, '1995').in)]))}
-<p class="src">流入人口は，他の市区町村から通勤・通学してくる人。国勢調査により作成。</p>
+${tbl(['', '夜間人口<br>1995年（人）', '夜間人口<br>2005年（人）', '流入人口の増減<br>1995〜2005年（人）', '流出人口の増減<br>1995〜2005年（人）'], Q6TAB.map(([name, c]) => [name, fmt(dn(c, BASE6).night), fmt(dn(c, Y6B).night), sgn(dn(c, Y6B).in - dn(c, BASE6).in), sgn(dn(c, Y6B).out - dn(c, BASE6).out)]))}
+<p class="src">流入人口は他の市区町村から通勤・通学してくる人，流出人口は他の市区町村へ通勤・通学する人。増減は1995年から2005年にかけての増減数。国勢調査により作成。</p>
 </section>
 <p class="src" style="margin-top:32px">統計の出典：総務省統計局「国勢調査」（令和2年国勢調査の人口等基本集計・従業地・通学地集計，国勢調査 時系列データ。e-Stat，2026年12月取得）。地図：e-Stat 統計GIS 境界データ（令和2年国勢調査 小地域）を市区町村ごとにまとめて作成。</p>`;
 
@@ -431,4 +441,4 @@ console.log('wrote', (html.length / 1024).toFixed(0), 'KB');
 console.log('Q3', Q3BARS.map(([s, c]) => [s, m(c).name, odShare(c)]));
 console.log('Q5', OSAKA_WARDS.map((c) => [m(c).name, g0020(c).toFixed(1)]).join(' '));
 console.log('Q5 65+', Q5TAB.map(([s, c]) => [s, m(c).name, a3(c, 2000).p65, a3(c, 2020).p65, (a3(c, 2020).p65 / a3(c, 2000).p65).toFixed(2), ((a3(c, 2020).pct65 * a3(c, 2020).pop) / (a3(c, 2000).pct65 * a3(c, 2000).pop)).toFixed(2)]));
-console.log('Q6', Q6.map(([s, c]) => [s, m(c).name, DNY.map((y) => d6(c, y)).join('/'), ((dn(c, '1995').in / dn(c, '1995').night - dn(c, '1990').in / dn(c, '1990').night) * 100).toFixed(1)]));
+console.log('Q6', Q6.map(([s, c]) => [s, m(c).name, DNY.map((y) => d6(c, y)).join('/'), 'approx', (((dn(c, Y6B).in - dn(c, BASE6).in) - (dn(c, Y6B).out - dn(c, BASE6).out)) / dn(c, Y6B).night * 100).toFixed(2), 'exact', (((dn(c, Y6B).in - dn(c, Y6B).out) / dn(c, Y6B).night - (dn(c, BASE6).in - dn(c, BASE6).out) / dn(c, BASE6).night) * 100).toFixed(2)]));

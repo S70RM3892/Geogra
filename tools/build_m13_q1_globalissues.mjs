@@ -31,15 +31,19 @@ const lbl = (x, y, s, size = 15) => {
 const tbl = (head, rows) => `<table><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table>`;
 
 // ---------- 問1: 援助国の二国間ODA（純額）の地域別配分（2000年・2023年） ----------
-// ア=フランス, イ=アメリカ合衆国, ウ=イギリス（正解 ⑤）
-// 最初に目が行く最大の帯（サハラ以南アフリカ）は、アとウが2000年 50.8 と 53.4（比1.05）、2023年 45.0 と 46.9（比1.04）でほぼ同じ。
-// アとウを分けるのは2000年の南アジア（0.5 と 16.2）と中東・北アフリカ（31.1 と 4.1）。イは2000年のラテンアメリカ（22.9）と2023年のヨーロッパ・中央アジア（32.9）。
+// ア=フランス, イ=ドイツ, ウ=イギリス（正解 ⑤）。3か国は2000年の二国間ODAの総額がほぼ同じ（27.8, 28.7, 27.5億ドル）。
+// 凡例のＸ（南アジア）とＹ（中東・北アフリカ）を伏せる。Ｘ・Ｙの解読には、2023年にＹがどの国でも大きいこと、
+// 注（アフガニスタン・パキスタンは中東・北アフリカに含む）と表1（アフガニスタン・イエメン向けの急増）の突き合わせが要る。
+// 解読を逆にすると、イギリスとフランスが入れ替わった ② になる。
 const REG = [
-  ['SSF', 'サハラ以南アフリカ'], ['MEA', '中東・北アフリカ'], ['SAS', '南アジア'],
+  ['SSF', 'サハラ以南アフリカ'], ['SAS', 'Ｘ'], ['MEA', 'Ｙ'],
   ['EAS', '東アジア・太平洋'], ['LCN', 'ラテンアメリカ・カリブ'], ['ECA', 'ヨーロッパ・中央アジア'],
 ];
-const Q1 = [['ア', 'FRA'], ['イ', 'USA'], ['ウ', 'GBR']];
+const Q1 = [['ア', 'FRA'], ['イ', 'DEU'], ['ウ', 'GBR']];
 const Q1Y = [2000, 2023];
+const Q1T = [['バングラデシュ', 'BGD'], ['ネパール', 'NPL'], ['アフガニスタン', 'AFG'], ['イエメン', 'YEM']];
+const sum3 = (c, y) => Q1.reduce((a, [, d]) => a + g(c, `DC.DAC.${d}L.CD`, y), 0) / 1e8; // 億ドル
+const alloc3 = (y) => Q1.reduce((a, [, d]) => a + REG.reduce((b, [r]) => b + g(r, `DC.DAC.${d}L.CD`, y), 0), 0) / 1e8;
 // 地域別の額の合計を100とした割合（整数、最大剰余法で合計100にそろえる）
 function shares(donor, y) {
   const k = `DC.DAC.${donor}L.CD`;
@@ -52,8 +56,8 @@ function shares(donor, y) {
   raw.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { fl[i]++; rest--; } });
   return { raw, int: fl };
 }
-const FILLS = ['#222', 'url(#hatch)', '#888', '#fff', '#c8c8c8', 'url(#dots)'];
-const TEXTFILL = ['#fff', '#000', '#fff', '#000', '#000', '#000'];
+const FILLS = ['#222', '#888', 'url(#hatch)', '#fff', '#c8c8c8', 'url(#dots)'];
+const TEXTFILL = ['#fff', '#fff', '#000', '#000', '#000', '#000'];
 function fig1() {
   const width = 640, L = 92, R = 16, T = 70, rowH = 26, gapIn = 4, gapOut = 18;
   const w = width - L - R;
@@ -78,8 +82,9 @@ function fig1() {
       int.forEach((v, i) => {
         const bw = (v / 100) * w;
         o += `<rect x="${x}" y="${y}" width="${bw}" height="${rowH}" fill="${FILLS[i]}" stroke="#000" stroke-width="0.8"/>`;
-        if (v >= 5) {
-          if (FILLS[i].startsWith('url')) o += `<rect x="${x + bw / 2 - 10}" y="${y + rowH / 2 - 8}" width="20" height="15" fill="#fff"/>`;
+        if (v >= 3) {
+          const lw = Math.min(20, bw - 3);
+          if (FILLS[i].startsWith('url')) o += `<rect x="${x + bw / 2 - lw / 2}" y="${y + rowH / 2 - 8}" width="${lw}" height="15" fill="#fff"/>`;
           o += txt(x + bw / 2, y + rowH / 2 + 4, v, { size: 11, fill: TEXTFILL[i] });
         }
         x += bw;
@@ -204,14 +209,14 @@ const html0 = `
 <p class="lead">地球的課題と国際協力に関する次の問い（問1〜4）に答えよ。</p>
 
 <section>
-<p><span class="q">問1</span>　政府開発援助（ODA）を供与する国によって、援助を配分する地域には違いがみられる。次の図1は、イギリス、フランス、アメリカ合衆国のいずれかであるア〜ウについて、二国間ODA（純額）の地域別の配分を、2000年と2023年について示したものであり、表1は、ア〜ウの二国間ODA（純額）の総額を示したものである。ア〜ウと国名との正しい組合せを、下の①〜⑥のうちから一つ選べ。${mark(1)}</p>
+<p><span class="q">問1</span>　政府開発援助（ODA）を供与する国によって、援助を配分する地域には違いがみられる。次の図1は、イギリス、フランス、ドイツのいずれかであるア〜ウについて、二国間ODA（純額）の地域別の配分を、2000年と2023年について示したものである。ア〜ウの二国間ODAの総額は、2000年にはいずれも27億〜29億ドルであった。また、表1は、ア〜ウの3か国からの二国間ODA（純額）の合計のうち、いくつかの国が受け取った額を示したものである。ア〜ウと国名との正しい組合せを、下の①〜⑥のうちから一つ選べ。${mark(1)}</p>
 <p class="figtitle">図1</p>
 ${fig1()}
-<p class="src">地域を特定できる援助額の合計を100とした割合。5%未満の数値は省略した。地域区分は世界銀行による。中東・北アフリカにはアフガニスタンとパキスタンを含み、南アジアにはこれらを含まない。ヨーロッパ・中央アジアは高所得国を除く（旧ソ連諸国、バルカン半島諸国、トルコなど）。<br>OECD（DAC）の統計をもとにしたWorld Bank資料により作成。</p>
+<p class="src">地域を特定できる援助額の合計を100とした割合。3%未満の数値は省略した。地域区分は世界銀行による。ＸとＹは、南アジアと中東・北アフリカのいずれかである。中東・北アフリカにはアフガニスタンとパキスタンを含み、南アジアにはこれらを含まない。ヨーロッパ・中央アジアは高所得国を除く（旧ソ連諸国、バルカン半島諸国、トルコなど）。<br>OECD（DAC）の統計をもとにしたWorld Bank資料により作成。</p>
 <p class="figtitle">表1</p>
-${tbl(['', ...Q1.map(([s]) => s)], Q1Y.map((y) => [`${y}年（億ドル）`, ...Q1.map(([, c]) => Math.round(g('WLD', `DC.DAC.${c}L.CD`, y) / 1e8).toLocaleString('en-US'))]))}
-<p class="src">地域を特定できない援助（複数の地域にまたがる援助や、援助国内で使われる費用など）を含む。名目値。World Bank資料により作成。</p>
-${choices(['イギリス', 'フランス', 'アメリカ合衆国'], perm3('ア', 'イ', 'ウ'))}
+${tbl(['', ...Q1Y.map((y) => `${y}年（億ドル）`)], [...Q1T.map(([n, c]) => [n, ...Q1Y.map((y) => f1(sum3(c, y)))]), ['（参考）地域を特定できる額の合計', ...Q1Y.map((y) => f1(alloc3(y)))]])}
+<p class="src">ア〜ウの3か国からの額の合計。名目値。OECD（DAC）の統計をもとにしたWorld Bank資料により作成。</p>
+${choices(['イギリス', 'フランス', 'ドイツ'], perm3('ア', 'イ', 'ウ'))}
 </section>
 
 <section>
@@ -261,7 +266,9 @@ console.log('wrote', (html.length / 1024).toFixed(0), 'KB');
 
 // 確認用の数値（解説に使う）
 if (process.argv.includes('--check')) {
-  for (const [s, c] of Q1) for (const y of Q1Y) console.log('Q1', s, c, y, shares(c, y).raw.map((x) => x.toFixed(1)).join(' '), shares(c, y).int.join(' '));
+  for (const [s, c] of Q1) for (const y of Q1Y) console.log('Q1', s, c, y, shares(c, y).raw.map((x) => x.toFixed(1)).join(' '), shares(c, y).int.join(' '), 'WLD', (g('WLD', `DC.DAC.${c}L.CD`, y) / 1e8).toFixed(1));
+  for (const [n, c] of Q1T) console.log('Q1T', n, Q1Y.map((y) => sum3(c, y).toFixed(2)).join(' '), Q1Y.map((y) => (100 * sum3(c, y) / alloc3(y)).toFixed(1) + '%').join(' '));
+  console.log('Q1T alloc', Q1Y.map((y) => alloc3(y).toFixed(2)).join(' '));
   for (const [s, c] of Q2) console.log('Q2', s, c, Array.from({ length: 24 }, (_, i) => jp(c, 2000 + i).toFixed(1)).join(' '));
   for (const [s, c] of Q3) console.log('Q3', s, c, 'host', [2005, 2007, 2010, 2013, 2016, 2023].map((y) => ref(c, 'SM.POP.RHCR.EA', y).toFixed(0)).join(' '), 'origin', [2005, 2007, 2010, 2013, 2016, 2023].map((y) => ref(c, 'SM.POP.RHCR.EO', y).toFixed(0)).join(' '));
   for (const [n, c] of Q4) {
