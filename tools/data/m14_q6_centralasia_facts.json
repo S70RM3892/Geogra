@@ -1,0 +1,13 @@
+{
+ "retrieved": "2026-12-11",
+ "aral_level_m": {"1960": 53, "2010_large": 27, "2010_small": 43,
+  "source": "Wikipedia英語版「Aral Sea」の本文（1960年まで湖面は53mで安定、2010年に大アラル海27m・小アラル海43m）。同記事: 1960年の面積68,000km²、ソ連がアムダリア川・シルダリア川の水を綿花などの灌漑に使った、Kokaral堤防は2005年完成、2008年までに湖面が2003年より12m上昇して42m、2014年8月に大アラル海の東の湖盆が干上がった。https://en.wikipedia.org/wiki/Aral_Sea"},
+ "melt_share": {"source": "Proc. IAHS 383, 31 (2020) https://piahs.copernicus.org/articles/383/31/2020/ : アムダリア川・シルダリア川の流域では、融けた雪や氷の水が年平均流量のそれぞれ69%・79%を占め、季節的な融雪の寄与が氷河を大きく上回る。パミールのヴァンチ川は降水が3〜4月に多いのに流量は7月が最大。"},
+ "countries": {
+  "UZB": {"pop": 39047321, "pop_date": "2026-01-15（2026年国勢調査）", "remit_gdp": 17.71, "remit_year": 2023, "remit_src": "World Bank（theglobaleconomy.com の Uzbekistan: Remittances, percent of GDP の表示による）"},
+  "KAZ": {"pop": 20590589, "pop_date": "2026-07-01（公式推計）", "remit_gdp": 0.11599607, "remit_year": 2023, "remit_src": "World Bank（Our World in Data の remittances.csv, share_of_gdp）"},
+  "KGZ": {"pop": 7404300, "pop_date": "2026-01-01（国の月次推計）", "remit_gdp": 18.8592, "remit_year": 2023, "remit_src": "World Bank（Our World in Data の remittances.csv, share_of_gdp）"},
+  "JPN": {"pop": 122680000, "pop_date": "2026-08-01（月次推計）", "remit_gdp": 0.107467346, "remit_year": 2023, "remit_src": "World Bank（Our World in Data の remittances.csv, share_of_gdp）"},
+  "pop_src": "Wikipedia英語版「List of countries and dependencies by population」（各国の公式の値） https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+ }
+}
