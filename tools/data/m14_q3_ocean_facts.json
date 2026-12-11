@@ -1,0 +1,15 @@
+{
+ "retrieved": "2026-12-11",
+ "cyclone_1991_bangladesh": {
+  "min_pressure_hPa_IMD": 918,
+  "min_pressure_hPa_JTWC": 898,
+  "storm_surge_m": 6.1,
+  "landfall": "1991-04-29 19:00 UTC, about 55 km south of Chittagong",
+  "deaths": "at least 138,866",
+  "source": "Wikipedia英語版「1991 Bangladesh cyclone」 https://en.wikipedia.org/wiki/1991_Bangladesh_cyclone （IMD estimated a minimum barometric pressure of 918 hPa; a 6.1 m storm surge）"
+ },
+ "inverse_barometer": {
+  "rule": "気圧が1hPa下がると海面は約1cm上がる（吸い上げ効果）",
+  "note": "問題文の中で原理として与える。一般的な近似（気象庁の高潮の解説などで用いられる）"
+ }
+}

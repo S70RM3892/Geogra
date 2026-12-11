@@ -1,0 +1,317 @@
+{
+ "retrieved": "2026-12-11",
+ "nz_livestock": {
+  "source": "Stats NZ, Agricultural Production Statistics: Variable by Regional Council (Annual-Jun) 2025（Figure.NZ経由）。各年6月30日現在の頭数",
+  "urls": {
+   "Canterbury_cattle": "https://figure.nz/chart/9Wx4ne5PIiKbIkmq-YuWa3rdYRvKtcQL7",
+   "Otago_cattle": "https://figure.nz/chart/9Wx4ne5PIiKbIkmq-VnXau5T2luSRyv4a",
+   "Southland_cattle": "https://figure.nz/chart/9Wx4ne5PIiKbIkmq-vzDruHHyDq0usHuz",
+   "Waikato_cattle": "https://figure.nz/chart/9Wx4ne5PIiKbIkmq-t1AaKeV5f6Wv9YUd",
+   "NZ_cattle": "https://figure.nz/chart/9Wx4ne5PIiKbIkmq-IQUBa5N43TKkQzaO",
+   "Canterbury_sheep": "https://figure.nz/chart/m8yqvrNQqKkuCW93-R2LBdAyEqKS6dCCM",
+   "Otago_sheep": "https://figure.nz/chart/m8yqvrNQqKkuCW93-lYSCbcKsEVMEi1a8",
+   "Southland_sheep": "https://figure.nz/chart/m8yqvrNQqKkuCW93-v5BuFAhcOVIuJd3y",
+   "Waikato_sheep": "https://figure.nz/chart/m8yqvrNQqKkuCW93-O2XZlxo4aKEktz62"
+  },
+  "Canterbury": {
+   "dairy": {
+    "2003": 556339,
+    "2023": 1360592
+   },
+   "beef": {
+    "2003": 553846,
+    "2023": 542145
+   },
+   "sheep": {
+    "2003": 7969929,
+    "2023": 4527228
+   }
+  },
+  "Otago": {
+   "dairy": {
+    "2003": 181484,
+    "2023": 300961
+   },
+   "beef": {
+    "2003": 272551,
+    "2023": 299489
+   },
+   "sheep": {
+    "2003": 5945247,
+    "2023": 4110844
+   }
+  },
+  "Southland": {
+   "dairy": {
+    "2003": 347793,
+    "2023": 654208
+   },
+   "beef": {
+    "2003": 220042,
+    "2023": 199281
+   },
+   "sheep": {
+    "2003": 5855296,
+    "2023": 3046823
+   }
+  },
+  "Waikato": {
+   "dairy": {
+    "2003": 1679882,
+    "2023": 1652671
+   },
+   "beef": {
+    "2003": 696233,
+    "2023": 513735
+   },
+   "sheep": {
+    "2003": 2409128,
+    "2023": 1378422
+   }
+  },
+  "NZ": {
+   "dairy": {
+    "2003": 5101603,
+    "2023": 5884627
+   },
+   "beef": {
+    "2003": 4626617,
+    "2023": 3654034
+   }
+  },
+  "note": "万頭への換算は本文の表で行う（10000で割り小数1桁）"
+ },
+ "nz_irrigated_ha": {
+  "source": "Stats NZ, Irrigated land: Data to 2022（環境指標。2024年公表のリリースを Mirage News が転載したもの）。地域の値は秘匿のため丸めてあり、合計は全国値と一致しない",
+  "url": "https://www.miragenews.com/irrigated-land-data-to-2022-1379646/",
+  "national": {
+   "2002": 383000,
+   "2017": 747000,
+   "2022": 762000
+  },
+  "Canterbury": {
+   "2002": 240706.5,
+   "2022": 479895.9
+  },
+  "Otago": {
+   "2002": 60666.7,
+   "2022": 101970.2
+  },
+  "Southland": {
+   "2002": 2798.2,
+   "2022": 15523.8
+  },
+  "Waikato": {
+   "2002": 10527.8,
+   "2022": 24508.4
+  },
+  "West Coast": {
+   "2002": 993.9,
+   "2022": 3202.5
+  }
+ },
+ "nz_rain_mm": {
+  "source": "NIWA, Climate Averages: 1991-2020 mean values（Figure.NZ経由）。年降水量の平年値",
+  "url": "https://figure.nz/chart/ZTxszXEFmV4KmKP2",
+  "stations": {
+   "Hokitika": {
+    "mm": 2920.8,
+    "lon": 170.98,
+    "lat": -42.72,
+    "region": "West Coast"
+   },
+   "Mt Cook": {
+    "mm": 4132.3,
+    "lon": 170.1,
+    "lat": -43.74,
+    "region": "Canterbury"
+   },
+   "Lake Tekapo": {
+    "mm": 534.8,
+    "lon": 170.48,
+    "lat": -44.0,
+    "region": "Canterbury"
+   },
+   "Christchurch": {
+    "mm": 617.7,
+    "lon": 172.53,
+    "lat": -43.49,
+    "region": "Canterbury"
+   },
+   "Timaru": {
+    "mm": 543.0,
+    "lon": 171.22,
+    "lat": -44.3,
+    "region": "Canterbury"
+   },
+   "Milford Sound": {
+    "mm": 6545.1,
+    "lon": 167.92,
+    "lat": -44.67,
+    "region": "Southland"
+   },
+   "Manapouri": {
+    "mm": 1125.9,
+    "lon": 167.65,
+    "lat": -45.53,
+    "region": "Southland"
+   },
+   "Invercargill": {
+    "mm": 1097.3,
+    "lon": 168.33,
+    "lat": -46.42,
+    "region": "Southland"
+   },
+   "Queenstown": {
+    "mm": 721.0,
+    "lon": 168.66,
+    "lat": -45.03,
+    "region": "Otago"
+   },
+   "Alexandra": {
+    "mm": 365.1,
+    "lon": 169.38,
+    "lat": -45.25,
+    "region": "Otago"
+   },
+   "Dunedin": {
+    "mm": 724.1,
+    "lon": 170.5,
+    "lat": -45.87,
+    "region": "Otago"
+   }
+  },
+  "note": "観測所の位置は各地の空港・町の位置（概略、小数2桁）。地図の上で地域を示すためだけに使う"
+ },
+ "aus_trade": {
+  "dest_1963_2013": {
+   "source": "DFAT, Fifty years of Australia's trade (Danielle Anderson, December 2014), Chart 3: Direction of merchandise exports by country/region",
+   "url": "https://www.dfat.gov.au/sites/default/files/fifty-years-of-Australias-trade.pdf",
+   "1963-64": {
+    "イギリス": 23.5,
+    "日本": 22.4,
+    "中国": 7.7,
+    "アメリカ合衆国": 12.9,
+    "その他のアジア": 2.7,
+    "その他のヨーロッパ": 12.4,
+    "オセアニア・南極": 8.7,
+    "その他の南北アメリカ": 1.6,
+    "その他": 8.1
+   },
+   "2013-14": {
+    "イギリス": 1.4,
+    "日本": 18.0,
+    "中国": 36.7,
+    "アメリカ合衆国": 3.9,
+    "その他のアジア": 28.3,
+    "その他のヨーロッパ": 4.1,
+    "オセアニア・南極": 4.1,
+    "その他の南北アメリカ": 1.2,
+    "その他": 2.4
+   },
+   "asia_total": {
+    "1963-64": 32.8,
+    "2013-14": 83.0
+   }
+  },
+  "top_items_1963_2013": {
+   "source": "同上 Table 1（財とサービスの輸出、百万豪ドル）",
+   "1963-64": {
+    "total": 2786,
+    "羊毛": 962,
+    "小麦": 362,
+    "牛肉": 154
+   },
+   "2013-14": {
+    "total": 331184,
+    "鉄鉱石": 74684,
+    "石炭": 39965,
+    "天然ガス": 16305
+   }
+  },
+  "partner_2023_24": {
+   "source": "DFAT, Country/economy fact sheets（2023-24年度、財とサービス、十億豪ドル）",
+   "urls": {
+    "中国": "https://www.dfat.gov.au/sites/default/files/chin-cef.pdf",
+    "日本": "https://www.dfat.gov.au/sites/default/files/japn-cef.pdf",
+    "韓国": "https://www.dfat.gov.au/sites/default/files/rkor-cef.pdf",
+    "インド": "https://www.dfat.gov.au/sites/default/files/inia-cef.pdf"
+   },
+   "中国": {
+    "total": 212.7,
+    "鉄鉱石": 116.4,
+    "天然ガス": 20.6,
+    "教育関連の旅行": 12.2,
+    "石炭": 10.8,
+    "その他の鉱物（原料）": 9.5,
+    "金": 5.1
+   },
+   "日本": {
+    "total": 80.5,
+    "石炭": 28.9,
+    "天然ガス": 23.5,
+    "鉄鉱石": 8.2,
+    "牛肉": 2.0,
+    "液化プロパン・ブタン": 1.2,
+    "油用種子": 1.1
+   },
+   "韓国": {
+    "total": 42.3,
+    "石炭": 9.2,
+    "天然ガス": 7.8,
+    "鉄鉱石": 7.7,
+    "金": 2.0,
+    "原油": 2.0,
+    "牛肉": 1.9,
+    "アルミニウム": 1.4
+   },
+   "インド": {
+    "total": 34.2,
+    "石炭": 16.1,
+    "教育関連の旅行": 8.9,
+    "金": 2.8,
+    "野菜": 0.8,
+    "銅鉱": 0.7,
+    "鉄鉱石": 0.5
+   },
+   "note": "各国のfact sheetの表「Australia's goods and services trade with <国>, 2023-24」の輸出側。総額は財とサービスの合計（中国の品目には教育関連の旅行＝サービスを含む）"
+  }
+ },
+ "pacific": {
+  "eez_source": "Wikipedia英語版「Exclusive economic zone」の国別EEZ面積の表（Kiribatiの値は記事「Kiribati」と一致）",
+  "eez_url": "https://en.wikipedia.org/wiki/Exclusive_economic_zone",
+  "area_pop_source": "Wikipedia英語版の各国記事の基本情報（面積は総面積、人口は国勢調査）",
+  "Kiribati": {
+   "eez_km2": 3441810,
+   "area_km2": 811,
+   "pop": 119940,
+   "pop_year": 2020,
+   "url": "https://en.wikipedia.org/wiki/Kiribati"
+  },
+  "Tonga": {
+   "eez_km2": 659558,
+   "area_km2": 748,
+   "pop": 100179,
+   "pop_year": 2021,
+   "url": "https://en.wikipedia.org/wiki/Tonga"
+  },
+  "Samoa": {
+   "eez_km2": 127950,
+   "area_km2": 2831,
+   "pop": 205557,
+   "pop_year": 2021,
+   "url": "https://en.wikipedia.org/wiki/Samoa"
+  },
+  "kiribati_fishing": {
+   "source": "IMF, Kiribati: Staff Report for the 2023 Article IV Consultation（IMF Country Report, 2023）Table 3b: fishing license fees (percent of GDP)。本文には「fishing license fees averaged 67 percent of GDP in 2013-21」とある",
+   "url": "https://www.imf.org/-/media/files/publications/cr/2023/english/1kirea2023002.pdf.md",
+   "fees_pct_gdp": {
+    "2019": 83.5,
+    "2020": 66.1,
+    "2021": 53.3,
+    "2022": 41.9
+   },
+   "text": "fishing license fees averaged 67 percent of GDP in 2013-21"
+  }
+ }
+}

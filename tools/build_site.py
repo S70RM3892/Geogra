@@ -57,7 +57,7 @@ td.low{{color:var(--bad)}}
 button.link{{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}}
 </style></head><body><main>
 <h1>共テ地理 演習</h1>
-<p class="lead">共通テスト「地理総合，地理探究」の通し演習（60分・100点）。本試と比べる独立の判定で、本番並の問題が7割以上と認められたものだけを載せている。</p>
+<p class="lead">共通テスト「地理総合，地理探究」の演習。「通し」は60分・100点の通し演習で、本試と比べる独立の判定で本番並の問題が7割以上と認められたもの。「大問」は大問1つ分の演習（演習14）で、独立の判定はまだ受けていない。</p>
 <ul>{''.join(cards)}</ul>
 <h2>使い方</h2>
 <ul class="how" style="display:block;list-style:disc">

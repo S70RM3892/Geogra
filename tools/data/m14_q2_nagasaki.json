@@ -1,0 +1,161 @@
+{
+ "note": "演習14 第2問 長崎市とその周辺の地域調査。取得・閲覧日 2026-12-11。",
+ "ghcn": {
+  "station": "JA000047817 NAGASAKI（長崎地方気象台、旧 長崎海洋気象台。北緯32.732度 東経129.866度）",
+  "source": "NOAA GHCN-Daily https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/JA000047817.csv.gz",
+  "july1982_daily_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   7.5,
+   7.0,
+   1.5,
+   0.5,
+   0.0,
+   17.5,
+   131.5,
+   36.5,
+   47.5,
+   3.5,
+   0.5,
+   21.0,
+   31.5,
+   41.0,
+   8.0,
+   243.0,
+   0.0,
+   0.0,
+   448.0,
+   124.0,
+   1.5,
+   3.0,
+   3.5,
+   0.0,
+   0.5,
+   0.0,
+   0.0
+  ],
+  "july1982_total_mm": 1178.5,
+  "july_mean_1951_1980_mm": 314.4,
+  "july_totals_1951_1980": [
+   448.3,
+   347.4,
+   542.9,
+   476.3,
+   280.4,
+   115.8,
+   734.8,
+   33.7,
+   282.0,
+   37.5,
+   136.3,
+   488.2,
+   403.9,
+   63.9,
+   503.4,
+   113.1,
+   260.0,
+   468.5,
+   337.5,
+   193.0,
+   551.0,
+   343.5,
+   188.5,
+   365.5,
+   53.5,
+   417.0,
+   85.0,
+   24.5,
+   273.0,
+   864.0
+  ]
+ },
+ "nagasaki_1982": {
+  "dead_missing_pref": 299,
+  "dead_by_sediment_disaster": 262,
+  "sediment_sites": 4457,
+  "max_hourly_mm_nagayo_town_office": 187,
+  "source": "内閣府 防災情報のページ「広報ぼうさい」No.27 p.18-19（災害教訓の継承 1982 長崎豪雨） https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/pdf/kouhou027_18-19.pdf"
+ },
+ "slope_towns": {
+  "source": "佐々木道啓・黒瀬武史（2025）「斜面市街地における移動手段の成立可能性および持続性に関する研究 －長崎市斜面移送システムを中心に－」都市計画論文集60(3), 1377-1384 の表6・表7 https://pub-files.atlas.jp/fs/public/annuconfcpij2025/ver_15/abstract/ja/30913.pdf",
+  "rows": [
+   {
+    "name": "相生町・上田町",
+    "pop2020": 844,
+    "pop_decline_1995_2020_pct": 29.4,
+    "aged2020_pct": 44.9,
+    "aged_increase_pt": 23.1,
+    "vacant_pct": 20.8
+   },
+   {
+    "name": "天神町",
+    "pop2020": 462,
+    "pop_decline_1995_2020_pct": 54.5,
+    "aged2020_pct": 42.2,
+    "aged_increase_pt": 23.2,
+    "vacant_pct": 31.8
+   },
+   {
+    "name": "立山3・4丁目",
+    "pop2020": 793,
+    "pop_decline_1995_2020_pct": 34.0,
+    "aged2020_pct": 36.3,
+    "aged_increase_pt": 19.4,
+    "vacant_pct": 32.4
+   },
+   {
+    "name": "水の浦町",
+    "pop2020": 364,
+    "pop_decline_1995_2020_pct": 54.8,
+    "aged2020_pct": 48.6,
+    "aged_increase_pt": 25.7,
+    "vacant_pct": 38.6
+   }
+  ],
+  "inclined_elevator": {
+   "name": "斜行エレベーター（上田町相生町2号線、グラバースカイロード）",
+   "height_diff_m": 50,
+   "length_m": 160,
+   "max_grade_deg": 31
+  }
+ },
+ "municipalities": {
+  "source_pop": "長崎県統計課『令和2年国勢調査 人口等基本集計結果 長崎県の概要《確定値》』 https://www.pref.nagasaki.jp/shared/uploads/2021/12/1640578349.pdf",
+  "source_daynight": "長崎県統計課『令和2年国勢調査 従業地・通学地による人口・就業状態等集計結果 長崎県分の概要』（2022年7月22日） https://www.pref.nagasaki.jp/shared/uploads/2022/07/1658469838.pdf",
+  "note": "いずれも不詳補完値",
+  "長崎市": {
+   "pop2015": 429508,
+   "pop2020": 409118,
+   "change_pct": -4.7,
+   "aged2020_pct": 32.7,
+   "daynight2015": 103.2,
+   "daynight2020": 102.5,
+   "day2020": 419148
+  },
+  "長与町": {
+   "pop2015": 42548,
+   "pop2020": 40780,
+   "change_pct": -4.2,
+   "aged2020_pct": 27.3,
+   "daynight2015": 75.1,
+   "daynight2020": 76.2,
+   "day2020": 31077
+  },
+  "時津町": {
+   "pop2015": 29804,
+   "pop2020": 29339,
+   "change_pct": -1.6,
+   "aged2020_pct": 26.8,
+   "daynight2015": 102.1,
+   "daynight2020": 102.6,
+   "day2020": 30088
+  }
+ },
+ "town_descriptions": {
+  "source": "Wikipedia日本語版「長与町」「時津町」（2026-12-11閲覧）",
+  "長与町": "長与川流域に住宅地と田畑。1960年代以降に長与川下流部が都市化、1980年代から南部・西部の丘陵地に長与ニュータウン・南陽台・青葉台・サニータウン・まなび野などの団地が造成され、長崎市のベッドタウンとして発展。商業施設は時津町と比べて少ない。",
+  "時津町": "大村湾の南西岸。時津港周辺は広く埋め立てられ主に工業地。7工区工業団地、日並郷の埋立地（10工区）の大型商業施設、国道206号沿いの商業施設。第三次産業の割合が高い。"
+ }
+}

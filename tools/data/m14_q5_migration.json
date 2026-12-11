@@ -1,0 +1,639 @@
+{
+ "retrieved": "2026-12-11",
+ "note": "値はすべてウェブ上の公表値をWebFetchで読み取ったもの。UN DESAの国別の値は男女の和と人口比の整合を確認済み。サウジアラビアの年齢別の値は行と列の合計が表の総計に一致することを確認済み。",
+ "q1_regions": {
+  "source": "UN DESA Population Division, International Migrant Stock 2024: Key facts and figures (advance unedited, 2025), Annex II および Key facts の第6段落。https://www.developmentaid.org/api/frontend/cms/file/2025/07/undesa_pd_2025_intlmigstock_2024_key_facts_and_figures_advance-unedited.pdf",
+  "columns": [
+   "migrants_thousands_1990",
+   "migrants_thousands_2010",
+   "migrants_thousands_2024",
+   "pct_pop_1990",
+   "pct_pop_2010",
+   "pct_pop_2024",
+   "pct_female_2024",
+   "pct_living_in_region_of_origin"
+  ],
+  "World": [
+   153916,
+   221020,
+   304022,
+   2.9,
+   3.1,
+   3.7,
+   48.0,
+   45
+  ],
+  "Europe": [
+   51465,
+   72509,
+   94052,
+   7.1,
+   9.8,
+   12.6,
+   51.5,
+   74
+  ],
+  "Sub-Saharan Africa": [
+   13803,
+   15787,
+   24306,
+   2.8,
+   1.8,
+   2.0,
+   47.5,
+   64
+  ],
+  "Central and Southern Asia": [
+   25456,
+   18226,
+   20370,
+   2.0,
+   1.0,
+   0.9,
+   53.0,
+   25
+  ],
+  "Northern America": [
+   27543,
+   51008,
+   61208,
+   9.8,
+   14.8,
+   15.9,
+   51.3,
+   27
+  ],
+  "Northern Africa and Western Asia": [
+   16864,
+   32028,
+   54086,
+   5.8,
+   7.2,
+   9.3,
+   35.8,
+   null
+  ],
+  "Eastern and South-Eastern Asia": [
+   6755,
+   16051,
+   22589,
+   0.4,
+   0.7,
+   1.0,
+   47.3,
+   null
+  ],
+  "Latin America and the Caribbean": [
+   7253,
+   8276,
+   17511,
+   1.6,
+   1.4,
+   2.6,
+   49.8,
+   29
+  ],
+  "note_intra": "Europe 74%（欧州生まれの移民のうち欧州内に住む）、Sub-Saharan Africa 64%、Central and Southern Asia は75%が域外（→域内25%）、Northern America は73%が域外（→27%）、Latin America 71%が域外（→29%）、世界全体45%。"
+ },
+ "ims_by_destination": {
+  "source": "UN DESA Population Division, International Migrant Stock 2024（datahub.io の再配布 CSV by-destination.csv: https://r2.datahub.io/cmx1lgpdo002gjt07eics32jh/main/raw/data/by-destination.csv、元は https://www.un.org/development/desa/pd/content/international-migrant-stock）。各年7月1日。",
+  "series": {
+   "Kuwait": {
+    "1990": {
+     "migrants": 1056143,
+     "male": 647863,
+     "female": 408280,
+     "population": 1684819,
+     "pct": 62.686
+    },
+    "1995": {
+     "migrants": 935152,
+     "male": 596039,
+     "female": 339113,
+     "population": 1681513,
+     "pct": 55.614
+    },
+    "2000": {
+     "migrants": 1116932,
+     "male": 726412,
+     "female": 390520,
+     "population": 1954709,
+     "pct": 57.141
+    },
+    "2005": {
+     "migrants": 1353949,
+     "male": 887838,
+     "female": 466111,
+     "population": 2236788,
+     "pct": 60.531
+    },
+    "2010": {
+     "migrants": 1871827,
+     "male": 1138763,
+     "female": 733064,
+     "population": 2943372,
+     "pct": 63.595
+    },
+    "2015": {
+     "migrants": 2610785,
+     "male": 1642376,
+     "female": 968409,
+     "population": 3834454,
+     "pct": 68.088
+    },
+    "2020": {
+     "migrants": 3030731,
+     "male": 1999895,
+     "female": 1030836,
+     "population": 4400144,
+     "pct": 68.878
+    },
+    "2024": {
+     "migrants": 3323191,
+     "male": 2194374,
+     "female": 1128817,
+     "population": 4934507,
+     "pct": 67.346
+    }
+   },
+   "Lebanon": {
+    "1990": {
+     "migrants": 424488,
+     "male": 236545,
+     "female": 187943,
+     "population": 3595175,
+     "pct": 11.807
+    },
+    "1995": {
+     "migrants": 466437,
+     "male": 262964,
+     "female": 203473,
+     "population": 3960735,
+     "pct": 11.777
+    },
+    "2000": {
+     "migrants": 514836,
+     "male": 300656,
+     "female": 214180,
+     "population": 4329340,
+     "pct": 11.892
+    },
+    "2005": {
+     "migrants": 553850,
+     "male": 335523,
+     "female": 218327,
+     "population": 4671102,
+     "pct": 11.857
+    },
+    "2010": {
+     "migrants": 625884,
+     "male": 398439,
+     "female": 227445,
+     "population": 5041288,
+     "pct": 12.415
+    },
+    "2015": {
+     "migrants": 1763717,
+     "male": 878725,
+     "female": 884992,
+     "population": 6472469,
+     "pct": 27.25
+    },
+    "2020": {
+     "migrants": 1586346,
+     "male": 810758,
+     "female": 775588,
+     "population": 5702398,
+     "pct": 27.819
+    },
+    "2024": {
+     "migrants": 1422583,
+     "male": 720891,
+     "female": 701692,
+     "population": 5805962,
+     "pct": 24.502
+    }
+   },
+   "Bahrain": {
+    "1990": {
+     "migrants": 176972,
+     "male": 123841,
+     "female": 53131,
+     "population": 514797,
+     "pct": 34.377
+    },
+    "1995": {
+     "migrants": 213818,
+     "male": 151047,
+     "female": 62771,
+     "population": 593222,
+     "pct": 36.044
+    },
+    "2000": {
+     "migrants": 238924,
+     "male": 165022,
+     "female": 73902,
+     "population": 669581,
+     "pct": 35.683
+    },
+    "2005": {
+     "migrants": 387591,
+     "male": 276879,
+     "female": 110712,
+     "population": 932604,
+     "pct": 41.56
+    },
+    "2010": {
+     "migrants": 643007,
+     "male": 465842,
+     "female": 177165,
+     "population": 1213244,
+     "pct": 52.999
+    },
+    "2015": {
+     "migrants": 721540,
+     "male": 516200,
+     "female": 205340,
+     "population": 1369650,
+     "pct": 52.681
+    },
+    "2020": {
+     "migrants": 785983,
+     "male": 574583,
+     "female": 211400,
+     "population": 1483077,
+     "pct": 52.997
+    },
+    "2024": {
+     "migrants": 840202,
+     "male": 616321,
+     "female": 223881,
+     "population": 1607049,
+     "pct": 52.282
+    }
+   }
+  },
+  "y2024": {
+   "Equatorial Guinea": {
+    "migrants": 248930,
+    "male": 191827,
+    "female": 57103,
+    "population": 1892516,
+    "pct": 13.153
+   },
+   "Gabon": {
+    "migrants": 449746,
+    "male": 289322,
+    "female": 160424,
+    "population": 2538952,
+    "pct": 17.714
+   },
+   "Libya": {
+    "migrants": 897751,
+    "male": 644964,
+    "female": 252787,
+    "population": 7381023,
+    "pct": 12.163
+   },
+   "South Africa": {
+    "migrants": 2631100,
+    "male": 1529239,
+    "female": 1101861,
+    "population": 64007187,
+    "pct": 4.111
+   },
+   "Côte d'Ivoire": {
+    "migrants": 2880839,
+    "male": 1729881,
+    "female": 1150958,
+    "population": 31934230,
+    "pct": 9.021
+   },
+   "Uganda": {
+    "migrants": 2057759,
+    "male": 926260,
+    "female": 1131499,
+    "population": 50015092,
+    "pct": 4.114
+   },
+   "Chad": {
+    "migrants": 1269673,
+    "male": 564360,
+    "female": 705313,
+    "population": 20299123,
+    "pct": 6.255
+   },
+   "Seychelles": {
+    "migrants": 13261,
+    "male": 9284,
+    "female": 3977,
+    "population": 130418,
+    "pct": 10.168
+   },
+   "China, Hong Kong SAR": {
+    "migrants": 3063318,
+    "male": 1145679,
+    "female": 1917639,
+    "population": 7414909,
+    "pct": 41.313
+   },
+   "China, Macao SAR": {
+    "migrants": 426862,
+    "male": 198172,
+    "female": 228690,
+    "population": 720262,
+    "pct": 59.265
+   },
+   "China, Taiwan Province of China": {
+    "migrants": 1136425,
+    "male": 448930,
+    "female": 687495,
+    "population": 23213962,
+    "pct": 4.895
+   },
+   "Japan": {
+    "migrants": 3409529,
+    "male": 1719879,
+    "female": 1689650,
+    "population": 123753041,
+    "pct": 2.755
+   },
+   "Mongolia": {
+    "migrants": 22589,
+    "male": 15094,
+    "female": 7495,
+    "population": 3475540,
+    "pct": 0.65
+   },
+   "Republic of Korea": {
+    "migrants": 1811507,
+    "male": 961477,
+    "female": 850030,
+    "population": 51717590,
+    "pct": 3.503
+   },
+   "Bhutan": {
+    "migrants": 55705,
+    "male": 47301,
+    "female": 8404,
+    "population": 791524,
+    "pct": 7.038
+   },
+   "Maldives": {
+    "migrants": 75099,
+    "male": 65838,
+    "female": 9261,
+    "population": 527799,
+    "pct": 14.229
+   },
+   "India": {
+    "migrants": 4796255,
+    "male": 2059115,
+    "female": 2737140,
+    "population": 1450935791,
+    "pct": 0.331
+   },
+   "Kazakhstan": {
+    "migrants": 2089797,
+    "male": 850966,
+    "female": 1238831,
+    "population": 20592571,
+    "pct": 10.148
+   },
+   "Singapore": {
+    "migrants": 2841665,
+    "male": 1219095,
+    "female": 1622570,
+    "population": 5832387,
+    "pct": 48.722
+   },
+   "Nepal": {
+    "migrants": 470719,
+    "male": 141854,
+    "female": 328865,
+    "population": 29651054,
+    "pct": 1.588
+   },
+   "Gambia": {
+    "migrants": 236137,
+    "male": 124569,
+    "female": 111568,
+    "population": 2759988,
+    "pct": 8.556
+   },
+   "Kenya": {
+    "migrants": 992536,
+    "male": 500901,
+    "female": 491635,
+    "population": 56432944,
+    "pct": 1.759
+   },
+   "Iran": {
+    "migrants": 3840654,
+    "male": 1842260,
+    "female": 1998394,
+    "population": 91567738,
+    "pct": 4.194
+   },
+   "Bangladesh": {
+    "migrants": 2906338,
+    "male": 1503005,
+    "female": 1403333,
+    "population": 173562364,
+    "pct": 1.675
+   }
+  }
+ },
+ "q2_saudi": {
+  "source": "GAStat（サウジアラビア統計総局）2022年国勢調査（基準日2022年5月10日）。Gulf Labour Markets and Migration (GLMM) の表 https://gulfmigration.grc.net/saudi-arabia-population-by-nationality-saudis-non-saudis-sex-and-age-group-census-2022/",
+  "by_age": {
+   "0-4": {
+    "saudi_m": 1106938,
+    "saudi_f": 1067017,
+    "non_m": 207304,
+    "non_f": 196900
+   },
+   "5-9": {
+    "saudi_m": 1148999,
+    "saudi_f": 1108681,
+    "non_m": 258552,
+    "non_f": 246085
+   },
+   "10-14": {
+    "saudi_m": 1068186,
+    "saudi_f": 1031817,
+    "non_m": 229199,
+    "non_f": 217212
+   },
+   "15-19": {
+    "saudi_m": 941806,
+    "saudi_f": 916439,
+    "non_m": 175010,
+    "non_f": 163445
+   },
+   "20-24": {
+    "saudi_m": 868712,
+    "saudi_f": 850780,
+    "non_m": 696723,
+    "non_f": 199767
+   },
+   "25-29": {
+    "saudi_m": 859531,
+    "saudi_f": 842731,
+    "non_m": 1643796,
+    "non_f": 399657
+   },
+   "30-34": {
+    "saudi_m": 770595,
+    "saudi_f": 758562,
+    "non_m": 1871377,
+    "non_f": 492298
+   },
+   "35-39": {
+    "saudi_m": 679028,
+    "saudi_f": 675023,
+    "non_m": 1672645,
+    "non_f": 438260
+   },
+   "40-44": {
+    "saudi_m": 534889,
+    "saudi_f": 543104,
+    "non_m": 1279957,
+    "non_f": 295927
+   },
+   "45-49": {
+    "saudi_m": 381557,
+    "saudi_f": 404356,
+    "non_m": 851367,
+    "non_f": 187900
+   },
+   "50-54": {
+    "saudi_m": 310703,
+    "saudi_f": 343291,
+    "non_m": 613826,
+    "non_f": 120552
+   },
+   "55-59": {
+    "saudi_m": 252068,
+    "saudi_f": 276936,
+    "non_m": 391870,
+    "non_f": 74345
+   },
+   "60-64": {
+    "saudi_m": 186840,
+    "saudi_f": 203802,
+    "non_m": 207766,
+    "non_f": 49244
+   },
+   "65-69": {
+    "saudi_m": 127205,
+    "saudi_f": 129931,
+    "non_m": 85139,
+    "non_f": 26184
+   },
+   "70-74": {
+    "saudi_m": 75465,
+    "saudi_f": 80111,
+    "non_m": 35014,
+    "non_f": 14753
+   },
+   "75-79": {
+    "saudi_m": 54159,
+    "saudi_f": 56412,
+    "non_m": 13233,
+    "non_f": 7688
+   },
+   "80+": {
+    "saudi_m": 67450,
+    "saudi_f": 69138,
+    "non_m": 11686,
+    "non_f": 8281
+   }
+  },
+  "totals": {
+   "saudi_m": 9434131,
+   "saudi_f": 9358131,
+   "non_m": 10244464,
+   "non_f": 3138498,
+   "total": 32175224
+  }
+ },
+ "q3_japan": {
+  "source": "出入国在留管理庁「令和6年末現在における在留外国人数について」 https://www.moj.go.jp/isa/content/001442566.pdf （第2表・第4表・第6表・第7表）、「平成26年末現在における在留外国人数について（確定値）」 https://www.moj.go.jp/isa/content/001342029.pdf （第4表）",
+  "counts": {
+   "ベトナム": {
+    "2014": 99865,
+    "2019": 411968,
+    "2020": 448053,
+    "2021": 432934,
+    "2022": 489312,
+    "2023": 565026,
+    "2024": 634361
+   },
+   "フィリピン": {
+    "2014": 217585,
+    "2019": 282798,
+    "2020": 279660,
+    "2021": 276615,
+    "2022": 298740,
+    "2023": 322046,
+    "2024": 341518
+   },
+   "ブラジル": {
+    "2014": 175410,
+    "2019": 211677,
+    "2020": 208538,
+    "2021": 204879,
+    "2022": 209430,
+    "2023": 211840,
+    "2024": 211907
+   }
+  },
+  "status_2024": {
+   "ベトナム": {
+    "永住者": 28070,
+    "定住者": 7087,
+    "日本人の配偶者等": 7137,
+    "技能実習": 212141
+   },
+   "フィリピン": {
+    "永住者": 141798,
+    "定住者": 62458,
+    "日本人の配偶者等": 26300,
+    "技能実習": 40700
+   },
+   "ブラジル": {
+    "永住者": 116818,
+    "定住者": 71058,
+    "日本人の配偶者等": 15183
+   }
+  },
+  "total_2024": 3768977,
+  "total_2014": 2121831
+ },
+ "q4_cities": {
+  "toronto": {
+   "cma_pop_2021": 6202225,
+   "canada_pop_2021": 36991981,
+   "immigrant_pct_cma": 46.6,
+   "immigrant_pct_canada": 23.0,
+   "canada_immigrants": 8361505,
+   "source": "Statistics Canada, The Daily 2022-10-26 https://www150.statcan.gc.ca/n1/daily-quotidien/221026/dq221026a-eng.htm（移民の割合）; The Daily 2022-02-09 表 https://www150.statcan.gc.ca/n1/daily-quotidien/220209/t002a-eng.htm（人口）; Wikipedia Canada immigration statistics（8,361,505人）"
+  },
+  "london": {
+   "pop_2021": 8799800,
+   "ew_pop_2021": 59597300,
+   "nonuk_pct_london": 40.6,
+   "nonuk_pct_ew": 16.8,
+   "source": "ONS, International migration, England and Wales: Census 2021 https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/internationalmigrationenglandandwales/census2021 ; ONS Population and household estimates: Census 2021; London Councils（ロンドン 8,799,800）https://www.londoncouncils.gov.uk/node/39798"
+  },
+  "tokyo": {
+   "jp_pop": 13281311,
+   "fr_pop": 721223,
+   "japan_jp_pop": 120653227,
+   "japan_fr_pop": 3677463,
+   "source": "総務省「住民基本台帳に基づく人口、人口動態及び世帯数」2025年1月1日現在（tools/data/m13_q5_depopulation.json の q5 に取得済みの値を再利用）"
+  }
+ },
+ "map": "tools/data/m14_q5_migration_map.json（Natural Earth 1:50m）"
+}

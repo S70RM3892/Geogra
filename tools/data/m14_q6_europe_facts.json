@@ -1,0 +1,42 @@
+{
+ "retrieved": "2026-12-11",
+ "gdp_pps_index": {
+  "source": "Eurostat nama_10_pc（GDP per capita in PPS, EU27_2020=100）。DataHub 'EU Member States: GDP per Head in PPS vs the EU Average, and Population Change, 2000-2026' https://datahub.io/core/eu-convergence-gdp-population （CSV: https://r2.datahub.io/cmx168sgu003jl807wmiz0ahy/main/raw/data/eu-gdp-population.csv）をWebFetchで読んだ値。2026-12-11取得。p=速報",
+  "years": [2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],
+  "DE": [125.1,124.5,122.8,123.5,123.7,121.4,120.2,120.0,119.4,119.1,122.1,125.0,125.8,126.4,128.5,126.4,126.7,126.7,126.2,123.6,125.2,122.6,120.4,118.3,117.0],
+  "EL": [84.9,87.2,90.5,93.6,95.5,92.6,95.7,92.4,93.0,93.4,84.0,74.1,70.0,70.9,70.9,69.1,67.4,66.8,66.4,66.0,62.4,64.6,67.3,69.5,69.4],
+  "PL": [48.4,48.0,48.7,49.7,51.6,51.6,51.9,53.9,56.2,60.1,63.3,65.7,67.5,67.2,68.0,69.8,69.1,69.8,71.5,73.6,78.3,78.6,77.8,76.7,78.3],
+  "RO": [26.4,27.7,29.5,30.4,34.6,35.6,39.4,43.8,51.3,51.9,52.4,54.2,56.3,54.1,55.1,55.9,58.2,62.3,64.9,68.0,70.9,71.4,71.3,74.5,76.9],
+  "flags_note": "EL 2023・2024、DE 2023・2024 は速報値(p)"
+ },
+ "population_1jan": {
+  "source": "Eurostat demo_gind（1月1日人口）。上と同じDataHubのCSV。",
+  "2000": {"DE": 82163475, "EL": 10775627, "PL": 38263303, "RO": 22455485},
+  "2025": {"DE": 83577140, "EL": 10372335, "PL": 36497495, "RO": 19043151},
+  "2023": {"CZ": 10827529, "PL": 36753736}
+ },
+ "car_production": {
+  "source": "OICA（国際自動車工業連合会）の生産台数（乗用車・商用車の合計）。Wikipedia英語版 'List of countries by motor vehicle production' https://en.wikipedia.org/wiki/List_of_countries_by_motor_vehicle_production の表（OICAによる）をWebFetchで読んだ値。2026-12-11取得",
+  "2000": {"DE": 5526615, "FR": 3348361, "CZ": 455492, "PL": 404972},
+  "2023": {"DE": 4109371, "FR": 1505079, "CZ": 1404501, "PL": 612882}
+ },
+ "farms_2023": {
+  "source": "Eurostat Statistics Explained 'Farms and farmland in the European Union - statistics'（2023年の農業構造統計）https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Farms_and_farmland_in_the_European_Union_-_statistics をWebFetchで読んだ値。2026-12-11取得。EU全体に占める割合（%）",
+  "holdings_share": {"RO": 32.6, "IT": 14.3, "ES": 9.1, "PL": 14.0},
+  "uaa_share": {"FR": 17.4, "ES": 15.0, "DE": 10.6, "PL": 9.3, "RO": 8.0, "IT": 7.9},
+  "standard_output_share": {"FR": 17.7, "IT": 14.9, "DE": 12.8, "ES": 11.6, "RO": 3.7},
+  "quotes": ["2.9 million holdings (the equivalent of 32.6%) were in Romania", "1.3 million farms in Italy (the equivalent of 14.3% of the EU total)", "1.2 million farms in Poland (14.0%) and 0.8 million in Spain (9.1%)", "France (27.2 million ha) and Spain (23.5 million ha) ... 17.4% and 15.0%", "Romania (12.6 million ha, or 8.0%) and Italy (12.4 million ha, or 7.9%)", "France (17.7%), Italy (14.9%), Germany (12.8%), and Spain (11.6%) [of EU standard output]", "[Romania] accounted for only 3.7% of the EU's standard output", "9 in every 10 farms (90.2% or 2.6 million farms) were smaller than 5 ha [Romania]"]
+ },
+ "freight_modal_split_2024": {
+  "source": "Eurostat Statistics Explained 'Freight transport statistics - modal split'（tran_hv_ms_frmod、2024年、海運・道路・鉄道・内陸水運・航空の5つの輸送機関のトンキロの合計に占める割合、領域主義）https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Freight_transport_statistics_-_modal_split をWebFetchで読んだ値。2026-12-11取得",
+  "inland_waterway_share": {"RO": 19.2, "NL": 12.2, "BG": 10.6, "EU27": 1.7},
+  "RO_all": {"maritime": 15.7, "road": 45.7, "rail": 17.5, "inland_waterway": 19.2, "air": 1.9}
+ },
+ "main_danube_canal": {
+  "source": "Wikipedia英語版 'Rhine–Main–Danube Canal' https://en.wikipedia.org/wiki/Rhine%E2%80%93Main%E2%80%93Danube_Canal の閘門の表（WebFetch、2026-12-11取得）。各閘門の運河キロ程、上流側の水面の標高(m)、落差(m)",
+  "length_km": 171, "opened": 1992, "summit_m": 406,
+  "locks": [["Bamberg",7.42,241.80,10.94],["Strullendorf",13.29,249.21,7.41],["Forchheim",25.89,254.50,5.29],["Hausen",32.86,266.50,12.00],["Erlangen",41.05,284.80,18.30],["Kriegenbrunn",48.66,303.10,18.30],["Nuremberg",69.09,312.50,9.40],["Eibach",72.82,331.99,19.49],["Leerstetten",84.32,356.66,24.67],["Eckersmuhlen",94.94,381.33,24.67],["Hilpoltstein",98.99,406.00,24.67],["Bachhausen",115.46,406.00,17.00],["Berching",122.51,389.00,17.00],["Dietfurt",135.26,372.00,17.00],["Riedenburg",150.83,355.00,8.40],["Kelheim",166.06,346.60,8.40]],
+  "note": "北側（マイン川側）は閘門11か所で計 175.1m 上り（230.9m→406m）、南側（ドナウ川側）は閘門5か所で計 67.8m 下る（406m→338.2m）。各閘門の標高から落差を引いて計算"
+ },
+ "eu_members_2025": ["AUT","BEL","BGR","HRV","CYP","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","IRL","ITA","LVA","LTU","LUX","MLT","NLD","POL","PRT","ROU","SVK","SVN","ESP","SWE"]
+}

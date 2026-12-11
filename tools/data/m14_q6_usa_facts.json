@@ -1,0 +1,327 @@
+{
+ "retrieved": "2026-12-11",
+ "population": {
+  "source": "U.S. Census Bureau, Population Division, NST-EST2025-CHG（Vintage 2025、2026年1月公表）。州の2020年4月1日の推計の基準人口と2025年7月1日の推計人口。files.hawaii.gov/dbedt/census/popestimate/2025/state-pop/NST-EST2025-CHG.pdf（ハワイ州政府が再掲した Census Bureau の表）を WebFetch で読んだ値。51行（50州＋DC）について 基準人口＋増加数＝2025年人口 がすべて一致し、合計が全米 341,784,857 と一致することを確かめた。",
+  "us_base2020": 331516113,
+  "us_jul2025": 341784857,
+  "states": {
+   "Alabama": {
+    "base2020": 5025437,
+    "jul2025": 5193088,
+    "pct": 3.34
+   },
+   "Alaska": {
+    "base2020": 733383,
+    "jul2025": 737270,
+    "pct": 0.53
+   },
+   "Arizona": {
+    "base2020": 7158104,
+    "jul2025": 7623818,
+    "pct": 6.51
+   },
+   "Arkansas": {
+    "base2020": 3011530,
+    "jul2025": 3114791,
+    "pct": 3.43
+   },
+   "California": {
+    "base2020": 39555703,
+    "jul2025": 39355309,
+    "pct": -0.51
+   },
+   "Colorado": {
+    "base2020": 5775326,
+    "jul2025": 6012561,
+    "pct": 4.11
+   },
+   "Connecticut": {
+    "base2020": 3607750,
+    "jul2025": 3688496,
+    "pct": 2.24
+   },
+   "Delaware": {
+    "base2020": 989950,
+    "jul2025": 1059952,
+    "pct": 7.07
+   },
+   "District of Columbia": {
+    "base2020": 689544,
+    "jul2025": 693645,
+    "pct": 0.59
+   },
+   "Florida": {
+    "base2020": 21538207,
+    "jul2025": 23462518,
+    "pct": 8.93
+   },
+   "Georgia": {
+    "base2020": 10713861,
+    "jul2025": 11302748,
+    "pct": 5.5
+   },
+   "Hawaii": {
+    "base2020": 1455267,
+    "jul2025": 1432820,
+    "pct": -1.54
+   },
+   "Idaho": {
+    "base2020": 1839123,
+    "jul2025": 2029733,
+    "pct": 10.36
+   },
+   "Illinois": {
+    "base2020": 12821741,
+    "jul2025": 12719141,
+    "pct": -0.8
+   },
+   "Indiana": {
+    "base2020": 6786605,
+    "jul2025": 6973333,
+    "pct": 2.75
+   },
+   "Iowa": {
+    "base2020": 3190582,
+    "jul2025": 3238387,
+    "pct": 1.5
+   },
+   "Kansas": {
+    "base2020": 2937986,
+    "jul2025": 2977220,
+    "pct": 1.34
+   },
+   "Kentucky": {
+    "base2020": 4506287,
+    "jul2025": 4606864,
+    "pct": 2.23
+   },
+   "Louisiana": {
+    "base2020": 4657894,
+    "jul2025": 4618189,
+    "pct": -0.85
+   },
+   "Maine": {
+    "base2020": 1363218,
+    "jul2025": 1414874,
+    "pct": 3.79
+   },
+   "Maryland": {
+    "base2020": 6181640,
+    "jul2025": 6265347,
+    "pct": 1.35
+   },
+   "Massachusetts": {
+    "base2020": 7033112,
+    "jul2025": 7154084,
+    "pct": 1.72
+   },
+   "Michigan": {
+    "base2020": 10079362,
+    "jul2025": 10127884,
+    "pct": 0.48
+   },
+   "Minnesota": {
+    "base2020": 5706733,
+    "jul2025": 5830405,
+    "pct": 2.17
+   },
+   "Mississippi": {
+    "base2020": 2961264,
+    "jul2025": 2954160,
+    "pct": -0.24
+   },
+   "Missouri": {
+    "base2020": 6154913,
+    "jul2025": 6270541,
+    "pct": 1.88
+   },
+   "Montana": {
+    "base2020": 1084221,
+    "jul2025": 1144694,
+    "pct": 5.58
+   },
+   "Nebraska": {
+    "base2020": 1961980,
+    "jul2025": 2018006,
+    "pct": 2.86
+   },
+   "Nevada": {
+    "base2020": 3105593,
+    "jul2025": 3282188,
+    "pct": 5.69
+   },
+   "New Hampshire": {
+    "base2020": 1377573,
+    "jul2025": 1415342,
+    "pct": 2.74
+   },
+   "New Jersey": {
+    "base2020": 9289024,
+    "jul2025": 9548215,
+    "pct": 2.79
+   },
+   "New Mexico": {
+    "base2020": 2117492,
+    "jul2025": 2125498,
+    "pct": 0.38
+   },
+   "New York": {
+    "base2020": 20203696,
+    "jul2025": 20002427,
+    "pct": -1.0
+   },
+   "North Carolina": {
+    "base2020": 10441392,
+    "jul2025": 11197968,
+    "pct": 7.25
+   },
+   "North Dakota": {
+    "base2020": 779136,
+    "jul2025": 799358,
+    "pct": 2.6
+   },
+   "Ohio": {
+    "base2020": 11799445,
+    "jul2025": 11900510,
+    "pct": 0.86
+   },
+   "Oklahoma": {
+    "base2020": 3959354,
+    "jul2025": 4123288,
+    "pct": 4.14
+   },
+   "Oregon": {
+    "base2020": 4237282,
+    "jul2025": 4273586,
+    "pct": 0.86
+   },
+   "Pennsylvania": {
+    "base2020": 13002753,
+    "jul2025": 13059432,
+    "pct": 0.44
+   },
+   "Rhode Island": {
+    "base2020": 1097357,
+    "jul2025": 1114521,
+    "pct": 1.56
+   },
+   "South Carolina": {
+    "base2020": 5118250,
+    "jul2025": 5570274,
+    "pct": 8.83
+   },
+   "South Dakota": {
+    "base2020": 886656,
+    "jul2025": 935094,
+    "pct": 5.46
+   },
+   "Tennessee": {
+    "base2020": 6912319,
+    "jul2025": 7315076,
+    "pct": 5.83
+   },
+   "Texas": {
+    "base2020": 29149498,
+    "jul2025": 31709821,
+    "pct": 8.78
+   },
+   "Utah": {
+    "base2020": 3271601,
+    "jul2025": 3538904,
+    "pct": 8.17
+   },
+   "Vermont": {
+    "base2020": 643077,
+    "jul2025": 644663,
+    "pct": 0.25
+   },
+   "Virginia": {
+    "base2020": 8631419,
+    "jul2025": 8880107,
+    "pct": 2.88
+   },
+   "Washington": {
+    "base2020": 7707519,
+    "jul2025": 8001020,
+    "pct": 3.81
+   },
+   "West Virginia": {
+    "base2020": 1793759,
+    "jul2025": 1766147,
+    "pct": -1.54
+   },
+   "Wisconsin": {
+    "base2020": 5894323,
+    "jul2025": 5972787,
+    "pct": 1.33
+   },
+   "Wyoming": {
+    "base2020": 576872,
+    "jul2025": 588753,
+    "pct": 2.06
+   }
+  }
+ },
+ "agriculture": {
+  "source": "USDA NASS, 2022 Census of Agriculture, Volume 1 Chapter 1 State Level, Table 1 Historical Highlights（農場数・面積・収穫面積・灌漑地・販売額）と State Profile（作物別の面積、家畜の頭数）。https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Volume_1,_Chapter_1_State_Level/{Iowa/st19,Nebraska/st31,Kansas/st20}_1_001_001.pdf、https://nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/{Iowa/cp99019,Nebraska/cp99031,Kansas/cp99020}.pdf",
+  "states": {
+   "Iowa": {
+    "farms": 86911,
+    "land_acres": 29978165,
+    "avg_acres": 345,
+    "harvested_acres": 23520694,
+    "irrigated_acres": 259687,
+    "sales_k": 43935488,
+    "crops_k": 23564782,
+    "livestock_k": 20370706,
+    "corn_grain_acres": 12637070,
+    "soy_acres": 9497898,
+    "cattle": 3517805,
+    "hogs": 23808603,
+    "avg_ha": 140,
+    "livestock_pct": 46.4,
+    "irrigated_pct_of_harvested": 1.1,
+    "corn_pct_of_harvested": 53.7
+   },
+   "Nebraska": {
+    "farms": 44479,
+    "land_acres": 43975693,
+    "avg_acres": 989,
+    "harvested_acres": 18003280,
+    "irrigated_acres": 7965938,
+    "sales_k": 29413398,
+    "crops_k": 14007970,
+    "livestock_k": 15405428,
+    "corn_grain_acres": 8648207,
+    "soy_acres": 5393039,
+    "wheat_acres": 840937,
+    "cattle": 6390191,
+    "hogs": 3606923,
+    "avg_ha": 400,
+    "livestock_pct": 52.4,
+    "irrigated_pct_of_harvested": 44.2,
+    "corn_pct_of_harvested": 48.0
+   },
+   "Kansas": {
+    "farms": 55734,
+    "land_acres": 44794702,
+    "avg_acres": 804,
+    "harvested_acres": 20314273,
+    "irrigated_acres": 2344782,
+    "sales_k": 23985145,
+    "crops_k": 8416015,
+    "livestock_k": 15569130,
+    "corn_grain_acres": 4658341,
+    "soy_acres": 4570912,
+    "wheat_acres": 6630355,
+    "sorghum_acres": 2563880,
+    "cattle": 6126402,
+    "hogs": 1907011,
+    "avg_ha": 325,
+    "livestock_pct": 64.9,
+    "irrigated_pct_of_harvested": 11.5,
+    "corn_pct_of_harvested": 22.9
+   }
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "retrieved": "2026-12-11",
+ "earthquakes_tonga": {
+  "note": "問3。値は Wikipedia 英語版の各記事（USGS などの値を引用）。深さの定義は機関で異なる（2006年トンガは USGS 55km、Wikipedia の表は40.9km）。",
+  "fiji2018": {
+   "date_utc": "2018-08-19 00:19:40",
+   "lat": -18.113,
+   "lon": -178.173,
+   "depth_km": 600,
+   "Mw": 8.2,
+   "tsunami_max_m": 0.15,
+   "deaths": 0,
+   "src": "https://en.wikipedia.org/wiki/2018_Fiji_earthquake"
+  },
+  "tonga2006": {
+   "date_utc": "2006-05-03 15:26:40",
+   "lat": -19.97,
+   "lon": -174.27,
+   "depth_km": 40.9,
+   "depth_km_usgs": 55,
+   "Mw": 8.0,
+   "tsunami_max_m": 0.54,
+   "deaths": 0,
+   "injured": 1,
+   "src": "https://en.wikipedia.org/wiki/2006_Tonga_earthquake"
+  },
+  "samoa2009": {
+   "date_utc": "2009-09-29 17:48:10",
+   "lat": -15.53,
+   "lon": -171.87,
+   "depth_km": 15,
+   "Mw": 8.1,
+   "tsunami_max_m": 14,
+   "deaths": 189,
+   "deaths_by_country": {
+    "Samoa": 149,
+    "American Samoa": 31,
+    "Tonga": 9
+   },
+   "mechanism": "outer-rise normal faulting followed by megathrust subevents",
+   "src": "https://en.wikipedia.org/wiki/2009_Samoa_earthquake_and_tsunami"
+  }
+ },
+ "eruptions": {
+  "note": "問4。VEIは GVP（スミソニアン）などの評価を Wikipedia が引用したもの。",
+  "eyjafjallajokull2010": {
+   "VEI": 4,
+   "tephra_m3": 250000000.0,
+   "deaths": 0,
+   "airspace": "ヨーロッパの多くの空域が2010年4月15〜20日に閉鎖、約1000万人の旅行者に影響",
+   "evacuated": "約500の農家とその家族（3月）",
+   "src": "https://en.wikipedia.org/wiki/2010_eruptions_of_Eyjafjallaj%C3%B6kull"
+  },
+  "ruiz1985": {
+   "VEI": 3,
+   "erupted_mass_t": 35000000.0,
+   "deaths": 23000,
+   "town_distance_km": 48,
+   "cause": "火砕流が山頂の氷河・雪を融かして火山泥流（ラハール）が発生",
+   "hazard_map": "1985年10月に完成していたが十分に配られなかった",
+   "src": [
+    "https://en.wikipedia.org/wiki/Armero_tragedy",
+    "https://www.usgs.gov/center-news/lessons-learned-armero-colombia-tragedy"
+   ]
+  },
+  "pinatubo1991": {
+   "VEI": 6,
+   "erupted_km3": ">10",
+   "deaths": 847,
+   "SO2_stratosphere": "約1700万t（Wikipedia の情報欄 17〜20Mt）",
+   "global_cooling_C": "約0.4〜0.5",
+   "src": [
+    "https://en.wikipedia.org/wiki/1991_eruption_of_Mount_Pinatubo",
+    "https://volcano.si.edu/volcano.cfm?vn=273083"
+   ]
+  },
+  "VEI_definition": "VEIは噴出物の体積などで決め、VEI2以上では1上がるごとに噴出物の量がおよそ10倍（Newhall and Self 1982）"
+ },
+ "earthquakes_damage": {
+  "note": "問5。",
+  "turkey2023": {
+   "date_utc": "2023-02-06 01:17:35",
+   "lat": 37.166,
+   "lon": 37.032,
+   "depth_km": 10.0,
+   "Mw": 7.8,
+   "faulting": "strike-slip（東アナトリア断層など）",
+   "tsunami_max_m": 0.4,
+   "deaths_turkey": 53537,
+   "deaths_syria": "5951〜8476",
+   "deaths_note": "同じ日の2回の大地震（Mw7.8、Mw7.7）による死者の合計",
+   "src": "https://en.wikipedia.org/wiki/2023_Turkey%E2%80%93Syria_earthquakes"
+  },
+  "nepal2015": {
+   "date_utc": "2015-04-25 06:11:25",
+   "lat": 28.23,
+   "lon": 84.731,
+   "depth_km": 8.2,
+   "Mw": 7.8,
+   "faulting": "thrust（Main Himalayan Thrust）",
+   "tsunami": "none (inland)",
+   "deaths": 8962,
+   "src": "https://en.wikipedia.org/wiki/April_2015_Nepal_earthquake"
+  },
+  "chile2010": {
+   "date_utc": "2010-02-27 06:34:12",
+   "lat": -35.909,
+   "lon": -72.733,
+   "depth_km": 35,
+   "Mw": 8.8,
+   "faulting": "megathrust",
+   "tsunami_max_m": 24.1,
+   "deaths": 525,
+   "missing": 25,
+   "src": "https://en.wikipedia.org/wiki/2010_Chile_earthquake"
+  }
+ },
+ "tsunami": {
+  "chile1960": {
+   "origin_jst": "1960-05-23 04:11",
+   "arrival_japan": "約23時間後の5月24日2時30分ごろ（伊豆大島 2時33分）",
+   "deaths_japan": 142,
+   "distance_km": "約1万7千km",
+   "src": [
+    "https://www.archives.go.jp/exhibition/digital/saigai/contents/06_210.html",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/monthly/201404/201404tokushuu1_kobetsu_2.pdf"
+   ],
+   "epicenter": {
+    "lat": -38.24,
+    "lon": -73.05,
+    "note": "Wikipedia英語版 1960 Valdivia earthquake の震央"
+   }
+  },
+  "hunga_tonga2022": {
+   "volcano_lat": -20.55,
+   "volcano_lon": -175.385,
+   "eruption_utc": "2022-01-15 04:14:45",
+   "eruption_jst": "13時15分ごろ（気象庁は13時頃）",
+   "VEI": "5（GVP）",
+   "japan_pressure_change": "15日18時〜21時ごろ、各地で約2hPaの一時的な気圧の変化（気象庁）。20時ごろ全国で約2hPaの急上昇（JSTサイエンスポータル）",
+   "japan_sea_level_start": "15日20時ごろから（JSTサイエンスポータル）。通常の津波から予想される到達時刻より2時間以上早い（気象庁）",
+   "amami_kominato_max": "1.2m、15日23時55分（最大は奄美市小湊で134cmとの気象庁の月報の値もある）",
+   "src": [
+    "https://www.jma.go.jp/jma/press/2202/08a/2201vol-hthh.pdf",
+    "https://scienceportal.jst.go.jp/newsflash/20220117_n01/index.html",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/monthly/202201/202201tokushuu_1_1.pdf",
+    "https://en.wikipedia.org/wiki/2022_Hunga_Tonga%E2%80%93Hunga_Ha%CA%BBapai_eruption_and_tsunami",
+    "https://www.data.jma.go.jp/kagoshima/update/houdou/jma-kagoshima_20220116.pdf"
+   ],
+   "amami_kominato_first_wave": "15日20時44分（引き）。最大1.2m（15日23時55分）。鹿児島地方気象台 2022年1月16日の資料"
+  }
+ }
+}
