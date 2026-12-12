@@ -53,7 +53,7 @@ button.link{font:inherit;font-size:13px;background:none;border:0;color:var(--mut
 <span class="best" data-best="14-q6-europe">未挑戦</span><span class="prog" data-prog="14-q6-europe"></span></a></li><li class="card" data-id="14-q6-oceania"><a href="14-q6-oceania/"><span class="tag">大問</span>
 <span class="name">演習14　第6問　オセアニアの地誌</span><span class="meta">5マーク・17点・目標10分</span>
 <span class="best" data-best="14-q6-oceania">未挑戦</span><span class="prog" data-prog="14-q6-oceania"></span></a></li><li class="card" data-id="ichimon"><a href="ichimon/"><span class="tag">一問一答</span>
-<span class="name">共テ地理 重要知識一問一答</span><span class="meta">116問・9分野・答えはタップで表示</span>
+<span class="name">共テ地理 重要知識一問一答</span><span class="meta">416問・10分野・答えはタップで表示</span>
 <span class="best" id="ichimon-stat">未チェック</span></a></li></ul>
 <h2>使い方</h2>
 <ul class="how" style="display:block;list-style:disc">
@@ -85,7 +85,7 @@ button.link{font:inherit;font-size:13px;background:none;border:0;color:var(--mut
   {
     const ic = get('geo-ichimon-v1', {}), vs = Object.values(ic);
     const ok = vs.filter((v) => v === 'ok').length, ng = vs.filter((v) => v === 'ng').length;
-    if (ok || ng) document.getElementById('ichimon-stat').textContent = '○' + ok + '・×' + ng + '（116問中）';
+    if (ok || ng) document.getElementById('ichimon-stat').textContent = '○' + ok + '・×' + ng + '（416問中）';
   }
   document.querySelectorAll('[data-prog]').forEach((el) => {
     const p = get('geo-progress-v1-' + el.dataset.prog, null);

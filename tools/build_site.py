@@ -39,7 +39,7 @@ for s in SETS:
 <span class="name">{html.escape(s['title'])}</span><span class="meta">{len(s['keys'])}マーク・{total}点・目標{s['minutes']}分</span>
 <span class="best" data-best="{s['id']}">未挑戦</span><span class="prog" data-prog="{s['id']}"></span></a></li>""")
 cards.append(f"""<li class="card" data-id="ichimon"><a href="ichimon/"><span class="tag">一問一答</span>
-<span class="name">{html.escape(ichi['title'])}</span><span class="meta">{ichi['n']}問・{ichi['sections']}分野・答えはタップで表示</span>
+<span class="name">{html.escape(ichi['title'])}</span><span class="meta">{ichi['n']}問・{ichi['fields']}分野・答えはタップで表示</span>
 <span class="best" id="ichimon-stat">未チェック</span></a></li>""")
 
 index = f"""<!doctype html>

@@ -7,6 +7,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 SRC = os.path.join(ROOT, 'practice', 'ichimon', 'ichimon.md')
 DST = os.path.join(ROOT, 'docs', 'ichimon', 'index.html')
 STORE = 'geo-ichimon-v1'
+BASE_LAST = 116  # Q1〜Q116が最初の基本編、それより後が追加編
 
 
 def inline(text):
@@ -59,6 +60,17 @@ def parse():
     return title, intro, sections, sources
 
 
+def field_of(title):
+    """'19. 地誌（アジア・アフリカ）（Q367〜Q391）' → '地誌'。'その2' も同じ分野にまとめる。"""
+    t = re.sub(r'^\d+\.\s*', '', title)
+    t = re.sub(r'（Q\d+〜Q\d+）$', '', t)
+    return t.replace(' その2', '').split('（')[0].strip()
+
+
+def label_of(title):
+    return re.sub(r'（Q\d+〜Q\d+）$', '', title)
+
+
 def lines_to_html(lines):
     out, in_ul = [], False
     for l in lines:
@@ -82,7 +94,14 @@ def build():
     missing = [q['n'] for q in allq if not q['a']]
     assert not missing, f'解答がない: {missing}'
 
-    nav = ''.join(f'<a href="#s{i + 1}">{html.escape(s["title"].split("（")[0])}</a>' for i, s in enumerate(sections))
+    fields = []
+    for s in sections:
+        s['field'] = field_of(s['title'])
+        s['part'] = 'base' if max(q['n'] for q in s['qs']) <= BASE_LAST else 'add'
+        if s['field'] not in fields:
+            fields.append(s['field'])
+    field_opts = ''.join(f'<option value="{html.escape(f)}">{html.escape(f)}</option>' for f in fields)
+    nav = ''.join(f'<a href="#s{i + 1}">{html.escape(label_of(s["title"]))}</a>' for i, s in enumerate(sections))
     body = []
     for i, s in enumerate(sections):
         items = []
@@ -92,7 +111,7 @@ def build():
 <div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
 <div class="ans" hidden><span class="no">A{q['n']}</span>{inline(q['a'])}</div>
 </li>""")
-        body.append(f"""<section id="s{i + 1}"><h2>{html.escape(s['title'])}</h2>
+        body.append(f"""<section id="s{i + 1}" data-field="{html.escape(s['field'])}" data-part="{s['part']}"><h2>{html.escape(s['title'])}</h2>
 <p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
 <ol class="qs">{''.join(items)}</ol></section>""")
 
@@ -131,6 +150,8 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
 <div class="intro">{lines_to_html(intro)}
 <p>答えは「答えを見る」で開く。開いたら自分で○か×を付けておくと、このブラウザに保存され、あとで×の問題だけを解き直せる。</p></div>
 <div class="bar">
+<label>分野 <select id="field"><option value="">全分野</option>{field_opts}</select></label>
+<label>範囲 <select id="part"><option value="">全問</option><option value="base">Q1〜Q{BASE_LAST}</option><option value="add">Q{BASE_LAST + 1}〜</option></select></label>
 <label>表示 <select id="filter"><option value="all">全部</option><option value="ng">×だけ</option><option value="todo">まだ○×なし</option><option value="notok">○以外</option></select></label>
 <button id="closeall" type="button">答えを全部閉じる</button>
 <span id="score"></span>
@@ -151,14 +172,18 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
   const setOpen = (q, open) => {{ q.querySelector('.ans').hidden = !open; q.querySelector('.show').textContent = open ? '答えを隠す' : '答えを見る'; }};
   const paint = (q) => {{ const v = st[q.dataset.n]; q.classList.toggle('ok', v === 'ok'); q.classList.toggle('ng', v === 'ng'); }};
   const filter = document.getElementById('filter');
+  const fieldSel = document.getElementById('field'), partSel = document.getElementById('part');
   const apply = () => {{
-    const f = filter.value;
+    const f = filter.value, fd = fieldSel.value, pt = partSel.value;
+    document.querySelectorAll('section[data-field]').forEach((s) => {{
+      s.classList.toggle('out', (fd && s.dataset.field !== fd) || (pt && s.dataset.part !== pt));
+    }});
     for (const q of qs) {{
       const v = st[q.dataset.n];
-      const show = f === 'all' || (f === 'ng' && v === 'ng') || (f === 'todo' && !v) || (f === 'notok' && v !== 'ok');
+      const show = !q.closest('section').classList.contains('out') && (f === 'all' || (f === 'ng' && v === 'ng') || (f === 'todo' && !v) || (f === 'notok' && v !== 'ok'));
       q.classList.toggle('hide', !show);
     }}
-    document.querySelectorAll('section[id^="s"]').forEach((s) => {{
+    document.querySelectorAll('section[data-field]').forEach((s) => {{
       const list = [...s.querySelectorAll('.q')];
       const vis = list.filter((q) => !q.classList.contains('hide')).length;
       s.classList.toggle('hide', vis === 0);
@@ -166,8 +191,9 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
       s.querySelector('.sc').textContent = (ok || ng) ? '○' + ok + ' ×' + ng + ' / ' + list.length + '問' : list.length + '問';
     }});
     document.getElementById('empty').hidden = qs.some((q) => !q.classList.contains('hide'));
-    const ok = qs.filter((q) => st[q.dataset.n] === 'ok').length, ng = qs.filter((q) => st[q.dataset.n] === 'ng').length;
-    document.getElementById('score').textContent = '○' + ok + ' ×' + ng + ' 未' + (qs.length - ok - ng) + '（全' + qs.length + '問）';
+    const inq = qs.filter((q) => !q.closest('section').classList.contains('out'));
+    const ok = inq.filter((q) => st[q.dataset.n] === 'ok').length, ng = inq.filter((q) => st[q.dataset.n] === 'ng').length;
+    document.getElementById('score').textContent = '○' + ok + ' ×' + ng + ' 未' + (inq.length - ok - ng) + '（' + (inq.length === qs.length ? '全' : '') + inq.length + '問）';
   }};
   for (const q of qs) {{
     paint(q);
@@ -192,12 +218,14 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
     st = {{}}; save(); qs.forEach(paint); apply();
   }});
   filter.addEventListener('change', apply);
+  fieldSel.addEventListener('change', apply);
+  partSel.addEventListener('change', apply);
   apply();
 }})();
 </script></body></html>"""
     os.makedirs(os.path.dirname(DST), exist_ok=True)
     open(DST, 'w', encoding='utf-8').write(page)
-    return dict(title=title, n=len(allq), sections=len(sections))
+    return dict(title=title, n=len(allq), sections=len(sections), fields=len(fields))
 
 
 if __name__ == '__main__':
