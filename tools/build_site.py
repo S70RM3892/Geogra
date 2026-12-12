@@ -1,7 +1,10 @@
 """practice/ の演習を docs/（GitHub Pages）に組み立てる。
 使い方: python3 tools/build_site.py
 """
-import json, os, shutil, html
+import json, os, shutil, html, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import build_ichimon
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 DOCS = os.path.join(ROOT, 'docs')
@@ -27,12 +30,17 @@ for s in SETS:
     page = page.replace('</body>', inject + '</body>')
     open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(page)
 
+ichi = build_ichimon.build()
+
 cards = []
 for s in SETS:
     total = sum(s['points'])
     cards.append(f"""<li class="card" data-id="{s['id']}"><a href="{s['id']}/"><span class="tag">{html.escape(s['type'])}</span>
 <span class="name">{html.escape(s['title'])}</span><span class="meta">{len(s['keys'])}マーク・{total}点・目標{s['minutes']}分</span>
 <span class="best" data-best="{s['id']}">未挑戦</span><span class="prog" data-prog="{s['id']}"></span></a></li>""")
+cards.append(f"""<li class="card" data-id="ichimon"><a href="ichimon/"><span class="tag">一問一答</span>
+<span class="name">{html.escape(ichi['title'])}</span><span class="meta">{ichi['n']}問・{ichi['sections']}分野・答えはタップで表示</span>
+<span class="best" id="ichimon-stat">未チェック</span></a></li>""")
 
 index = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,7 +65,7 @@ td.low{{color:var(--bad)}}
 button.link{{font:inherit;font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}}
 </style></head><body><main>
 <h1>共テ地理 演習</h1>
-<p class="lead">共通テスト「地理総合，地理探究」の演習。「通し」は60分・100点の通し演習で、本試と比べる独立の判定で本番並の問題が7割以上と認められたもの。「大問」は大問1つ分の演習（演習14）で、独立の判定はまだ受けていない。</p>
+<p class="lead">共通テスト「地理総合，地理探究」の演習。「通し」は60分・100点の通し演習で、本試と比べる独立の判定で本番並の問題が7割以上と認められたもの。「大問」は大問1つ分の演習（演習14）で、独立の判定はまだ受けていない。「一問一答」は頻出知識の確認用で、自分で○×を付けて×だけ解き直せる。</p>
 <ul>{''.join(cards)}</ul>
 <h2>使い方</h2>
 <ul class="how" style="display:block;list-style:disc">
@@ -86,6 +94,11 @@ button.link{{font:inherit;font-size:13px;background:none;border:0;color:var(--mu
     const last = rs[rs.length - 1];
     el.textContent = '最高 ' + best.score + '点・前回 ' + last.score + '点・' + rs.length + '回';
   }});
+  {{
+    const ic = get('geo-ichimon-v1', {{}}), vs = Object.values(ic);
+    const ok = vs.filter((v) => v === 'ok').length, ng = vs.filter((v) => v === 'ng').length;
+    if (ok || ng) document.getElementById('ichimon-stat').textContent = '○' + ok + '・×' + ng + '（{ichi['n']}問中）';
+  }}
   document.querySelectorAll('[data-prog]').forEach((el) => {{
     const p = get('geo-progress-v1-' + el.dataset.prog, null);
     if (p && p.chosen && p.chosen.some(Boolean)) el.textContent = '途中：' + p.chosen.filter(Boolean).length + '問マーク済み・' + fmt(p.elapsed || 0);

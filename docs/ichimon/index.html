@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共テ地理 重要知識一問一答</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--muted:#555;--line:#ccc;--card:#f6f6f4;--bad:#c33;--good:#2a7}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--ink:#eee;--muted:#aaa;--line:#444;--card:#1f1f1f;--bad:#f66;--good:#5c9}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,'Hiragino Sans','Yu Gothic',sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 16px 80px}
+a{color:inherit}
+h1{font-size:26px;margin:0 0 4px} .back{font-size:14px;color:var(--muted)}
+.intro{font-size:14px;color:var(--muted)} .intro ul{padding-left:1.2em}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.bar select,.bar button{font:inherit;font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin:12px 0}
+.nav a{color:var(--muted)}
+h2{font-size:20px;margin:36px 0 4px;scroll-margin-top:56px}
+.sectl{margin:0 0 8px;font-size:14px;color:var(--muted)}
+ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.q{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px}
+.q.ok{border-left:5px solid var(--good)} .q.ng{border-left:5px solid var(--bad)}
+.no{font-weight:700;margin-right:8px}
+.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.ctl button{font:inherit;font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.mark button{margin-left:6px;min-width:40px}
+.q.ok .mark .ok{background:var(--good);color:#fff;border-color:var(--good)}
+.q.ng .mark .ng{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.hide{display:none}
+.src{font-size:13px;color:var(--muted)} .src ul{padding-left:1.2em}
+</style></head><body><main>
+<p class="back"><a href="../">← 演習の一覧へ</a></p>
+<h1>共テ地理 重要知識一問一答</h1>
+<div class="intro"><p>共テ地理（地理総合・地理探究）の頻出分野を9つに分けて116問。用語だけでなく「なぜそうなるか」と統計の順位・傾向を問う。</p>
+<ul>
+<li>各分野の問題を解いてから、その下の「解答・解説」を開いて確認する。</li>
+<li>「理由」を問う問題は、解説のキーワード（気圧帯・海流・地形・立地条件など）が2つ以上入っていれば正解とする。</li>
+<li>統計の順位は年によって入れ替わる。順位そのものより「上位にどの地域の国が並ぶか」「なぜその国が多いか」で覚える。統計を使った問題には年と出典を付けた（一覧は末尾）。</li>
+<li>統計以外の知識は高校地理の標準的な内容で、出典を付けていない。</li>
+</ul>
+<p>答えは「答えを見る」で開く。開いたら自分で○か×を付けておくと、このブラウザに保存され、あとで×の問題だけを解き直せる。</p></div>
+<div class="bar">
+<label>表示 <select id="filter"><option value="all">全部</option><option value="ng">×だけ</option><option value="todo">まだ○×なし</option><option value="notok">○以外</option></select></label>
+<button id="closeall" type="button">答えを全部閉じる</button>
+<span id="score"></span>
+<button id="reset" type="button" style="margin-left:auto">○×を消す</button>
+</div>
+<nav class="nav"><a href="#s1">1. 自然環境・気候</a><a href="#s2">2. 地形</a><a href="#s3">3. 農林水産業</a><a href="#s4">4. 鉱工業・エネルギー</a><a href="#s5">5. 人口・都市</a><a href="#s6">6. 村落・生活文化・民族・宗教</a><a href="#s7">7. 交通・通信・貿易</a><a href="#s8">8. 地図・GIS・地域調査・防災</a><a href="#s9">9. 地誌</a></nav>
+<section id="s1"><h2>1. 自然環境・気候（Q1〜Q14）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="1">
+<div class="qt"><span class="no">Q1</span>赤道付近で一年中上昇気流が強く、多雨をもたらす気圧帯は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A1</span>熱帯収束帯（赤道低圧帯）。貿易風が収束して上昇気流となり、スコールをもたらす。</div>
+</li><li class="q" data-n="2">
+<div class="qt"><span class="no">Q2</span>南北の回帰線付近に乾燥気候（BW・BS）が広がる理由を、気圧帯の名称を使って説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A2</span>亜熱帯高圧帯（中緯度高圧帯）の下では下降気流が卓越し、雲ができにくいから。</div>
+</li><li class="q" data-n="3">
+<div class="qt"><span class="no">Q3</span>大陸西岸の緯度30〜40度付近で、夏に乾燥し冬に雨が多い気候区の名称（ケッペン記号も）と、その季節変化が起こる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A3</span>地中海性気候（Cs）。夏は亜熱帯高圧帯に覆われて乾燥し、冬は偏西風帯（寒帯前線）の影響で雨が降る。気圧帯が季節で南北に移動することが原因。</div>
+</li><li class="q" data-n="4">
+<div class="qt"><span class="no">Q4</span>西ヨーロッパが高緯度のわりに冬も温暖である理由を、海流と恒常風の名称を使って説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A4</span>暖流の北大西洋海流の上を偏西風が吹き、暖かく湿った空気を大陸に運ぶから。</div>
+</li><li class="q" data-n="5">
+<div class="qt"><span class="no">Q5</span>ペルー〜チリ北部の沿岸やアフリカ南西岸に、海に面していながら砂漠ができる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A5</span>寒流（ペルー海流・ベンゲラ海流）で大気の下層が冷やされ、大気が安定して上昇気流が起きにくいから。こうしてできる砂漠を海岸砂漠という（アタカマ砂漠・ナミブ砂漠）。</div>
+</li><li class="q" data-n="6">
+<div class="qt"><span class="no">Q6</span>冬は少雨、夏は季節風（モンスーン）で多雨となる温帯の気候区のケッペン記号は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A6</span>Cw（温暖冬季少雨気候）。華南や北インドの一部、アフリカ南部の高原などに分布する。</div>
+</li><li class="q" data-n="7">
+<div class="qt"><span class="no">Q7</span>雨温図だけを見て「南半球の地点」と判断できる手がかりは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A7</span>気温の山が12〜2月にあり、6〜8月に低温になっていること。降水量だけでは判断できない。</div>
+</li><li class="q" data-n="8">
+<div class="qt"><span class="no">Q8</span>太平洋赤道域の東部（ペルー沖）で、海面水温が平年より高い状態が続く現象は何か。また、そのとき貿易風はどうなっているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A8</span>エルニーニョ現象。貿易風が平年より弱まり、暖かい海水が東へ広がる。逆に海面水温が低くなるのはラニーニャ現象。</div>
+</li><li class="q" data-n="9">
+<div class="qt"><span class="no">Q9</span>湿った風が山を越えて風下側に吹き下りるとき、高温で乾いた風になる現象は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A9</span>フェーン現象。風上側で雨を降らせて水蒸気を失った空気が、風下側で乾燥断熱減率で昇温するため。</div>
+</li><li class="q" data-n="10">
+<div class="qt"><span class="no">Q10</span>ウクライナからロシア南部に分布し、世界有数の小麦地帯を支える黒色の肥沃な土壌は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A10</span>チェルノーゼム。北アメリカのプレーリー土、アルゼンチンのパンパ土も同じ肥沃な黒色土の仲間。</div>
+</li><li class="q" data-n="11">
+<div class="qt"><span class="no">Q11</span>熱帯雨林の下に分布する赤色のやせた土壌は何か。また、樹木が茂るのに土がやせている理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A11</span>ラトソル。高温多雨で有機物の分解が速く、養分が雨で流されて鉄・アルミニウムの酸化物が残るから。</div>
+</li><li class="q" data-n="12">
+<div class="qt"><span class="no">Q12</span>ブラジル高原でコーヒー栽培に適した、玄武岩などが風化した赤紫色の土壌は何か。地中海沿岸の石灰岩が風化した赤色土と区別して答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A12</span>テラローシャ（ブラジル高原）。地中海沿岸の石灰岩の風化土はテラロッサ。</div>
+</li><li class="q" data-n="13">
+<div class="qt"><span class="no">Q13</span>南アメリカ南部（南緯40度以南）で、アンデス山脈の西側（チリ側）と東側（アルゼンチン側）では降水量はどちらが多いか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A13</span>西側（チリ側）が多い。偏西風の風上で、湿った風が山にぶつかって雨を降らせる。東側は風下で乾燥し、パタゴニアに乾燥地が広がる。</div>
+</li><li class="q" data-n="14">
+<div class="qt"><span class="no">Q14</span>熱帯低気圧は地域によって呼び名が変わる。北西太平洋、北大西洋、インド洋での呼び名をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A14</span>北西太平洋は台風、北大西洋（と北東太平洋）はハリケーン、インド洋（と南太平洋）はサイクロン。</div>
+</li></ol></section><section id="s2"><h2>2. 地形（Q15〜Q27）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="15">
+<div class="qt"><span class="no">Q15</span>海洋プレートが大陸プレートの下に沈み込む「狭まる境界」にできる、海底の細長く深い溝は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A15</span>海溝。沈み込みに沿って弧状列島や火山が並ぶ（日本列島など）。</div>
+</li><li class="q" data-n="16">
+<div class="qt"><span class="no">Q16</span>「広がる境界」の例を、海底と陸上から1つずつ挙げよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A16</span>海底は大西洋中央海嶺、陸上はアフリカ大地溝帯やアイスランド（ギャオ）。</div>
+</li><li class="q" data-n="17">
+<div class="qt"><span class="no">Q17</span>アメリカ西海岸のサンアンドレアス断層は、プレート境界のうちどの種類にあたるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A17</span>ずれる境界。プレートが水平方向にすれ違い、横ずれ断層ができる。</div>
+</li><li class="q" data-n="18">
+<div class="qt"><span class="no">Q18</span>鉄鉱石の大産地が安定陸塊に多く、石炭の大産地が古期造山帯に多い理由をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A18</span>安定陸塊は先カンブリア時代の古い岩盤が露出し、鉄鉱床（縞状鉄鉱層）を含むから。古期造山帯は古生代の石炭紀に植物が堆積した地層が造山運動の後に侵食され、地表近くに出ているから（アパラチア山脈・ウラル山脈など）。</div>
+</li><li class="q" data-n="19">
+<div class="qt"><span class="no">Q19</span>現在も地震・火山活動が活発な新期造山帯を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A19</span>環太平洋造山帯とアルプス＝ヒマラヤ造山帯。</div>
+</li><li class="q" data-n="20">
+<div class="qt"><span class="no">Q20</span>扇状地の扇央が畑や果樹園に、扇端が集落や水田に利用されやすい理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A20</span>扇央は砂礫が厚く水はけが良すぎて川が伏流し、水が得にくいから。扇端では伏流水が湧き出すので、水を得やすい。</div>
+</li><li class="q" data-n="21">
+<div class="qt"><span class="no">Q21</span>氾濫原で、川沿いの微高地と、その背後の低湿地をそれぞれ何というか。また、それぞれの伝統的な土地利用は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A21</span>微高地は自然堤防で、集落・畑。背後の低湿地は後背湿地で、水田。</div>
+</li><li class="q" data-n="22">
+<div class="qt"><span class="no">Q22</span>テムズ川やラプラタ川の河口に見られる、ラッパ状に開いた河口を何というか。また、三角州ができにくい理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A22</span>エスチュアリー（三角江）。潮の干満の差が大きく、河川が運ぶ土砂も少ないため、土砂が河口に堆積せず流されるから。</div>
+</li><li class="q" data-n="23">
+<div class="qt"><span class="no">Q23</span>リアス海岸はどのようにしてできたか。また、湾奥が養殖に向く理由と、防災上の弱点を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A23</span>河川が刻んだV字谷が、土地の沈降や海面上昇で沈水してできた。湾奥は波が静かで養殖や漁港に向く。一方、津波が湾奥で高くなりやすい。</div>
+</li><li class="q" data-n="24">
+<div class="qt"><span class="no">Q24</span>ノルウェーや南米チリ南部に見られる、氷河が削ったU字谷に海水が入り込んだ細長い湾は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A24</span>フィヨルド。ニュージーランド南島にも見られる。</div>
+</li><li class="q" data-n="25">
+<div class="qt"><span class="no">Q25</span>石灰岩が雨水や地下水に溶かされてできる、ドリーネや鍾乳洞などの地形をまとめて何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A25</span>カルスト地形。</div>
+</li><li class="q" data-n="26">
+<div class="qt"><span class="no">Q26</span>河岸段丘や海岸段丘ができる原因を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A26</span>土地の隆起と、海面（侵食基準面）の低下。段丘面は平らで水が得にくく、畑や集落に使われることが多い。</div>
+</li><li class="q" data-n="27">
+<div class="qt"><span class="no">Q27</span>サンゴ礁の3つの型を答えよ。また、オーストラリア北東岸のグレートバリアリーフはどれにあたるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A27</span>裾礁・堡礁・環礁。グレートバリアリーフは堡礁。島の沈降にともない、裾礁→堡礁→環礁と変化すると考えられている。</div>
+</li></ol></section><section id="s3"><h2>3. 農林水産業（Q28〜Q42）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="28">
+<div class="qt"><span class="no">Q28</span>作物栽培と家畜飼育を組み合わせ、飼料作物を輪作に入れる、ヨーロッパで発達した農業は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A28</span>混合農業。三圃式農業から発達した。</div>
+</li><li class="q" data-n="29">
+<div class="qt"><span class="no">Q29</span>地中海式農業で、夏に栽培される作物の特徴と代表例、冬に栽培される作物は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A29</span>夏は高温乾燥に強いオリーブ・ぶどう・柑橘類などの樹木作物。冬は降水を利用して小麦を育てる。</div>
+</li><li class="q" data-n="30">
+<div class="qt"><span class="no">Q30</span>北ドイツ〜デンマークや五大湖周辺で酪農が盛んな理由を、自然条件と市場の両面から答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A30</span>自然条件は、氷河に削られたやせ地と冷涼な気候で穀物栽培に向かないこと。市場は、大都市に近く、牛乳など傷みやすい製品をすぐに出荷できること。</div>
+</li><li class="q" data-n="31">
+<div class="qt"><span class="no">Q31</span>アメリカのグレートプレーンズで見られる、地下水をくみ上げて回転するスプリンクラーで散水する円形の灌漑農地を何というか。また、この農業が抱える環境問題は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A31</span>センターピボット。オガララ帯水層などの地下水の枯渇や、土壌の塩類集積が問題になっている。</div>
+</li><li class="q" data-n="32">
+<div class="qt"><span class="no">Q32</span>熱帯や亜熱帯の旧植民地で、欧米の資本と現地の安い労働力によって輸出向けの単一作物を大規模に栽培する農業を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A32</span>プランテーション農業。輸出向け作物に頼るモノカルチャー経済につながりやすい。</div>
+</li><li class="q" data-n="33">
+<div class="qt"><span class="no">Q33</span>米の生産量上位3か国を順に答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A33</span>中国、インド、バングラデシュ（2022年。4位インドネシア、5位ベトナム）。モンスーンアジアに集中する。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/rice_much.html" target="_blank" rel="noopener">世界の統計2025（外務省キッズ）</a></div>
+</li><li class="q" data-n="34">
+<div class="qt"><span class="no">Q34</span>小麦の生産量上位3か国を順に答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A34</span>中国、インド、ロシア（2022年。4位アメリカ）。2024年のFAO統計でも同じ順。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/wheat.html" target="_blank" rel="noopener">世界の統計2025（外務省キッズ）</a>・<a href="https://www.globalnote.jp/post-1273.html" target="_blank" rel="noopener">FAO（グローバルノート）</a></div>
+</li><li class="q" data-n="35">
+<div class="qt"><span class="no">Q35</span>とうもろこしと大豆の生産量で、それぞれ1位の国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A35</span>とうもろこしはアメリカ（2位中国、3位ブラジル）、大豆はブラジル（2位アメリカ、3位アルゼンチン）。いずれも2022年。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/corn.html" target="_blank" rel="noopener">とうもろこし</a>・<a href="https://www.mofa.go.jp/mofaj/kids/ranking/soy.html" target="_blank" rel="noopener">大豆</a></div>
+</li><li class="q" data-n="36">
+<div class="qt"><span class="no">Q36</span>ブラジルで大豆の生産が大きく伸びた理由を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A36</span>酸性土壌のセラードを土壌改良で農地に変えたこと。中国などで飼料・食用油の需要が増え、輸出が伸びたこと。</div>
+</li><li class="q" data-n="37">
+<div class="qt"><span class="no">Q37</span>カカオ豆の生産量上位2か国はどこか。また、それらの国が面する湾の名称は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A37</span>コートジボワールとガーナ（2022年。3位インドネシア）。ギニア湾。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/cacao.html" target="_blank" rel="noopener">世界の統計2025（外務省キッズ）</a></div>
+</li><li class="q" data-n="38">
+<div class="qt"><span class="no">Q38</span>コーヒー豆の生産量上位2か国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A38</span>ブラジルとベトナム（2024年。3位コロンビア、4位インドネシア）。<a href="https://www.globalnote.jp/post-1014.html" target="_blank" rel="noopener">FAO（グローバルノート）</a></div>
+</li><li class="q" data-n="39">
+<div class="qt"><span class="no">Q39</span>天然ゴムの生産量1位の国はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A39</span>タイ（2024年。2位インドネシア）。東南アジアが中心。<a href="https://www.globalnote.jp/post-1085.html" target="_blank" rel="noopener">FAO（グローバルノート）</a></div>
+</li><li class="q" data-n="40">
+<div class="qt"><span class="no">Q40</span>漁獲量（養殖を除く）の上位3か国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A40</span>中国、インドネシア、インド（2022年。4位ペルー、5位ロシア）。中国は世界の約14%を占める。<a href="https://openknowledge.fao.org/server/api/core/bitstreams/1273bc36-339b-43d2-8163-af4d805f2ad2/content/sofia/2024/capture-fisheries-production.html" target="_blank" rel="noopener">FAO『世界漁業・養殖業白書2024』</a></div>
+</li><li class="q" data-n="41">
+<div class="qt"><span class="no">Q41</span>寒流と暖流がぶつかる潮目（潮境）や大陸棚が好漁場になる理由は何か。また、ペルー沖のアンチョビー漁がエルニーニョ現象の年に不漁になる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A41</span>潮目ではプランクトンが増え、大陸棚は浅く日光が届いて栄養も多いから魚が集まる。エルニーニョの年は、ペルー沖で栄養に富んだ冷たい海水がわき上がる湧昇流が弱まり、プランクトンが減るから。</div>
+</li><li class="q" data-n="42">
+<div class="qt"><span class="no">Q42</span>熱帯林よりも冷帯（亜寒帯）林のほうが林業に有利とされる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A42</span>冷帯林は針葉樹がまとまって生える単一樹種の林が多く、伐採・加工しやすいから（パルプ材・建築材）。熱帯林は樹種が多く、有用な木が散らばって生えている。</div>
+</li></ol></section><section id="s4"><h2>4. 鉱工業・エネルギー（Q43〜Q56）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="43">
+<div class="qt"><span class="no">Q43</span>原油の生産量上位3か国を順に答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A43</span>アメリカ、サウジアラビア、ロシア（2023年。4位カナダ、5位イラン）。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/crude_much.html" target="_blank" rel="noopener">EI統計（外務省キッズ）</a></div>
+</li><li class="q" data-n="44">
+<div class="qt"><span class="no">Q44</span>2010年代にアメリカの原油・天然ガス生産が急増した理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A44</span>シェール層から原油・ガスを取り出す技術（水平掘りと水圧破砕）が実用化された「シェール革命」のため。</div>
+</li><li class="q" data-n="45">
+<div class="qt"><span class="no">Q45</span>天然ガスの生産量上位2か国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A45</span>アメリカ、ロシア（2021年。3位イラン）。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/tennen.html" target="_blank" rel="noopener">世界の統計2025（外務省キッズ）</a></div>
+</li><li class="q" data-n="46">
+<div class="qt"><span class="no">Q46</span>鉄鉱石の生産量上位2か国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A46</span>オーストラリア、ブラジル（2023年、鉄含有量ベース。3位中国、4位インド）。どちらも安定陸塊に大鉱床がある。<a href="https://www.globalnote.jp/post-1948.html" target="_blank" rel="noopener">USGS（グローバルノート）</a></div>
+</li><li class="q" data-n="47">
+<div class="qt"><span class="no">Q47</span>銅鉱の生産量1位の国と、近年ペルーを抜いて2位になった国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A47</span>1位チリ、2位コンゴ民主共和国（2025年推計。3位ペルー）。アンデス山脈とアフリカ中南部のカッパーベルトに集中する。<a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf" target="_blank" rel="noopener">USGS Mineral Commodity Summaries 2026</a></div>
+</li><li class="q" data-n="48">
+<div class="qt"><span class="no">Q48</span>粗鋼の生産量上位3か国を順に答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A48</span>中国、インド、日本（2024年）。中国だけで約10億トンと世界の過半を占める。<a href="https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2025.pdf" target="_blank" rel="noopener">World Steel in Figures 2025</a></div>
+</li><li class="q" data-n="49">
+<div class="qt"><span class="no">Q49</span>自動車の生産台数上位3か国を順に答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A49</span>中国、アメリカ、日本（2025年）。<a href="https://www.globalnote.jp/post-3184.html" target="_blank" rel="noopener">各国自工会（グローバルノート）</a></div>
+</li><li class="q" data-n="50">
+<div class="qt"><span class="no">Q50</span>日本の鉄鋼業や石油化学工業が太平洋ベルトの臨海部に立地する理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A50</span>原料の鉄鉱石・石炭・原油のほとんどを輸入に頼るため、大型船が着く港に近いほど輸送費が安いから。</div>
+</li><li class="q" data-n="51">
+<div class="qt"><span class="no">Q51</span>セメント工業が石灰石の産地に、ビール工業が大都市の近くに立地しやすい理由を、それぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A51</span>セメントは原料の石灰石が重く、製品になると重量が減る（重量減損原料）ので原料地に近いほど有利。ビールは原料の水がどこでも得られ、製品が重くかさばるので消費地に近いほど有利。</div>
+</li><li class="q" data-n="52">
+<div class="qt"><span class="no">Q52</span>衣類の縫製や電気機器の組み立てが東南アジアや南アジアに移った理由は何か。また、国内で工場が減って雇用が失われる現象を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A52</span>人件費が安く、多くの労働力が得られるから（労働力指向型）。国内で工場が減る現象は産業の空洞化。</div>
+</li><li class="q" data-n="53">
+<div class="qt"><span class="no">Q53</span>IC（集積回路）工場が空港や高速道路の近くに立地しやすい理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A53</span>製品が小さく軽く高価なので、輸送費が高い航空機やトラックで運んでも採算が合うから。</div>
+</li><li class="q" data-n="54">
+<div class="qt"><span class="no">Q54</span>アルミニウム精錬がカナダ・ノルウェー・アイスランドなどで盛んな理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A54</span>アルミニウム精錬は大量の電力を使うため、安い電力（水力や地熱）が豊富な国が有利だから。</div>
+</li><li class="q" data-n="55">
+<div class="qt"><span class="no">Q55</span>発電量に占める原子力の割合が約6〜7割の国と、水力の割合が約9割の国を、ヨーロッパから1つずつ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A55</span>原子力はフランス（2022年に64.6%）、水力はノルウェー（2024年に約89%）。<a href="https://bmk.gv.at/dam/jcr:4cbc215e-4d4c-43cf-88e0-7d42c66d60c9/2_nuclear_powers_share.pdf" target="_blank" rel="noopener">オーストリア政府資料（フランス）</a>・<a href="https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/rekordhoy-stromproduksjon-i-2024" target="_blank" rel="noopener">ノルウェー統計局</a></div>
+</li><li class="q" data-n="56">
+<div class="qt"><span class="no">Q56</span>日本の原油輸入の中東依存度はおよそ何割か。また、輸入先の上位2か国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A56</span>9割超。上位はアラブ首長国連邦とサウジアラビアで、2国で約8割（2024年9月は中東依存度92.7%）。<a href="https://www.lnews.jp/2024/10/q1031605.html" target="_blank" rel="noopener">資源エネルギー庁「石油統計速報」の報道</a></div>
+</li></ol></section><section id="s5"><h2>5. 人口・都市（Q57〜Q69）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="57">
+<div class="qt"><span class="no">Q57</span>人口が世界で最も多い国はどこか（2023年時点）。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A57</span>インド。2023年の推計人口は約14.4億人で、中国（約14.2億人）を上回った。3位はアメリカ。<a href="https://www.mofa.go.jp/mofaj/kids/ranking/jinko_o.html" target="_blank" rel="noopener">世界の統計2025（外務省キッズ）</a></div>
+</li><li class="q" data-n="58">
+<div class="qt"><span class="no">Q58</span>人口転換（人口革命）の3段階を順に答えよ。また、人口が急増する（人口爆発が起きる）のはどの段階か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A58</span>多産多死 → 多産少死 → 少産少死。人口爆発は多産少死の段階で、医療や衛生の改善で死亡率が先に下がるために起こる。</div>
+</li><li class="q" data-n="59">
+<div class="qt"><span class="no">Q59</span>人口ピラミッドの「富士山型」「つりがね型」「つぼ型」は、それぞれどのような国の人口構成を表すか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A59</span>富士山型は出生率・死亡率がともに高い発展途上国。つりがね型は出生率が下がり人口が安定した国。つぼ型は少子化が進み人口が減り始めた国（日本など）。</div>
+</li><li class="q" data-n="60">
+<div class="qt"><span class="no">Q60</span>日本の65歳以上人口の割合（高齢化率）はおよそ何%か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A60</span>約29%。2025年10月1日現在で29.4%。<a href="https://www8.cao.go.jp/kourei/whitepaper/w-2026/html/zenbun/s1_1_1.html" target="_blank" rel="noopener">内閣府『高齢社会白書』2026年版</a></div>
+</li><li class="q" data-n="61">
+<div class="qt"><span class="no">Q61</span>人口が増えも減りもしない合計特殊出生率の水準を何といい、先進国ではおよそいくつか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A61</span>人口置換水準。先進国ではおよそ2.1。</div>
+</li><li class="q" data-n="62">
+<div class="qt"><span class="no">Q62</span>アラブ首長国連邦やカタールの人口ピラミッドで、20〜50代の男性が極端に多い理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A62</span>石油収入による建設業などの仕事に、南アジアなどから外国人の男性労働者が出稼ぎに来ているから。</div>
+</li><li class="q" data-n="63">
+<div class="qt"><span class="no">Q63</span>1つの都市に人口や政治・経済機能が極端に集中し、2位の都市を大きく上回るとき、その都市を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A63</span>プライメートシティ（首位都市）。発展途上国の首都に多い（バンコク、マニラなど）。</div>
+</li><li class="q" data-n="64">
+<div class="qt"><span class="no">Q64</span>アメリカ北東部のボストンからワシントンD.C.にかけて大都市が帯状に連なる地域を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A64</span>メガロポリス。</div>
+</li><li class="q" data-n="65">
+<div class="qt"><span class="no">Q65</span>発展途上国の大都市でスラムが拡大する理由を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A65</span>農村の貧困や人口増加で、仕事を求める人が大都市に大量に流れ込む一方、雇用や住宅、上下水道の整備が追いつかないから。</div>
+</li><li class="q" data-n="66">
+<div class="qt"><span class="no">Q66</span>先進国の大都市の都心周辺部で、建物の老朽化・高所得層の流出・治安悪化などが進む問題を何というか。また、そこが再開発されて高所得層が流入する現象を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A66</span>インナーシティ問題。再開発で高所得層が流入する現象はジェントリフィケーション。</div>
+</li><li class="q" data-n="67">
+<div class="qt"><span class="no">Q67</span>都市の周辺部で、開発が無秩序に虫食い状に広がる現象を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A67</span>スプロール現象。</div>
+</li><li class="q" data-n="68">
+<div class="qt"><span class="no">Q68</span>隣り合う複数の都市の市街地が拡大してつながり、一体化した都市域を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A68</span>コナベーション（連接都市）。ドイツのルール地方が代表例。</div>
+</li><li class="q" data-n="69">
+<div class="qt"><span class="no">Q69</span>中国が人口抑制のために1979年ごろから行い、2015年に廃止を決めた政策は何か。また、その政策が生んだ人口構成上の問題を1つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A69</span>一人っ子政策。急速な少子高齢化、男女比の偏り（男性が多い）など。</div>
+</li></ol></section><section id="s6"><h2>6. 村落・生活文化・民族・宗教（Q70〜Q82）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="70">
+<div class="qt"><span class="no">Q70</span>富山県の砺波平野に見られる、家屋が1戸ずつ離れて点在する村落形態は何か。また、家屋の周りに植えられた林の役割は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A70</span>散村。屋敷林（カイニョ）は冬の季節風や吹雪を防ぎ、燃料や建材にもなった。</div>
+</li><li class="q" data-n="71">
+<div class="qt"><span class="no">Q71</span>道路や水路に沿って家屋が列状に並ぶ村落のうち、開拓のときに計画的につくられたものの例を2つ答えよ（日本・ヨーロッパから）。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A71</span>日本の新田集落（武蔵野など）、ドイツの林地村（森林を開いた列状村）など。ほかに干拓地の集落も計画的な列状村になりやすい。</div>
+</li><li class="q" data-n="72">
+<div class="qt"><span class="no">Q72</span>明治時代、北海道の開拓と防備のために置かれた計画的な村落は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A72</span>屯田兵村。格子状の道路網が特徴。</div>
+</li><li class="q" data-n="73">
+<div class="qt"><span class="no">Q73</span>牛を神聖な動物とし、カースト制度と結びついてきたインドの多数派の宗教は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A73</span>ヒンドゥー教。</div>
+</li><li class="q" data-n="74">
+<div class="qt"><span class="no">Q74</span>イスラームで、信者が日の出から日没まで飲食を断つ月を何というか。また、イスラームで口にすることが禁じられている代表的な食べ物は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A74</span>ラマダーン（断食月）。豚肉と酒（アルコール）。食べてよいと定められた食品はハラールという。</div>
+</li><li class="q" data-n="75">
+<div class="qt"><span class="no">Q75</span>上座仏教（上座部仏教）が信仰されている国を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A75</span>タイ、ミャンマー、スリランカ、カンボジア、ラオスのうち2つ。日本・中国・朝鮮半島は大乗仏教、チベット・モンゴルはチベット仏教。</div>
+</li><li class="q" data-n="76">
+<div class="qt"><span class="no">Q76</span>キリスト教のカトリック・プロテスタント・正教会は、ヨーロッパでそれぞれどの地域に多いか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A76</span>カトリックは南ヨーロッパ（ラテン系）、プロテスタントは北西ヨーロッパ（ゲルマン系）、正教会は東ヨーロッパ（スラブ系）とギリシャ。</div>
+</li><li class="q" data-n="77">
+<div class="qt"><span class="no">Q77</span>スイスの公用語を4つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A77</span>ドイツ語、フランス語、イタリア語、ロマンシュ語。</div>
+</li><li class="q" data-n="78">
+<div class="qt"><span class="no">Q78</span>ベルギーで、北部と南部の対立のもとになっている言語は何と何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A78</span>北部のオランダ語系（フラマン語）と南部のフランス語（ワロン地域）。</div>
+</li><li class="q" data-n="79">
+<div class="qt"><span class="no">Q79</span>カナダで、フランス語を話す住民が多く分離・独立運動も起きた州はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A79</span>ケベック州。</div>
+</li><li class="q" data-n="80">
+<div class="qt"><span class="no">Q80</span>マレーシアで、マレー系住民を教育や雇用で優遇してきた政策を何というか。また、経済面で力を持ち、優遇の対象外とされてきた住民は主に何系か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A80</span>ブミプトラ政策。対象外とされてきたのは主に中国系（華人）とインド系。</div>
+</li><li class="q" data-n="81">
+<div class="qt"><span class="no">Q81</span>シベリアなどの寒冷地で、住居を高床式にする理由は何か。また、乾燥地の住居で日干しれんがの厚い壁と小さな窓が使われる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A81</span>寒冷地の高床は、建物の熱で永久凍土が融けて建物が傾くのを防ぐため。乾燥地の厚い壁と小さな窓は、昼の強い日差しと暑さ、夜の冷え込みを和らげるため（木材が乏しく土が材料になる）。</div>
+</li><li class="q" data-n="82">
+<div class="qt"><span class="no">Q82</span>トルコ・イラン・イラク・シリアなどにまたがって暮らし、「国家を持たない最大の民族」と呼ばれる人々は誰か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A82</span>クルド人。</div>
+</li></ol></section><section id="s7"><h2>7. 交通・通信・貿易（Q83〜Q93）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="83">
+<div class="qt"><span class="no">Q83</span>航空路線が放射状に集まり、乗り継ぎの拠点となる大規模な空港を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A83</span>ハブ空港。シンガポール、ドバイ、仁川などが競い合う。</div>
+</li><li class="q" data-n="84">
+<div class="qt"><span class="no">Q84</span>航空機で運ばれやすい貨物の特徴を答えよ。また、代表的な品目を2つ挙げよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A84</span>小さく軽く、重さのわりに高価なものや、鮮度が大切なもの。ICや半導体、光学機器、医薬品、生花など。</div>
+</li><li class="q" data-n="85">
+<div class="qt"><span class="no">Q85</span>海上輸送の特徴を、航空輸送と比べて答えよ。また、規格化された箱で荷物を運び、積み替えを効率化した船を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A85</span>時間はかかるが、大量の重い荷物を安く運べる。箱で運ぶ船はコンテナ船。</div>
+</li><li class="q" data-n="86">
+<div class="qt"><span class="no">Q86</span>地中海と紅海を結ぶ運河と、太平洋と大西洋を結ぶ運河をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A86</span>スエズ運河（地中海―紅海）、パナマ運河（太平洋―大西洋）。</div>
+</li><li class="q" data-n="87">
+<div class="qt"><span class="no">Q87</span>自動車輸送が鉄道輸送より優れている点と、鉄道輸送が自動車輸送より優れている点をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A87</span>自動車は戸口から戸口へ運べ、短距離で小口の輸送に向く。鉄道は大量の荷物を正確な時刻で運べ、二酸化炭素の排出も少ない。貨物をトラックから鉄道や船に移すことをモーダルシフトという。</div>
+</li><li class="q" data-n="88">
+<div class="qt"><span class="no">Q88</span>先進国が工業製品を、発展途上国が一次産品を輸出しあう貿易と、工業製品どうしを輸出しあう貿易をそれぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A88</span>垂直分業と水平分業。</div>
+</li><li class="q" data-n="89">
+<div class="qt"><span class="no">Q89</span>特定の一次産品の輸出に経済が頼る「モノカルチャー経済」の問題点は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A89</span>天候や国際価格の変動で輸出収入が大きく上下し、経済が不安定になること。</div>
+</li><li class="q" data-n="90">
+<div class="qt"><span class="no">Q90</span>発展途上国の生産者の生活を支えるため、生産物を適正な価格で継続的に購入する取り組みを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A90</span>フェアトレード（公正貿易）。</div>
+</li><li class="q" data-n="91">
+<div class="qt"><span class="no">Q91</span>情報通信技術を利用できる人とできない人の間に生じる格差を何というか。また、大陸間のデータ通信の大部分を担う設備は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A91</span>デジタルデバイド。大陸間の通信の大部分は海底ケーブル（光ファイバー）が担う。</div>
+</li><li class="q" data-n="92">
+<div class="qt"><span class="no">Q92</span>次の地域統合の略称を答えよ。①東南アジア諸国連合 ②南米南部共同市場 ③アメリカ・メキシコ・カナダの自由貿易協定。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A92</span>①ASEAN ②MERCOSUR（メルコスール） ③USMCA（旧NAFTA）。</div>
+</li><li class="q" data-n="93">
+<div class="qt"><span class="no">Q93</span>ヨーロッパで、協定に加わった国の間で国境での出入国審査をなくし、人の移動を自由にした協定は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A93</span>シェンゲン協定。EU加盟国でも共通通貨ユーロを導入していない国があること（デンマーク、スウェーデンなど）もあわせて覚える。</div>
+</li></ol></section><section id="s8"><h2>8. 地図・GIS・地域調査・防災（Q94〜Q104）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="94">
+<div class="qt"><span class="no">Q94</span>メルカトル図法で正しく表されるものは何か。また、高緯度ほど何がどうなるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A94</span>角度（正角図法）。経線と等角航路が直線で表される。高緯度ほど面積と距離が実際より大きく表される。</div>
+</li><li class="q" data-n="95">
+<div class="qt"><span class="no">Q95</span>正距方位図法で正しく表されるものは何か。また、この図法で図の中心から引いた直線は何を表すか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A95</span>図の中心からの距離と方位。中心から引いた直線は、中心と各地点を結ぶ最短経路（大圏航路）になる。</div>
+</li><li class="q" data-n="96">
+<div class="qt"><span class="no">Q96</span>世界の人口や農産物の分布をドットで表すとき、メルカトル図法ではなくモルワイデ図法などを使うべき理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A96</span>メルカトル図法は高緯度ほど面積が拡大し、分布の密度が正しく見えないから。モルワイデ図法やグード図法は面積が正しい正積図法。</div>
+</li><li class="q" data-n="97">
+<div class="qt"><span class="no">Q97</span>2万5千分の1地形図と5万分の1地形図で、主曲線の間隔はそれぞれ何mか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A97</span>2万5千分の1は10m、5万分の1は20m。計曲線はそれぞれ50mと100m。</div>
+</li><li class="q" data-n="98">
+<div class="qt"><span class="no">Q98</span>2万5千分の1地形図上で4cmの長さは、実際の距離で何kmか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A98</span>1km（4cm×25,000＝100,000cm）。</div>
+</li><li class="q" data-n="99">
+<div class="qt"><span class="no">Q99</span>等高線から尾根と谷を読み分けるとき、等高線が標高の低いほうへ張り出しているのはどちらか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A99</span>尾根。等高線が高いほうへ食い込んでいるのが谷。</div>
+</li><li class="q" data-n="100">
+<div class="qt"><span class="no">Q100</span>階級区分図（塗り分け図）で表すのに適しているのは、人口や生産量などの絶対値と、人口密度や割合などの相対値のどちらか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A100</span>相対値。絶対値はドットや比例円などの図形で表す（図形表現図）。面積の大きな地域が濃く塗られて見え方が歪むのを防ぐため。</div>
+</li><li class="q" data-n="101">
+<div class="qt"><span class="no">Q101</span>地理情報システム（GIS）で、異なる情報を載せた複数の地図を重ねて分析することの利点は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A101</span>位置をもとに複数の情報を重ね合わせ、関係（例：浸水想定区域と避難所や高齢者の分布）を目で見て分析できる。</div>
+</li><li class="q" data-n="102">
+<div class="qt"><span class="no">Q102</span>2019年に国土地理院が新しく定めた、過去の災害の教訓を伝える石碑を表す地図記号は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A102</span>自然災害伝承碑。</div>
+</li><li class="q" data-n="103">
+<div class="qt"><span class="no">Q103</span>地震のときに液状化が起きやすい場所を3つ挙げよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A103</span>埋立地、旧河道、低湿地（後背湿地や砂丘の間の低地など）。地下水位が高く、砂が多い地盤。</div>
+</li><li class="q" data-n="104">
+<div class="qt"><span class="no">Q104</span>新旧の地形図を比べて、かつての河川の流路（旧河道）を見つける手がかりは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A104</span>旧図の川筋に沿って、新図では細長く蛇行した形の水田や住宅地、市町村境界が続いていること。市町村境界は昔の川筋をそのまま残していることが多い。</div>
+</li></ol></section><section id="s9"><h2>9. 地誌（Q105〜Q116）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="105">
+<div class="qt"><span class="no">Q105</span>中国で、北の畑作（小麦など）と南の稲作を分ける境界とされる、山脈と川を結ぶ線は何か。また、この線はおよそ何の等値線と一致するか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A105</span>チンリン山脈（秦嶺）とホワイ川（淮河）を結ぶ線。およそ年降水量1000mmの線と一致する。</div>
+</li><li class="q" data-n="106">
+<div class="qt"><span class="no">Q106</span>中国が2000年ごろから進めている「西部大開発」の目的は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A106</span>発展した沿海部と、開発が遅れた内陸・西部との経済格差を縮めるため。交通やエネルギーの基盤を整えた（西気東輸など）。</div>
+</li><li class="q" data-n="107">
+<div class="qt"><span class="no">Q107</span>インドのICT産業がベンガルールなどで発展した理由を3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A107</span>英語を話せる人が多い。理数系の優秀な人材が多く、人件費が安い。アメリカとの時差が約半日あり、アメリカの夜の間に仕事を引き継げる。</div>
+</li><li class="q" data-n="108">
+<div class="qt"><span class="no">Q108</span>エジプトのナイル川のように、湿潤地域に源を持ち、乾燥地域を流れる河川を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A108</span>外来河川。ティグリス川・ユーフラテス川やインダス川も例。</div>
+</li><li class="q" data-n="109">
+<div class="qt"><span class="no">Q109</span>アフリカの国境線に直線が多い理由は何か。また、それが現在もたらしている問題は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A109</span>植民地時代に、ヨーロッパ諸国が経線・緯線などを使って分割したから。民族の分布を無視して引かれたため、民族対立や紛争の一因となっている。</div>
+</li><li class="q" data-n="110">
+<div class="qt"><span class="no">Q110</span>スイスに源を発し、ドイツ・フランスなどを通ってオランダで北海に注ぐ、各国の船が自由に航行できる国際河川は何か。また、その河口にあるヨーロッパ最大級の港は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A110</span>ライン川。河口の港はロッテルダム（ユーロポート）。</div>
+</li><li class="q" data-n="111">
+<div class="qt"><span class="no">Q111</span>アメリカで、西経100度線の東と西で農業が大きく変わる理由は何か。また、西側で多い農業は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A111</span>西経100度線がおよそ年降水量500mmの線と一致し、西側は乾燥するから。西側は牛の放牧や、地下水を使った灌漑農業が多い。</div>
+</li><li class="q" data-n="112">
+<div class="qt"><span class="no">Q112</span>アメリカで北緯37度付近以南の「サンベルト」に1970年代以降工業が立地した理由を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A112</span>土地や労働力が安く、温暖な気候。石油などの資源があり、州政府が企業を誘致した。航空宇宙・エレクトロニクスなどの先端産業が集積した。</div>
+</li><li class="q" data-n="113">
+<div class="qt"><span class="no">Q113</span>アンデス山脈の低緯度地域で、標高の低いほうから高いほうへ主な土地利用がどう変わるか。作物や家畜の名前を使って答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A113</span>低地はバナナやサトウキビなどの熱帯作物、中高度はコーヒーやとうもろこし、高地はじゃがいも、さらに高い地域はリャマやアルパカの放牧。</div>
+</li><li class="q" data-n="114">
+<div class="qt"><span class="no">Q114</span>ブラジルの公用語は何か。また、他の多くの中南米諸国と公用語が異なる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A114</span>ポルトガル語。ポルトガルの植民地だったから（他の多くの国はスペインの植民地で、スペイン語）。</div>
+</li><li class="q" data-n="115">
+<div class="qt"><span class="no">Q115</span>オーストラリアが1970年代に白豪主義をやめ、どのような政策に転換したか。また、その後に経済的な結びつきが強まった地域はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A115</span>多文化主義。アジアからの移民が増え、アジア・太平洋諸国（中国や日本など）との経済的な結びつきが強まった。</div>
+</li><li class="q" data-n="116">
+<div class="qt"><span class="no">Q116</span>オーストラリアとニュージーランドの先住民をそれぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A116</span>オーストラリアはアボリジニ（アボリジナルピープル）、ニュージーランドはマオリ。</div>
+</li></ol></section>
+<section class="src"><h2 id="sources">出典</h2><p>統計の順位は、以下の資料を2026年12月に確認した。</p>
+<ul>
+<li><a href="https://www.stat.go.jp/data/sekai/0116.html" target="_blank" rel="noopener">総務省統計局『世界の統計2025』</a>（米・小麦・とうもろこし・大豆・カカオ豆・天然ガス・人口。外務省キッズページ経由で確認）</li>
+<li><a href="https://www.mofa.go.jp/mofaj/kids/ranking/crude_much.html" target="_blank" rel="noopener">Energy Institute「Statistical Review of World Energy 2024」（外務省キッズページ）</a>（原油）</li>
+<li><a href="https://www.globalnote.jp/post-1014.html" target="_blank" rel="noopener">FAO（グローバルノート経由）</a>（コーヒー豆・天然ゴム・小麦2024年）</li>
+<li><a href="https://openknowledge.fao.org/server/api/core/bitstreams/1273bc36-339b-43d2-8163-af4d805f2ad2/content/sofia/2024/capture-fisheries-production.html" target="_blank" rel="noopener">FAO『世界漁業・養殖業白書2024』</a>（漁獲量）</li>
+<li><a href="https://www.globalnote.jp/post-1948.html" target="_blank" rel="noopener">USGS（グローバルノート経由）</a>（鉄鉱石）</li>
+<li><a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf" target="_blank" rel="noopener">USGS Mineral Commodity Summaries 2026: Copper</a>（銅鉱）</li>
+<li><a href="https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2025.pdf" target="_blank" rel="noopener">World Steel Association『World Steel in Figures 2025』</a>（粗鋼）</li>
+<li><a href="https://www.globalnote.jp/post-3184.html" target="_blank" rel="noopener">グローバルノート（各国自工会のデータ）</a>（自動車生産）</li>
+<li><a href="https://bmk.gv.at/dam/jcr:4cbc215e-4d4c-43cf-88e0-7d42c66d60c9/2_nuclear_powers_share.pdf" target="_blank" rel="noopener">オーストリア気候保護省資料</a>（フランスの原子力比率）</li>
+<li><a href="https://www.ssb.no/energi-og-industri/energi/statistikk/elektrisitet/artikler/rekordhoy-stromproduksjon-i-2024" target="_blank" rel="noopener">ノルウェー統計局（SSB）</a>（ノルウェーの水力比率）</li>
+<li><a href="https://www8.cao.go.jp/kourei/whitepaper/w-2026/html/zenbun/s1_1_1.html" target="_blank" rel="noopener">内閣府『高齢社会白書』2026年版</a>（日本の高齢化率）</li>
+<li><a href="https://www.lnews.jp/2024/10/q1031605.html" target="_blank" rel="noopener">LNEWS（資源エネルギー庁「石油統計速報」の報道）</a>（日本の原油輸入）</li>
+</ul></section>
+</main>
+<script>
+(() => {
+  const KEY = "geo-ichimon-v1";
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const qs = [...document.querySelectorAll('.q')];
+  const setOpen = (q, open) => { q.querySelector('.ans').hidden = !open; q.querySelector('.show').textContent = open ? '答えを隠す' : '答えを見る'; };
+  const paint = (q) => { const v = st[q.dataset.n]; q.classList.toggle('ok', v === 'ok'); q.classList.toggle('ng', v === 'ng'); };
+  const filter = document.getElementById('filter');
+  const apply = () => {
+    const f = filter.value;
+    for (const q of qs) {
+      const v = st[q.dataset.n];
+      const show = f === 'all' || (f === 'ng' && v === 'ng') || (f === 'todo' && !v) || (f === 'notok' && v !== 'ok');
+      q.classList.toggle('hide', !show);
+    }
+    document.querySelectorAll('section[id^="s"]').forEach((s) => {
+      const list = [...s.querySelectorAll('.q')];
+      const vis = list.filter((q) => !q.classList.contains('hide')).length;
+      s.classList.toggle('hide', vis === 0);
+      const ok = list.filter((q) => st[q.dataset.n] === 'ok').length, ng = list.filter((q) => st[q.dataset.n] === 'ng').length;
+      s.querySelector('.sc').textContent = (ok || ng) ? '○' + ok + ' ×' + ng + ' / ' + list.length + '問' : list.length + '問';
+    });
+    const ok = qs.filter((q) => st[q.dataset.n] === 'ok').length, ng = qs.filter((q) => st[q.dataset.n] === 'ng').length;
+    document.getElementById('score').textContent = '○' + ok + ' ×' + ng + ' 未' + (qs.length - ok - ng) + '（全' + qs.length + '問）';
+  };
+  for (const q of qs) {
+    paint(q);
+    q.querySelector('.show').addEventListener('click', () => setOpen(q, q.querySelector('.ans').hidden));
+    for (const k of ['ok', 'ng']) q.querySelector('.mark .' + k).addEventListener('click', () => {
+      if (st[q.dataset.n] === k) delete st[q.dataset.n]; else st[q.dataset.n] = k;
+      save(); paint(q); apply();
+    });
+  }
+  document.querySelectorAll('.openall').forEach((b) => b.addEventListener('click', () => {
+    const list = [...b.closest('section').querySelectorAll('.q:not(.hide)')];
+    const open = list.some((q) => q.querySelector('.ans').hidden);
+    list.forEach((q) => setOpen(q, open));
+    b.textContent = open ? 'この分野の答えを全部閉じる' : 'この分野の答えを全部開く';
+  }));
+  document.getElementById('closeall').addEventListener('click', () => {
+    qs.forEach((q) => setOpen(q, false));
+    document.querySelectorAll('.openall').forEach((b) => (b.textContent = 'この分野の答えを全部開く'));
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('○×の記録をすべて消す？')) return;
+    st = {}; save(); qs.forEach(paint); apply();
+  });
+  filter.addEventListener('change', apply);
+  apply();
+})();
+</script></body></html>
