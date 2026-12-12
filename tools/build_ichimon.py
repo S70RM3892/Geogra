@@ -41,6 +41,8 @@ def parse():
                 cur = {'title': head, 'qs': []}
                 sections.append(cur)
         elif part == 'intro' and line.strip():
+            if '「解答・解説」を開いて' in line:
+                continue  # ドキュメント版の折りたたみの説明。ページでは各問に「答えを見る」がある
             intro.append(line)
         elif part == 'sources' and line.strip():
             sources.append(line)
@@ -135,6 +137,7 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
 <button id="reset" type="button" style="margin-left:auto">○×を消す</button>
 </div>
 <nav class="nav">{nav}</nav>
+<p id="empty" class="intro" hidden>この条件に当てはまる問題はない。</p>
 {''.join(body)}
 <section class="src"><h2 id="sources">出典</h2>{lines_to_html(sources)}</section>
 </main>
@@ -162,6 +165,7 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
       const ok = list.filter((q) => st[q.dataset.n] === 'ok').length, ng = list.filter((q) => st[q.dataset.n] === 'ng').length;
       s.querySelector('.sc').textContent = (ok || ng) ? '○' + ok + ' ×' + ng + ' / ' + list.length + '問' : list.length + '問';
     }});
+    document.getElementById('empty').hidden = qs.some((q) => !q.classList.contains('hide'));
     const ok = qs.filter((q) => st[q.dataset.n] === 'ok').length, ng = qs.filter((q) => st[q.dataset.n] === 'ng').length;
     document.getElementById('score').textContent = '○' + ok + ' ×' + ng + ' 未' + (qs.length - ok - ng) + '（全' + qs.length + '問）';
   }};

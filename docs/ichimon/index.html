@@ -32,7 +32,6 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 <h1>共テ地理 重要知識一問一答</h1>
 <div class="intro"><p>共テ地理（地理総合・地理探究）の頻出分野を9つに分けて116問。用語だけでなく「なぜそうなるか」と統計の順位・傾向を問う。</p>
 <ul>
-<li>各分野の問題を解いてから、その下の「解答・解説」を開いて確認する。</li>
 <li>「理由」を問う問題は、解説のキーワード（気圧帯・海流・地形・立地条件など）が2つ以上入っていれば正解とする。</li>
 <li>統計の順位は年によって入れ替わる。順位そのものより「上位にどの地域の国が並ぶか」「なぜその国が多いか」で覚える。統計を使った問題には年と出典を付けた（一覧は末尾）。</li>
 <li>統計以外の知識は高校地理の標準的な内容で、出典を付けていない。</li>
@@ -45,6 +44,7 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 <button id="reset" type="button" style="margin-left:auto">○×を消す</button>
 </div>
 <nav class="nav"><a href="#s1">1. 自然環境・気候</a><a href="#s2">2. 地形</a><a href="#s3">3. 農林水産業</a><a href="#s4">4. 鉱工業・エネルギー</a><a href="#s5">5. 人口・都市</a><a href="#s6">6. 村落・生活文化・民族・宗教</a><a href="#s7">7. 交通・通信・貿易</a><a href="#s8">8. 地図・GIS・地域調査・防災</a><a href="#s9">9. 地誌</a></nav>
+<p id="empty" class="intro" hidden>この条件に当てはまる問題はない。</p>
 <section id="s1"><h2>1. 自然環境・気候（Q1〜Q14）</h2>
 <p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
 <ol class="qs"><li class="q" data-n="1">
@@ -568,6 +568,7 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
       const ok = list.filter((q) => st[q.dataset.n] === 'ok').length, ng = list.filter((q) => st[q.dataset.n] === 'ng').length;
       s.querySelector('.sc').textContent = (ok || ng) ? '○' + ok + ' ×' + ng + ' / ' + list.length + '問' : list.length + '問';
     });
+    document.getElementById('empty').hidden = qs.some((q) => !q.classList.contains('hide'));
     const ok = qs.filter((q) => st[q.dataset.n] === 'ok').length, ng = qs.filter((q) => st[q.dataset.n] === 'ng').length;
     document.getElementById('score').textContent = '○' + ok + ' ×' + ng + ' 未' + (qs.length - ok - ng) + '（全' + qs.length + '問）';
   };
