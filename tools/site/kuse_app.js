@@ -147,13 +147,13 @@
       for (const iso of state.paths) {
         if (!cs.includes(iso)) continue;
         const tr = Object.entries(K.pop[iso].trend).sort((a, b) => a[0] - b[0]);
-        g += `<polyline class="trend" points="${tr.map(([, v]) => `${sx(Math.min(v[1], 30))},${sy(Math.min(v[0], 55))}`).join(' ')}"/>`;
-        const f = tr[0]; g += `<text x="${sx(Math.min(f[1][1], 30)) + 4}" y="${sy(Math.min(f[1][0], 55)) + 12}" class="yr">${f[0]}</text>`;
+        g += `<polyline class="trend" points="${tr.map(([, v]) => `${sx(Math.min(v[1], 35))},${sy(Math.min(v[0], 55))}`).join(' ')}"/>`;
+        const f = tr[0], fx = Math.min(f[1][1], 35); g += `<text x="${sx(fx) + (fx > 28 ? -4 : 4)}" y="${sy(Math.min(f[1][0], 55)) + 12}" class="yr"${fx > 28 ? ' text-anchor="end"' : ''}>${esc(nm(iso))} ${f[0]}</text>`;
       }
       return g;
     };
-    return toolbar() + `<p class="note">2023年。点を押すと、その国の1950年からの動き（5年ごと）を線で出し入れできる。今出しているのは ${[...state.paths].map(nm).join('・') || 'なし'}。</p>` +
-      scatter(pts, { x0: 0, x1: 30, y0: 0, y1: 55, xt: [0, 5, 10, 15, 20, 25, 30], yt: [0, 10, 20, 30, 40, 50], xl: '死亡率（‰・人口千人あたり）', yl: '出生率（‰）', extra });
+    return toolbar() + `<p class="note">2023年。点を押すと、その国の1950年からの動き（5年ごと）を線で出し入れできる。今出しているのは ${[...state.paths].map(nm).join('・') || 'なし'}。線の端の年が出発点で、点が2023年。1950年の韓国（朝鮮戦争中）は死亡率47‰で、枠の右端に寄せてある。</p>` +
+      scatter(pts, { x0: 0, x1: 35, y0: 0, y1: 55, xt: [0, 5, 10, 15, 20, 25, 30, 35], yt: [0, 10, 20, 30, 40, 50], xl: '死亡率（‰・人口千人あたり）', yl: '出生率（‰）', extra });
   };
   R.employ = () => {
     const pts = countries().map((iso) => { const a = wbv('SL.AGR.EMPL.ZS', iso), i = wbv('SL.IND.EMPL.ZS', iso), s = wbv('SL.SRV.EMPL.ZS', iso); return a && i && s ? { iso, a: a.value, i: i.value, s: s.value } : null; }).filter(Boolean);
