@@ -255,7 +255,7 @@
       `<div class="bf">${list.map((q) => `<div class="row"><span class="lb">${label(q.iso)}${ytag(q.r.year, 2019)}</span><span class="l"><span style="width:${(q.x.value / mx) * 100}%"></span></span><span class="r"><span style="width:${(q.r.value / mx) * 100}%"></span></span><span class="v">${(q.r.value - q.x.value) >= 0 ? '+' : ''}${nf((q.r.value - q.x.value) / 1e8)}</span></div>`).join('')}</div>` +
       `<p class="note">右の数字は収支（億ドル）。受入数（万人）: ${list.slice().sort((p, q) => ((q.a || {}).value || 0) - ((p.a || {}).value || 0)).slice(0, 8).map((q) => `${state.quiz ? '？' : nm(q.iso)} ${q.a ? nf(q.a.value / 1e4) : '—'}`).join('、')}</p>` +
       `<p class="note">受入数は国によって日帰り客を含む（フランス・ポーランドなど）ので、国どうしの差は目安。</p>` +
-      (none.length ? `<p class="note">世界銀行に2015〜2019年の収入・支出がない国: ${none.map(nm).join('・')}（スペインやイギリスもここに入る。スペインは収入が支出を大きく上回る国として出題される）。</p>` : '');
+      (none.length ? `<p class="note">世界銀行に2015〜2019年の収入・支出がない国: ${none.map(nm).join('・')}（スペインは収入が支出を大きく上回る国として出題される）。</p>` : '');
   };
 
   // ---- CO2 ----
