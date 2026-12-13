@@ -106,8 +106,8 @@ table.stats{border-collapse:collapse;font-size:13px;width:100%} .stats th{text-a
 <li>順位や割合は年によって変わる。ここでの数値は「傾向」として覚え、本番では選択肢どうしの大小で判断すること。</li>
 </ul></section>
 </main>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=__VD__"></script>
+<script src="app.js?v=__VA__"></script>
 </body></html>
 """
 
@@ -127,7 +127,11 @@ def build(docs):
     with open(os.path.join(out, 'data.js'), 'w', encoding='utf-8') as f:
         f.write('window.KUSE = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     shutil.copy(os.path.join(HERE, 'site', 'kuse_app.js'), os.path.join(out, 'app.js'))
+    import hashlib
+    def ver(name):  # ファイルが変わるとURLも変わり、古いキャッシュを読まない
+        return hashlib.sha1(open(os.path.join(out, name), 'rb').read()).hexdigest()[:10]
     page = PAGE.replace('__WBUP__', d['wb_meta'].get('lastupdated') or '')
+    page = page.replace('__VD__', ver('data.js')).replace('__VA__', ver('app.js'))
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
     return {'countries': len(d['order']), 'pairs': len(hooks['pairs']), 'types': list(hooks['types'])}
 
