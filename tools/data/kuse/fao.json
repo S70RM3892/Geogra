@@ -1,0 +1,1155 @@
+{
+ "items": {
+  "wheat": {
+   "label_ja": "小麦",
+   "year": 2023,
+   "unit": "t",
+   "world": 794567400,
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 136590100,
+     "share": 17.19
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 110553670,
+     "share": 13.91
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 92770000,
+     "share": 11.68
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 49313930,
+     "share": 6.21
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "value": 35995570,
+     "share": 4.53
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 33413600,
+     "share": 4.21
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 28160528,
+     "share": 3.54
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 28028428,
+     "share": 3.53
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 22000000,
+     "share": 2.77
+    },
+    {
+     "iso3": "UKR",
+     "name": "Ukraine",
+     "value": 21625170,
+     "share": 2.72
+    }
+   ],
+   "top10_share": 70.28,
+   "fao_series": "FAO item 15 Wheat, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/wheat-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/wheat-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "rice": {
+   "label_ja": "米（もみ）",
+   "year": 2023,
+   "unit": "t",
+   "world": 804744450,
+   "top": [
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 207753550,
+     "share": 25.82
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 206603200,
+     "share": 25.67
+    },
+    {
+     "iso3": "BGD",
+     "name": "Bangladesh",
+     "value": 60601180,
+     "share": 7.53
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 53980990,
+     "share": 6.71
+    },
+    {
+     "iso3": "VNM",
+     "name": "Vietnam",
+     "value": 43497624,
+     "share": 5.41
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand",
+     "value": 33851580,
+     "share": 4.21
+    },
+    {
+     "iso3": "MMR",
+     "name": "Myanmar",
+     "value": 25650000,
+     "share": 3.19
+    },
+    {
+     "iso3": "PHL",
+     "name": "Philippines",
+     "value": 20059562,
+     "share": 2.49
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 14788853,
+     "share": 1.84
+    },
+    {
+     "iso3": "KHM",
+     "name": "Cambodia",
+     "value": 13186400,
+     "share": 1.64
+    }
+   ],
+   "top10_share": 84.5,
+   "fao_series": "FAO item 27 Rice (paddy), element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/rice-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/rice-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "maize": {
+   "label_ja": "とうもろこし",
+   "year": 2023,
+   "unit": "t",
+   "world": 1238582500,
+   "top": [
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 389694460,
+     "share": 31.46
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 288842300,
+     "share": 23.32
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 131949710,
+     "share": 10.65
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 41409450,
+     "share": 3.34
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 36656692,
+     "share": 2.96
+    },
+    {
+     "iso3": "UKR",
+     "name": "Ukraine",
+     "value": 31030440,
+     "share": 2.51
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 27549918,
+     "share": 2.22
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 16430000,
+     "share": 1.33
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 15420909,
+     "share": 1.25
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 15000000,
+     "share": 1.21
+    }
+   ],
+   "top10_share": 80.25,
+   "fao_series": "FAO item 56 Maize (corn), element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/maize-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/maize-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "soybeans": {
+   "label_ja": "大豆",
+   "year": 2023,
+   "unit": "t",
+   "world": 370876100,
+   "top": [
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 152144240,
+     "share": 41.02
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 113272630,
+     "share": 30.54
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 25044978,
+     "share": 6.75
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 20841700,
+     "share": 5.62
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 13061989,
+     "share": 3.52
+    },
+    {
+     "iso3": "PRY",
+     "name": "Paraguay",
+     "value": 10197050,
+     "share": 2.75
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 6980525,
+     "share": 1.88
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 6820000,
+     "share": 1.84
+    },
+    {
+     "iso3": "UKR",
+     "name": "Ukraine",
+     "value": 4742550,
+     "share": 1.28
+    },
+    {
+     "iso3": "BOL",
+     "name": "Bolivia",
+     "value": 3670464.2,
+     "share": 0.99
+    }
+   ],
+   "top10_share": 96.2,
+   "fao_series": "FAO item 236 Soya beans, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/soybean-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/soybean-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "coffee": {
+   "label_ja": "コーヒー豆（生豆）",
+   "year": 2023,
+   "unit": "t",
+   "world": 11092849,
+   "top": [
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 3348510,
+     "share": 30.19
+    },
+    {
+     "iso3": "VNM",
+     "name": "Vietnam",
+     "value": 1956782.5,
+     "share": 17.64
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 758725,
+     "share": 6.84
+    },
+    {
+     "iso3": "COL",
+     "name": "Colombia",
+     "value": 680857.7,
+     "share": 6.14
+    },
+    {
+     "iso3": "ETH",
+     "name": "Ethiopia",
+     "value": 559400,
+     "share": 5.04
+    },
+    {
+     "iso3": "UGA",
+     "name": "Uganda",
+     "value": 468000,
+     "share": 4.22
+    },
+    {
+     "iso3": "HND",
+     "name": "Honduras",
+     "value": 384361.03,
+     "share": 3.46
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 366940.03,
+     "share": 3.31
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 360500,
+     "share": 3.25
+    },
+    {
+     "iso3": "CAF",
+     "name": "Central African Republic",
+     "value": 316108,
+     "share": 2.85
+    }
+   ],
+   "top10_share": 82.94,
+   "fao_series": "FAO item 656 Coffee, green, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/coffee-bean-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/coffee-bean-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "cocoa": {
+   "label_ja": "カカオ豆",
+   "year": 2023,
+   "unit": "t",
+   "world": 5123486,
+   "top": [
+    {
+     "iso3": "CIV",
+     "name": "Cote d'Ivoire",
+     "value": 1822441,
+     "share": 35.57
+    },
+    {
+     "iso3": "GHA",
+     "name": "Ghana",
+     "value": 653700,
+     "share": 12.76
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 632117,
+     "share": 12.34
+    },
+    {
+     "iso3": "ECU",
+     "name": "Ecuador",
+     "value": 375719.12,
+     "share": 7.33
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria",
+     "value": 350000,
+     "share": 6.83
+    },
+    {
+     "iso3": "CMR",
+     "name": "Cameroon",
+     "value": 300000,
+     "share": 5.86
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 296114,
+     "share": 5.78
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 166935.88,
+     "share": 3.26
+    },
+    {
+     "iso3": "COL",
+     "name": "Colombia",
+     "value": 59831,
+     "share": 1.17
+    },
+    {
+     "iso3": "DOM",
+     "name": "Dominican Republic",
+     "value": 59811,
+     "share": 1.17
+    }
+   ],
+   "top10_share": 92.06,
+   "fao_series": "FAO item 661 Cocoa beans, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/cocoa-bean-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/cocoa-bean-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "sugar_cane": {
+   "label_ja": "さとうきび",
+   "year": 2023,
+   "unit": "t",
+   "world": 2017376400,
+   "top": [
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 782058240,
+     "share": 38.77
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 490533340,
+     "share": 24.32
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 104565500,
+     "share": 5.18
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand",
+     "value": 93981770,
+     "share": 4.66
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 87637670,
+     "share": 4.34
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 55589516,
+     "share": 2.76
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 32589392,
+     "share": 1.62
+    },
+    {
+     "iso3": "COL",
+     "name": "Colombia",
+     "value": 32189252,
+     "share": 1.6
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 31000000,
+     "share": 1.54
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 29897180,
+     "share": 1.48
+    }
+   ],
+   "top10_share": 86.25,
+   "fao_series": "FAO item 156 Sugar cane, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/sugar-cane-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/sugar-cane-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "palm_oil": {
+   "label_ja": "パーム油",
+   "year": 2023,
+   "unit": "t",
+   "world": 79567200,
+   "top": [
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 47084300,
+     "share": 59.18
+    },
+    {
+     "iso3": "MYS",
+     "name": "Malaysia",
+     "value": 18551950,
+     "share": 23.32
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand",
+     "value": 3323200,
+     "share": 4.18
+    },
+    {
+     "iso3": "COL",
+     "name": "Colombia",
+     "value": 1841880.2,
+     "share": 2.31
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria",
+     "value": 1460000,
+     "share": 1.83
+    },
+    {
+     "iso3": "GTM",
+     "name": "Guatemala",
+     "value": 933926,
+     "share": 1.17
+    },
+    {
+     "iso3": "PNG",
+     "name": "Papua New Guinea",
+     "value": 770000,
+     "share": 0.97
+    },
+    {
+     "iso3": "HND",
+     "name": "Honduras",
+     "value": 655000,
+     "share": 0.82
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 637353,
+     "share": 0.8
+    },
+    {
+     "iso3": "CIV",
+     "name": "Cote d'Ivoire",
+     "value": 562465,
+     "share": 0.71
+    }
+   ],
+   "top10_share": 95.29,
+   "fao_series": "FAO item 257 Palm oil, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/palm-oil-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/palm-oil-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "seed_cotton": {
+   "label_ja": "綿花（実綿）",
+   "year": 2023,
+   "unit": "t",
+   "world": 73703256,
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 18500000,
+     "share": 25.1
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 16400000,
+     "share": 22.25
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 8094429,
+     "share": 10.98
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 7496608,
+     "share": 10.17
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 5036874,
+     "share": 6.83
+    },
+    {
+     "iso3": "UZB",
+     "name": "Uzbekistan",
+     "value": 3710292.8,
+     "share": 5.03
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 2900000,
+     "share": 3.93
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 2100000,
+     "share": 2.85
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 896464,
+     "share": 1.22
+    },
+    {
+     "iso3": "BFA",
+     "name": "Burkina Faso",
+     "value": 723171.94,
+     "share": 0.98
+    }
+   ],
+   "top10_share": 89.36,
+   "fao_series": "FAO item 328 Seed cotton, unginned, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=seed_cotton&metric=production&per_capita=false&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=seed_cotton&metric=production&per_capita=false&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "bananas": {
+   "label_ja": "バナナ",
+   "year": 2023,
+   "unit": "t",
+   "world": 136676240,
+   "top": [
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 36614000,
+     "share": 26.79
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 11702800,
+     "share": 8.56
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 9335232,
+     "share": 6.83
+    },
+    {
+     "iso3": "ECU",
+     "name": "Ecuador",
+     "value": 7198482,
+     "share": 5.27
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 6901079,
+     "share": 5.05
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria",
+     "value": 6361501,
+     "share": 4.65
+    },
+    {
+     "iso3": "PHL",
+     "name": "Philippines",
+     "value": 5871408.5,
+     "share": 4.3
+    },
+    {
+     "iso3": "AGO",
+     "name": "Angola",
+     "value": 4893686,
+     "share": 3.58
+    },
+    {
+     "iso3": "TZA",
+     "name": "Tanzania",
+     "value": 3230486.2,
+     "share": 2.36
+    },
+    {
+     "iso3": "GTM",
+     "name": "Guatemala",
+     "value": 3049707,
+     "share": 2.23
+    }
+   ],
+   "top10_share": 69.62,
+   "fao_series": "FAO item 486 Bananas (excludes plantains), element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/banana-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/banana-production.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "grapes": {
+   "label_ja": "ぶどう",
+   "year": 2023,
+   "unit": "t",
+   "world": 75440040,
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 16166100,
+     "share": 21.43
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy",
+     "value": 6668830,
+     "share": 8.84
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "value": 6205260,
+     "share": 8.23
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 5351940,
+     "share": 7.09
+    },
+    {
+     "iso3": "ESP",
+     "name": "Spain",
+     "value": 4822760,
+     "share": 6.39
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 3740000,
+     "share": 4.96
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 3400000,
+     "share": 4.51
+    },
+    {
+     "iso3": "CHL",
+     "name": "Chile",
+     "value": 2550000,
+     "share": 3.38
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 1973818.5,
+     "share": 2.62
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 1836646,
+     "share": 2.43
+    }
+   ],
+   "top10_share": 69.88,
+   "fao_series": "FAO item 560 Grapes, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=grapes&metric=production&per_capita=false&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=grapes&metric=production&per_capita=false&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "olives": {
+   "label_ja": "オリーブ",
+   "year": 2023,
+   "unit": "t",
+   "world": 19767830,
+   "top": [
+    {
+     "iso3": "ESP",
+     "name": "Spain",
+     "value": 5101010,
+     "share": 25.8
+    },
+    {
+     "iso3": "GRC",
+     "name": "Greece",
+     "value": 2498942,
+     "share": 12.64
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy",
+     "value": 2397880,
+     "share": 12.13
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 1520000,
+     "share": 7.69
+    },
+    {
+     "iso3": "PRT",
+     "name": "Portugal",
+     "value": 1194990,
+     "share": 6.05
+    },
+    {
+     "iso3": "EGY",
+     "name": "Egypt",
+     "value": 1185196,
+     "share": 6.0
+    },
+    {
+     "iso3": "TUN",
+     "name": "Tunisia",
+     "value": 1093461.5,
+     "share": 5.53
+    },
+    {
+     "iso3": "MAR",
+     "name": "Morocco",
+     "value": 988044.44,
+     "share": 5.0
+    },
+    {
+     "iso3": "DZA",
+     "name": "Algeria",
+     "value": 913340,
+     "share": 4.62
+    },
+    {
+     "iso3": "SYR",
+     "name": "Syria",
+     "value": 697325,
+     "share": 3.53
+    }
+   ],
+   "top10_share": 88.98,
+   "fao_series": "FAO item 260 Olives, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=olives&metric=production&per_capita=false&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=olives&metric=production&per_capita=false&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "cattle": {
+   "label_ja": "牛（飼育頭数）",
+   "year": 2023,
+   "unit": "head",
+   "world": 1574141056,
+   "top": [
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 238620912,
+     "share": 15.16
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 194539440,
+     "share": 12.36
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 88841000,
+     "share": 5.64
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 73559568,
+     "share": 4.67
+    },
+    {
+     "iso3": "ETH",
+     "name": "Ethiopia",
+     "value": 69318248,
+     "share": 4.4
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 55450000,
+     "share": 3.52
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 54242596,
+     "share": 3.45
+    },
+    {
+     "iso3": "TZA",
+     "name": "Tanzania",
+     "value": 37913128,
+     "share": 2.41
+    },
+    {
+     "iso3": "TCD",
+     "name": "Chad",
+     "value": 37647400,
+     "share": 2.39
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 36619592,
+     "share": 2.33
+    }
+   ],
+   "top10_share": 56.33,
+   "fao_series": "FAO item 866 Cattle, element 5111 Stocks",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/cattle-livestock-count-heads.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/cattle-livestock-count-heads.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "sheep": {
+   "label_ja": "羊（飼育頭数）",
+   "year": 2023,
+   "unit": "head",
+   "world": 1357014784,
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 192983696,
+     "share": 14.22
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 106000000,
+     "share": 7.81
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 72062536,
+     "share": 5.31
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran",
+     "value": 55202108,
+     "share": 4.07
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria",
+     "value": 51214020,
+     "share": 3.77
+    },
+    {
+     "iso3": "TCD",
+     "name": "Chad",
+     "value": 48653400,
+     "share": 3.59
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 42060472,
+     "share": 3.1
+    },
+    {
+     "iso3": "SDN",
+     "name": "Sudan",
+     "value": 39983728,
+     "share": 2.95
+    },
+    {
+     "iso3": "ETH",
+     "name": "Ethiopia",
+     "value": 37232384,
+     "share": 2.74
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 32347000,
+     "share": 2.38
+    }
+   ],
+   "top10_share": 49.94,
+   "fao_series": "FAO Sheep stocks (element 5111), via OWID live-farmed-animals",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/live-farmed-animals.csv?v=1&csvType=filtered&useColumnShortNames=true&animal=sheep&per_capita=false&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/live-farmed-animals.csv?v=1&csvType=filtered&useColumnShortNames=true&animal=sheep&per_capita=false&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "pigs": {
+   "label_ja": "豚（飼育頭数）",
+   "year": 2023,
+   "unit": "head",
+   "world": 965707584,
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 434222688,
+     "share": 44.96
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 75461296,
+     "share": 7.81
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 43124200,
+     "share": 4.47
+    },
+    {
+     "iso3": "ESP",
+     "name": "Spain",
+     "value": 33803040,
+     "share": 3.5
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 27606148,
+     "share": 2.86
+    },
+    {
+     "iso3": "VNM",
+     "name": "Vietnam",
+     "value": 25546030,
+     "share": 2.65
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany",
+     "value": 21223700,
+     "share": 2.2
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 19532854,
+     "share": 2.02
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 13895000,
+     "share": 1.44
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "value": 11794050,
+     "share": 1.22
+    }
+   ],
+   "top10_share": 73.13,
+   "fao_series": "FAO item 1034 Swine/pigs, element 5111 Stocks",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/pig-livestock-count-heads.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/pig-livestock-count-heads.csv?v=1&csvType=filtered&useColumnShortNames=true&tab=chart&time=2023&country=~OWID_WRL"
+  },
+  "wool": {
+   "label_ja": "羊毛（脂付き）",
+   "year": 2023,
+   "unit": "t",
+   "world": 1751523.5,
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 367505,
+     "share": 20.98
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 318000,
+     "share": 18.16
+    },
+    {
+     "iso3": "NZL",
+     "name": "New Zealand",
+     "value": 131181.55,
+     "share": 7.49
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 80195,
+     "share": 4.58
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom",
+     "value": 68509.58,
+     "share": 3.91
+    },
+    {
+     "iso3": "MAR",
+     "name": "Morocco",
+     "value": 62239.54,
+     "share": 3.55
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran",
+     "value": 53043,
+     "share": 3.03
+    },
+    {
+     "iso3": "TKM",
+     "name": "Turkmenistan",
+     "value": 49115.94,
+     "share": 2.8
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 44909,
+     "share": 2.56
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 43459.14,
+     "share": 2.48
+    }
+   ],
+   "top10_share": 69.55,
+   "fao_series": "FAO item 987 Shorn wool, greasy, element 5510 Production",
+   "source": "Our World in Data mirror of FAOSTAT QCL (Production: Crops and livestock products). Countries: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=wool&metric=production&per_capita=false&tab=map&time=2023 ; World: https://ourworldindata.org/grapher/global-food.csv?v=1&csvType=filtered&useColumnShortNames=true&item=wool&metric=production&per_capita=false&tab=chart&time=2023&country=~OWID_WRL"
+  }
+ },
+ "notes": {
+  "general": "All values are FAOSTAT QCL figures as mirrored by Our World in Data (OWID), read via OWID grapher CSV downloads on 2026-12-13; FAOSTAT's own API was unreachable. share = value / world * 100, computed here. OWID 'China' is mainland China (Taiwan is listed separately as TWN).",
+  "coffee": "Central African Republic 316108 t appears in the OWID/FAOSTAT data for 2023 (also 306900.66 in 2022); likely an FAO estimate. Guatemala (212848 t) is 11th.",
+  "cocoa": "World total 5,123,486 t.",
+  "sheep": "India 2023 = 106,000,000 in current FAOSTAT (via OWID); Japan's Statistics Bureau 'World Statistics 2025' (on MOFA kids page) gives India 75,346 thousand for 2022, so FAOSTAT has revised India's series. Pakistan (32,347,000) is 10th; Algeria (31,829,368) and UK (31,802,536) follow.",
+  "bananas": "FAO 'Bananas' excludes plantains.",
+  "seed_cotton": "Seed cotton (unginned), not cotton lint.",
+  "wool": "Shorn wool, greasy.",
+  "palm_oil": "Palm oil (FAO item 257), not oil palm fruit.",
+  "method": "Top-10 rows for maize, rice, wheat, soybeans, coffee, cocoa, palm oil and pigs were picked from full country lists; for sugar cane, bananas, grapes, olives, seed cotton, wool, cattle and sheep the fetch tool returned only rows above a threshold, sorted, and the top 10 were taken from those."
+ },
+ "omitted": {
+  "tea": "Not found from FAO or OWID: OWID dropped tea production after 1990. A third-party mirror (statisticsoftheworld.com/series/FAO.L.PROD.TEA.A, citing FAOSTAT) gives 2024 tea leaves: World 32,728,931 t; China 16,260,900; India 6,156,031; Kenya 2,687,200; Sri Lanka 1,514,024; Turkiye 1,414,000; Vietnam 1,154,510; Indonesia 658,000; Bangladesh 437,652; Uganda 414,945; Argentina 356,753. Not verified, so left out of items.",
+  "natural_rubber": "No FAO/OWID country table found; omitted."
+ }
+}

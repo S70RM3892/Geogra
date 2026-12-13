@@ -144,7 +144,9 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
 .ans{{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}}
 .hide{{display:none}}
 .src{{font-size:13px;color:var(--muted)}} .src ul{{padding-left:1.2em}}
-</style></head><body><main>
+</style>
+<link rel="stylesheet" href="../neo.css">
+<style>.bar{{background:rgba(6,10,19,.92)!important}} .q{{border-color:var(--line)}} .ctl button{{background:var(--bg2)!important}}</style></head><body><main>
 <p class="back"><a href="../">← 演習の一覧へ</a></p>
 <h1>{html.escape(title)}</h1>
 <div class="intro">{lines_to_html(intro)}
