@@ -1,0 +1,1196 @@
+{
+ "items": {
+  "iron_ore": {
+   "label_ja": "鉄鉱石",
+   "year": 2025,
+   "unit": "thousand t (usable ore)",
+   "world": 2600000,
+   "source": "USGS Mineral Commodity Summaries 2026, Iron Ore (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf",
+   "top": [
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 980000,
+     "share": 37.69
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 420000,
+     "share": 16.15
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 310000,
+     "share": 11.92
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 290000,
+     "share": 11.15
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran",
+     "value": 93000,
+     "share": 3.58
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 86000,
+     "share": 3.31
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 69000,
+     "share": 2.65
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 66000,
+     "share": 2.54
+    },
+    {
+     "iso3": "UKR",
+     "name": "Ukraine",
+     "value": 52000,
+     "share": 2.0
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 38000,
+     "share": 1.46
+    }
+   ],
+   "note": "World total rounded.",
+   "estimated": true
+  },
+  "copper": {
+   "label_ja": "銅鉱",
+   "year": 2025,
+   "unit": "thousand t (Cu content)",
+   "world": 23000,
+   "source": "USGS Mineral Commodity Summaries 2026, Copper (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+   "top": [
+    {
+     "iso3": "CHL",
+     "name": "Chile",
+     "value": 5300,
+     "share": 23.04
+    },
+    {
+     "iso3": "COD",
+     "name": "DR Congo",
+     "value": 3200,
+     "share": 13.91
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 2700,
+     "share": 11.74
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 1800,
+     "share": 7.83
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 1300,
+     "share": 5.65
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 1000,
+     "share": 4.35
+    },
+    {
+     "iso3": "ZMB",
+     "name": "Zambia",
+     "value": 940,
+     "share": 4.09
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 730,
+     "share": 3.17
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 710,
+     "share": 3.09
+    },
+    {
+     "iso3": "KAZ",
+     "name": "Kazakhstan",
+     "value": 710,
+     "share": 3.09
+    }
+   ],
+   "note": "World total rounded. Indonesia and Kazakhstan tie at 710.",
+   "estimated": true
+  },
+  "bauxite": {
+   "label_ja": "ボーキサイト",
+   "year": 2025,
+   "unit": "thousand dry t",
+   "world": 440000,
+   "source": "USGS Mineral Commodity Summaries 2026, Bauxite and Alumina (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf",
+   "top": [
+    {
+     "iso3": "GIN",
+     "name": "Guinea",
+     "value": 150000,
+     "share": 34.09
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 97000,
+     "share": 22.05
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 87000,
+     "share": 19.77
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 33000,
+     "share": 7.5
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 25000,
+     "share": 5.68
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 10000,
+     "share": 2.27
+    },
+    {
+     "iso3": "JAM",
+     "name": "Jamaica",
+     "value": 6200,
+     "share": 1.41
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 5700,
+     "share": 1.3
+    },
+    {
+     "iso3": "SAU",
+     "name": "Saudi Arabia",
+     "value": 5700,
+     "share": 1.3
+    },
+    {
+     "iso3": "KAZ",
+     "name": "Kazakhstan",
+     "value": 4800,
+     "share": 1.09
+    }
+   ],
+   "note": "World total excludes U.S. production (withheld). Russia and Saudi Arabia tie at 5,700.",
+   "estimated": true
+  },
+  "gold": {
+   "label_ja": "金",
+   "year": 2025,
+   "unit": "t (Au content)",
+   "world": 3300,
+   "source": "USGS Mineral Commodity Summaries 2026, Gold (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf",
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 380,
+     "share": 11.52
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 310,
+     "share": 9.39
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 280,
+     "share": 8.48
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 200,
+     "share": 6.06
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 160,
+     "share": 4.85
+    },
+    {
+     "iso3": "GHA",
+     "name": "Ghana",
+     "value": 150,
+     "share": 4.55
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 140,
+     "share": 4.24
+    },
+    {
+     "iso3": "KAZ",
+     "name": "Kazakhstan",
+     "value": 130,
+     "share": 3.94
+    },
+    {
+     "iso3": "UZB",
+     "name": "Uzbekistan",
+     "value": 130,
+     "share": 3.94
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 110,
+     "share": 3.33
+    }
+   ],
+   "note": "World total rounded. Ranking covers only countries USGS lists individually; 'Other countries' = 1,000 t.",
+   "estimated": true
+  },
+  "silver": {
+   "label_ja": "銀",
+   "year": 2025,
+   "unit": "t (Ag content)",
+   "world": 26000,
+   "source": "USGS Mineral Commodity Summaries 2026, Silver (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf",
+   "top": [
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 6300,
+     "share": 24.23
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 3600,
+     "share": 13.85
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 3400,
+     "share": 13.08
+    },
+    {
+     "iso3": "BOL",
+     "name": "Bolivia",
+     "value": 1500,
+     "share": 5.77
+    },
+    {
+     "iso3": "CHL",
+     "name": "Chile",
+     "value": 1400,
+     "share": 5.38
+    },
+    {
+     "iso3": "POL",
+     "name": "Poland",
+     "value": 1300,
+     "share": 5.0
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 1200,
+     "share": 4.62
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 1100,
+     "share": 4.23
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 1000,
+     "share": 3.85
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 800,
+     "share": 3.08
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 800,
+     "share": 3.08
+    }
+   ],
+   "note": "World total rounded. Argentina and India tie at 800 (11 rows).",
+   "estimated": true
+  },
+  "tin": {
+   "label_ja": "すず",
+   "year": 2025,
+   "unit": "t (Sn content)",
+   "world": 290000,
+   "source": "USGS Mineral Commodity Summaries 2026, Tin (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tin.pdf",
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 71000,
+     "share": 24.48
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 61000,
+     "share": 21.03
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 33000,
+     "share": 11.38
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 28000,
+     "share": 9.66
+    },
+    {
+     "iso3": "COD",
+     "name": "DR Congo",
+     "value": 27000,
+     "share": 9.31
+    },
+    {
+     "iso3": "BOL",
+     "name": "Bolivia",
+     "value": 15000,
+     "share": 5.17
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 12000,
+     "share": 4.14
+    },
+    {
+     "iso3": "MMR",
+     "name": "Myanmar",
+     "value": 12000,
+     "share": 4.14
+    },
+    {
+     "iso3": "VNM",
+     "name": "Vietnam",
+     "value": 11000,
+     "share": 3.79
+    },
+    {
+     "iso3": "MYS",
+     "name": "Malaysia",
+     "value": 5000,
+     "share": 1.72
+    }
+   ],
+   "note": "World total rounded.",
+   "estimated": true
+  },
+  "nickel": {
+   "label_ja": "ニッケル",
+   "year": 2025,
+   "unit": "t (Ni content)",
+   "world": 3900000,
+   "source": "USGS Mineral Commodity Summaries 2026, Nickel (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf",
+   "top": [
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 2600000,
+     "share": 66.67
+    },
+    {
+     "iso3": "PHL",
+     "name": "Philippines",
+     "value": 270000,
+     "share": 6.92
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 200000,
+     "share": 5.13
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 140000,
+     "share": 3.59
+    },
+    {
+     "iso3": "NCL",
+     "name": "New Caledonia",
+     "value": 140000,
+     "share": 3.59
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 120000,
+     "share": 3.08
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 70000,
+     "share": 1.79
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 45000,
+     "share": 1.15
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 10000,
+     "share": 0.26
+    }
+   ],
+   "note": "Only 9 countries listed individually by USGS; Other countries = 290,000 t.",
+   "estimated": true
+  },
+  "lithium": {
+   "label_ja": "リチウム",
+   "year": 2025,
+   "unit": "t (Li content)",
+   "world": 290000,
+   "source": "USGS Mineral Commodity Summaries 2026, Lithium (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
+   "top": [
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 92000,
+     "share": 31.72
+    },
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 62000,
+     "share": 21.38
+    },
+    {
+     "iso3": "CHL",
+     "name": "Chile",
+     "value": 56000,
+     "share": 19.31
+    },
+    {
+     "iso3": "ZWE",
+     "name": "Zimbabwe",
+     "value": 28000,
+     "share": 9.66
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 23000,
+     "share": 7.93
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 12000,
+     "share": 4.14
+    },
+    {
+     "iso3": "MLI",
+     "name": "Mali",
+     "value": 9400,
+     "share": 3.24
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 5600,
+     "share": 1.93
+    },
+    {
+     "iso3": "PRT",
+     "name": "Portugal",
+     "value": 380,
+     "share": 0.13
+    }
+   ],
+   "note": "World total excludes U.S. production (withheld). Only 9 countries with published figures.",
+   "estimated": true
+  },
+  "zinc": {
+   "label_ja": "亜鉛",
+   "year": 2025,
+   "unit": "thousand t (Zn content)",
+   "world": 13000,
+   "source": "USGS Mineral Commodity Summaries 2026, Zinc (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-zinc.pdf",
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 4100,
+     "share": 31.54
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 1500,
+     "share": 11.54
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 1100,
+     "share": 8.46
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 870,
+     "share": 6.69
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 780,
+     "share": 6.0
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 670,
+     "share": 5.15
+    },
+    {
+     "iso3": "BOL",
+     "name": "Bolivia",
+     "value": 500,
+     "share": 3.85
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 430,
+     "share": 3.31
+    },
+    {
+     "iso3": "KAZ",
+     "name": "Kazakhstan",
+     "value": 360,
+     "share": 2.77
+    },
+    {
+     "iso3": "SWE",
+     "name": "Sweden",
+     "value": 230,
+     "share": 1.77
+    }
+   ],
+   "note": "World total rounded.",
+   "estimated": true
+  },
+  "lead": {
+   "label_ja": "鉛",
+   "year": 2025,
+   "unit": "thousand t (Pb content)",
+   "world": 4500,
+   "source": "USGS Mineral Commodity Summaries 2026, Lead (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf",
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 1900,
+     "share": 42.22
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 480,
+     "share": 10.67
+    },
+    {
+     "iso3": "PER",
+     "name": "Peru",
+     "value": 290,
+     "share": 6.44
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 280,
+     "share": 6.22
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 260,
+     "share": 5.78
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 220,
+     "share": 4.89
+    },
+    {
+     "iso3": "MEX",
+     "name": "Mexico",
+     "value": 200,
+     "share": 4.44
+    },
+    {
+     "iso3": "BOL",
+     "name": "Bolivia",
+     "value": 100,
+     "share": 2.22
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran",
+     "value": 70,
+     "share": 1.56
+    },
+    {
+     "iso3": "SWE",
+     "name": "Sweden",
+     "value": 70,
+     "share": 1.56
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 70,
+     "share": 1.56
+    }
+   ],
+   "note": "World total rounded. Iran, Sweden, Turkey tie at 70 (11 rows).",
+   "estimated": true
+  },
+  "platinum": {
+   "label_ja": "白金",
+   "year": 2025,
+   "unit": "kg (Pt content)",
+   "world": 170000,
+   "source": "USGS Mineral Commodity Summaries 2026, Platinum-Group Metals (platinum) (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf",
+   "top": [
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 120000,
+     "share": 70.59
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 20000,
+     "share": 11.76
+    },
+    {
+     "iso3": "ZWE",
+     "name": "Zimbabwe",
+     "value": 18000,
+     "share": 10.59
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 5000,
+     "share": 2.94
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 1800,
+     "share": 1.06
+    }
+   ],
+   "note": "Only 5 countries listed individually; Other countries = 3,900 kg. Russia estimated.",
+   "estimated": true
+  },
+  "palladium": {
+   "label_ja": "パラジウム",
+   "year": 2025,
+   "unit": "kg (Pd content)",
+   "world": 190000,
+   "source": "USGS Mineral Commodity Summaries 2026, Platinum-Group Metals (palladium) (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf",
+   "top": [
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 84000,
+     "share": 44.21
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 70000,
+     "share": 36.84
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 16000,
+     "share": 8.42
+    },
+    {
+     "iso3": "ZWE",
+     "name": "Zimbabwe",
+     "value": 15000,
+     "share": 7.89
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 6200,
+     "share": 3.26
+    }
+   ],
+   "note": "Only 5 countries listed individually; Other countries = 2,900 kg. Shares sum slightly over 100% because the world total is rounded.",
+   "estimated": true
+  },
+  "rare_earths": {
+   "label_ja": "レアアース",
+   "year": 2025,
+   "unit": "t (REO equivalent)",
+   "world": 390000,
+   "source": "USGS Mineral Commodity Summaries 2026, Rare Earths (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 270000,
+     "share": 69.23
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 51000,
+     "share": 13.08
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 29000,
+     "share": 7.44
+    },
+    {
+     "iso3": "MMR",
+     "name": "Myanmar",
+     "value": 22000,
+     "share": 5.64
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand",
+     "value": 4800,
+     "share": 1.23
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 2900,
+     "share": 0.74
+    },
+    {
+     "iso3": "MDG",
+     "name": "Madagascar",
+     "value": 2700,
+     "share": 0.69
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 2600,
+     "share": 0.67
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 2000,
+     "share": 0.51
+    },
+    {
+     "iso3": "NGA",
+     "name": "Nigeria",
+     "value": 1500,
+     "share": 0.38
+    }
+   ],
+   "note": "World total rounded. China figure is a production quota; Myanmar, Thailand, Madagascar estimated from China import data. Superscript footnotes in the PDF run into the numbers; values were separated and cross-checked (sum of listed rows = 389,300 vs world 390,000).",
+   "estimated": true
+  },
+  "industrial_diamond": {
+   "label_ja": "工業用ダイヤモンド（天然）",
+   "year": 2025,
+   "unit": "million carats",
+   "world": 38,
+   "source": "USGS Mineral Commodity Summaries 2026, Diamond (Industrial) (2025 = estimated, mine production) https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-diamond.pdf",
+   "top": [
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 16,
+     "share": 42.11
+    },
+    {
+     "iso3": "COD",
+     "name": "DR Congo",
+     "value": 7,
+     "share": 18.42
+    },
+    {
+     "iso3": "BWA",
+     "name": "Botswana",
+     "value": 5,
+     "share": 13.16
+    },
+    {
+     "iso3": "ZWE",
+     "name": "Zimbabwe",
+     "value": 5,
+     "share": 13.16
+    },
+    {
+     "iso3": "ZAF",
+     "name": "South Africa",
+     "value": 3,
+     "share": 7.89
+    },
+    {
+     "iso3": "AGO",
+     "name": "Angola",
+     "value": 1,
+     "share": 2.63
+    }
+   ],
+   "note": "Natural industrial diamond only (excludes synthetic and gem diamond). Only 6 countries listed; values rounded to whole million carats.",
+   "estimated": true
+  },
+  "barley": {
+   "label_ja": "大麦",
+   "year": 2024,
+   "unit": "t",
+   "world": 141996860,
+   "source": "FAO (FAOSTAT, 2025) via Our World in Data Global Food explorer, Barley - Production (tonnes) https://ourworldindata.org/grapher/global-food?item=barley&metric=production&per_capita=false&unit=tonnes",
+   "top": [
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 16667000,
+     "share": 11.74
+    },
+    {
+     "iso3": "AUS",
+     "name": "Australia",
+     "value": 13265000,
+     "share": 9.34
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany",
+     "value": 10610000,
+     "share": 7.47
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "value": 9669250,
+     "share": 6.81
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "value": 8143897,
+     "share": 5.74
+    },
+    {
+     "iso3": "TUR",
+     "name": "Turkey",
+     "value": 8100000,
+     "share": 5.7
+    },
+    {
+     "iso3": "ESP",
+     "name": "Spain",
+     "value": 7440970,
+     "share": 5.24
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom",
+     "value": 7091000,
+     "share": 4.99
+    },
+    {
+     "iso3": "UKR",
+     "name": "Ukraine",
+     "value": 5313880,
+     "share": 3.74
+    },
+    {
+     "iso3": "ARG",
+     "name": "Argentina",
+     "value": 5097340,
+     "share": 3.59
+    }
+   ]
+  },
+  "potatoes": {
+   "label_ja": "じゃがいも",
+   "year": 2024,
+   "unit": "t",
+   "world": 390428960,
+   "source": "FAO (FAOSTAT, 2025) via Our World in Data Global Food explorer, Potatoes - Production (tonnes) https://ourworldindata.org/grapher/global-food?item=potatoes&metric=production&per_capita=false&unit=tonnes",
+   "top": [
+    {
+     "iso3": "CHN",
+     "name": "China",
+     "value": 94806520,
+     "share": 24.28
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "value": 57053344,
+     "share": 14.61
+    },
+    {
+     "iso3": "UKR",
+     "name": "Ukraine",
+     "value": 21128900,
+     "share": 5.41
+    },
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "value": 19061860,
+     "share": 4.88
+    },
+    {
+     "iso3": "RUS",
+     "name": "Russia",
+     "value": 18448002,
+     "share": 4.73
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany",
+     "value": 12703300,
+     "share": 3.25
+    },
+    {
+     "iso3": "BGD",
+     "name": "Bangladesh",
+     "value": 10601182,
+     "share": 2.72
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "value": 9237460,
+     "share": 2.37
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 8434370,
+     "share": 2.16
+    },
+    {
+     "iso3": "EGY",
+     "name": "Egypt",
+     "value": 8082291,
+     "share": 2.07
+    }
+   ]
+  },
+  "cassava": {
+   "label_ja": "キャッサバ",
+   "year": 2024,
+   "unit": "t",
+   "world": 341905920,
+   "source": "FAO (FAOSTAT, 2025) via Our World in Data Global Food explorer, Fresh cassava - Production (tonnes) https://ourworldindata.org/grapher/global-food?item=cassava&metric=production&per_capita=false&unit=tonnes",
+   "top": [
+    {
+     "iso3": "NGA",
+     "name": "Nigeria",
+     "value": 62624948,
+     "share": 18.32
+    },
+    {
+     "iso3": "COD",
+     "name": "DR Congo",
+     "value": 46558024,
+     "share": 13.62
+    },
+    {
+     "iso3": "THA",
+     "name": "Thailand",
+     "value": 28624312,
+     "share": 8.37
+    },
+    {
+     "iso3": "GHA",
+     "name": "Ghana",
+     "value": 27917780,
+     "share": 8.17
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "value": 19066096,
+     "share": 5.58
+    },
+    {
+     "iso3": "IDN",
+     "name": "Indonesia",
+     "value": 15624038,
+     "share": 4.57
+    },
+    {
+     "iso3": "KHM",
+     "name": "Cambodia",
+     "value": 14261306,
+     "share": 4.17
+    },
+    {
+     "iso3": "AGO",
+     "name": "Angola",
+     "value": 11930569,
+     "share": 3.49
+    },
+    {
+     "iso3": "VNM",
+     "name": "Vietnam",
+     "value": 10533957,
+     "share": 3.08
+    },
+    {
+     "iso3": "TZA",
+     "name": "Tanzania",
+     "value": 10532000,
+     "share": 3.08
+    }
+   ]
+  },
+  "dates": {
+   "label_ja": "なつめやし",
+   "year": 2024,
+   "unit": "t",
+   "world": 9946598,
+   "source": "FAO (FAOSTAT, 2025) via Our World in Data Global Food explorer, Dates - Production (tonnes) https://ourworldindata.org/grapher/global-food?item=dates&metric=production&per_capita=false&unit=tonnes",
+   "top": [
+    {
+     "iso3": "SAU",
+     "name": "Saudi Arabia",
+     "value": 1927556.1,
+     "share": 19.38
+    },
+    {
+     "iso3": "EGY",
+     "name": "Egypt",
+     "value": 1750301.5,
+     "share": 17.6
+    },
+    {
+     "iso3": "DZA",
+     "name": "Algeria",
+     "value": 1337300.8,
+     "share": 13.44
+    },
+    {
+     "iso3": "IRN",
+     "name": "Iran",
+     "value": 1182144.2,
+     "share": 11.88
+    },
+    {
+     "iso3": "PAK",
+     "name": "Pakistan",
+     "value": 604243.06,
+     "share": 6.07
+    },
+    {
+     "iso3": "IRQ",
+     "name": "Iraq",
+     "value": 587189.8,
+     "share": 5.9
+    },
+    {
+     "iso3": "SDN",
+     "name": "Sudan",
+     "value": 443133.53,
+     "share": 4.46
+    },
+    {
+     "iso3": "OMN",
+     "name": "Oman",
+     "value": 400655,
+     "share": 4.03
+    },
+    {
+     "iso3": "TUN",
+     "name": "Tunisia",
+     "value": 400219.2,
+     "share": 4.02
+    },
+    {
+     "iso3": "ARE",
+     "name": "United Arab Emirates",
+     "value": 333632.38,
+     "share": 3.35
+    }
+   ]
+  }
+ },
+ "omitted": {
+  "tea": "FAOSTAT API (fenixservices.fao.org) unreachable; OWID tea-production chart removed post-1990 data and Global Food explorer has no tea item; only FAO IGG black-tea-only 2022 table found (excludes most of China's green tea), so not used.",
+  "natural_rubber": "Not in OWID Global Food explorer; FAOSTAT API unreachable; no FAO primary table found.",
+  "roundwood": "FAO forestry data/publication (Global forest products facts and figures 2024) could not be retrieved; FAO news release gives only world industrial roundwood removals (1.96 billion m3, 2024) without country breakdown.",
+  "diamond_gem": "Not collected; industrial_diamond covers natural industrial diamond only (USGS MCS has no gem-diamond country table)."
+ }
+}

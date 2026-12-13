@@ -7,7 +7,7 @@ import json, os, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 
-# 生産上位10か国に出てくる、37か国以外の国名
+# 生産上位10か国に出てくる、このページの55か国以外の国名
 OTHER = {
     'AGO': 'アンゴラ', 'BFA': 'ブルキナファソ', 'BOL': 'ボリビア', 'CAF': '中央アフリカ', 'CIV': 'コートジボワール',
     'CMR': 'カメルーン', 'COL': 'コロンビア', 'DOM': 'ドミニカ共和国', 'DZA': 'アルジェリア', 'ECU': 'エクアドル',
@@ -16,6 +16,8 @@ OTHER = {
     'MNG': 'モンゴル', 'PAK': 'パキスタン', 'PER': 'ペルー', 'PNG': 'パプアニューギニア', 'PRT': 'ポルトガル',
     'PRY': 'パラグアイ', 'QAT': 'カタール', 'SDN': 'スーダン', 'SYR': 'シリア', 'TCD': 'チャド', 'TKM': 'トルクメニスタン',
     'TUN': 'チュニジア', 'TZA': 'タンザニア', 'UGA': 'ウガンダ', 'UKR': 'ウクライナ', 'UZB': 'ウズベキスタン',
+    'BWA': 'ボツワナ', 'COD': 'コンゴ民主共和国', 'GIN': 'ギニア', 'JAM': 'ジャマイカ', 'MDG': 'マダガスカル', 'MLI': 'マリ',
+    'NCL': 'ニューカレドニア（フランス領）', 'OMN': 'オマーン', 'ZMB': 'ザンビア', 'ZWE': 'ジンバブエ',
 }
 # 品目ごとの注意（fao.json の英語メモを日本語にしたもの）
 FAO_JA = {
@@ -40,7 +42,7 @@ h1{font-size:30px;margin:2px 0 4px} h2{font-size:21px;margin:26px 0 10px} h2 sma
 h3{font-size:16px;margin:22px 0 8px;color:var(--cy)} h4{margin:0 0 6px;font-size:16px} h4 span{color:var(--mg);font-family:var(--mono);margin:0 6px}
 .back{font-size:14px;margin:0 0 8px} .lead{color:var(--muted);margin:4px 0 0;max-width:820px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.sub{position:sticky;top:52px;z-index:4;background:rgba(6,10,19,.9);padding:8px 0;margin:6px 0 0}
+.sub{background:rgba(6,10,19,.9);padding:8px 0;margin:6px 0 0}
 .tool{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0;font-size:14px}
 .tool select{padding:3px 6px}
 .note{font-size:13px;color:var(--muted);margin:6px 0} .note b{color:var(--ye)}
@@ -83,17 +85,36 @@ table.stats{border-collapse:collapse;font-size:13px;width:100%} .stats th{text-a
 .ranks{columns:2;font-size:14px}
 .pair{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .pn{margin:0;font-weight:700;color:var(--cy)} .mini{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.sub .grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:3px 0} .gl{font-size:11px;color:var(--muted);min-width:7.5em;font-family:var(--mono)}
+.sub .chip{font-size:12.5px;padding:1px 9px}
+.maplink{display:inline-block;margin:4px 0 8px;font-size:13px}
+svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+svg.map.small{margin:0;border:0;background:none}
+.ocean{fill:#0b1424;stroke:#24344f} .lat{fill:none;stroke:#1d2c44;stroke-dasharray:3 3} .eqt{fill:none;stroke:#4d6385;stroke-dasharray:4 3}
+.map path{stroke:#060a13;stroke-width:.5} .map .cty path:hover,.map .cty circle:hover{stroke:var(--ye);stroke-width:1.5} .dot{stroke:#060a13}
+.locator{max-width:520px}
+.rb .row,.fb .row{display:grid;grid-template-columns:150px 1fr 120px;gap:8px;align-items:center;margin:3px 0;font-size:13px}
+.rb .bar{background:#111a2b;height:14px;border-radius:3px;overflow:hidden} .rb .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg))}
+.fb .two{display:flex;flex-direction:column;gap:2px} .fb .two span{display:block;height:8px;border-radius:2px} .fb .p{background:var(--ye)} .fb .c{background:var(--cy)}
+.rb .v,.fb .v,.bf .v{font-family:var(--mono);text-align:right;font-size:12.5px}
+.bf .row{display:grid;grid-template-columns:150px 1fr 1fr 70px;gap:0 6px;align-items:center;margin:3px 0;font-size:13px}
+.bf .l{display:flex;justify-content:flex-end;background:#111a2b;height:14px} .bf .l span{background:var(--mg);height:100%} .bf .r{background:#111a2b;height:14px} .bf .r span{display:block;background:var(--cy);height:100%}
+.wr{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:center}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tops.sm2 li{grid-template-columns:110px 1fr 44px;font-size:12.5px;margin:1px 0} .gd{font-size:12.5px;margin:2px 0}
+table.wide{max-width:760px} .wide th,.wide td{white-space:nowrap} .tq td{text-align:center;font-family:var(--mono)} .tq tr:first-child th{text-align:center;color:var(--ye)}
 .src{font-size:13px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line)} .src li{margin:3px 0}
-@media (max-width:560px){.bars .row{grid-template-columns:92px 1fr}.tops li{grid-template-columns:20px 96px 1fr 48px}.pgrid{grid-template-columns:1fr}.ranks{columns:1}.sub{top:48px}}
+@media (max-width:560px){.rb .row,.fb .row{grid-template-columns:92px 1fr 84px}.bf .row{grid-template-columns:92px 1fr 1fr 52px}.gl{min-width:100%}.bars .row{grid-template-columns:92px 1fr}.tops li{grid-template-columns:20px 96px 1fr 48px}.pgrid{grid-template-columns:1fr}.ranks{columns:1}}
 </style></head><body><main>
 <p class="back"><a href="../#graph">← 演習トップ（グラフ）</a></p>
 <p class="kicker">GEOGRA // KUSE-GRAPH DECODER</p>
 <h1>クセグラフ判別</h1>
-<p class="lead">共通テストで国名を伏せて出るグラフを、国ごとの「フック」（決め手）で読み解くページ。37か国を同じ目盛りで並べて比べられる。「国名を隠す」を押すと順番が入れ替わり、国名を当てる練習になる。</p>
+<p class="lead">共通テストで国名を伏せて出るグラフを、国ごとの「フック」（決め手）で読み解くページ。55か国を同じ目盛りで並べて比べられる。センター試験2009年度〜共通テスト2026年度の本試験・追試験で国別の統計が出た型をまとめ、「地図」タブでは指標ごとの階級区分図から国のページへ飛べる。「国名を隠す」を押すと順番が入れ替わり、国名を当てる練習になる。</p>
 <div class="tabs" role="tablist">
 <button role="tab" type="button" data-tab="t" data-href="t/climate">グラフの種類<span class="en">BY GRAPH</span></button>
 <button role="tab" type="button" data-tab="c" data-href="c">国<span class="en">BY COUNTRY</span></button>
 <button role="tab" type="button" data-tab="pairs" data-href="pairs">見分けペア<span class="en">PAIRS</span></button>
+<button role="tab" type="button" data-tab="m" data-href="m/gni">地図<span class="en">MAP</span></button>
 </div>
 <div id="view" role="tabpanel"></div>
 <section class="src"><h2>出典と注意</h2><ul>
@@ -101,8 +122,14 @@ table.stats{border-collapse:collapse;font-size:13px;width:100%} .stats th{text-a
 <li>人口ピラミッド・出生率・死亡率・合計特殊出生率: 国連「World Population Prospects 2024」（2023年の推計）。</li>
 <li>都市人口率・1人当たりGNI・産業別就業者・輸出品目・輸出額: 世界銀行 World Development Indicators（データ更新 __WBUP__、取得 2026-12-13）。原則2025年で、別の年の値には年を付けた。</li>
 <li>発電構成・一次エネルギー・化石燃料の生産: Our World in Data「energy-data」（元は Ember と Energy Institute「Statistical Review of World Energy」）。</li>
-<li>農畜産物: FAOSTAT（2023年、Our World in Data 経由）。</li>
-<li>過去問の出題例: センター試験 地理B 2018年・2020年本試験の問題冊子と、リポジトリ内の分析メモ（research/past_paper_analysis.md：共通テスト2025・2026年本試験）。</li>
+<li>農畜産物: FAOSTAT（2023年。大麦・じゃがいも・キャッサバ・なつめやしは2024年。Our World in Data 経由）。茶・天然ゴム・木材は国別の表を取れなかったので載せていない。</li>
+<li>鉱産資源: 米国地質調査所（USGS）「Mineral Commodity Summaries 2026」（2025年の推定値）。</li>
+<li>乳児死亡率・平均寿命・観光・森林・水資源・漁業と養殖・移民と送金・GDPの産業別構成・研究開発・特許・インターネット・女性の労働力率・ジニ係数など: 世界銀行 World Development Indicators（同上）。</li>
+<li>CO2排出量: Global Carbon Budget（Our World in Data の co2-data 経由）。化石燃料の生産と消費: Energy Institute（Our World in Data 経由）。</li>
+<li>宗教・貿易相手国・主な輸出品・家計に占める食料の割合: CIA「The World Factbook」（パブリックドメイン。factbook.json 経由）。</li>
+<li>人口の純移動率: 国連「World Population Prospects 2024」。</li>
+<li>世界地図: Natural Earth 1:110m（パブリックドメイン）を Equal Earth 図法で描いた。シンガポールは点で示した。</li>
+<li>過去問の出題例: センター試験 地理B 2009〜2020年度（本試験・追試験）と共通テスト2021〜2026年度（本試験・追試験・試作問題）を、大学入試センター「試験問題評価委員会報告書」、問題冊子、予備校・個人の解説サイトで1問ずつ確かめた。一覧は research/kuse_coverage.md。</li>
 <li>順位や割合は年によって変わる。ここでの数値は「傾向」として覚え、本番では選択肢どうしの大小で判断すること。</li>
 </ul></section>
 </main>
@@ -112,12 +139,16 @@ table.stats{border-collapse:collapse;font-size:13px;width:100%} .stats th{text-a
 """
 
 
+TYPES = ['climate', 'pyramid', 'birthdeath', 'health', 'urban', 'migration', 'employ', 'industry', 'farm', 'agri', 'elec', 'prim',
+         'fossil', 'fuelbal', 'mineral', 'export', 'trade', 'tourism', 'co2', 'env', 'fish', 'religion', 'living', 'rank', 'table']
+
+
 def build(docs):
     d = json.load(open(os.path.join(HERE, 'data', 'kuse', 'kuse.json'), encoding='utf-8'))
     hooks = json.load(open(os.path.join(ROOT, 'practice', 'kuse', 'hooks.json'), encoding='utf-8'))
     missing = [c for c in d['order'] if c not in hooks['countries']]
     assert not missing, f'hooks.json にない国: {missing}'
-    data = {k: d[k] for k in ('countries', 'order', 'pop', 'energy', 'fossil', 'wb', 'fao', 'climate')}
+    data = {k: d[k] for k in ('countries', 'order', 'pop', 'energy', 'fossil', 'wb', 'fao', 'climate', 'fb', 'co2', 'fuelbal', 'minerals', 'map')}
     data['hooks'] = hooks
     data['other_names'] = OTHER
     data['fao_ja'] = FAO_JA
@@ -133,6 +164,8 @@ def build(docs):
     page = PAGE.replace('__WBUP__', d['wb_meta'].get('lastupdated') or '')
     page = page.replace('__VD__', ver('data.js')).replace('__VA__', ver('app.js'))
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
+    missing = [t for t in TYPES if t not in hooks['types']]
+    assert not missing, f'hooks.json にない種類: {missing}'
     return {'countries': len(d['order']), 'pairs': len(hooks['pairs']), 'types': list(hooks['types'])}
 
 
