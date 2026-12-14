@@ -26,13 +26,15 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .q.ng .mark .ng{background:var(--bad);color:#fff;border-color:var(--bad)}
 .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .hide{display:none}
+.note{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15px}
+.note summary{cursor:pointer;font-weight:700} .note ul{padding-left:1.2em;margin:4px 0} .note p{margin:10px 0 2px}
 .src{font-size:13px;color:var(--muted)} .src ul{padding-left:1.2em}
 </style>
 <link rel="stylesheet" href="../neo.css">
 <style>.bar{background:rgba(6,10,19,.92)!important} .q{border-color:var(--line)} .ctl button{background:var(--bg2)!important}</style></head><body><main>
 <p class="back"><a href="../">← 演習の一覧へ</a></p>
 <h1>共テ地理 重要知識一問一答</h1>
-<div class="intro"><p>共テ地理（地理総合・地理探究）の頻出分野を分けて416問。Q1〜Q116が最初の9分野、Q117〜Q416がその続きと、環境問題・地誌（地域別）を厚くした追加分。用語だけでなく「なぜそうなるか」と統計の順位・傾向を問う。</p>
+<div class="intro"><p>共テ地理（地理総合・地理探究）の頻出分野を分けて716問。Q1〜Q116が最初の9分野、Q117〜Q416がその続きと、環境問題・地誌（地域別）を厚くした追加分。Q417〜Q716は、間違えやすい都市人口率・コナーベーション・地形断面図を「補強」として厚くし（各分野の最初に要点まとめ付き）、ほかの分野も足した追加分。用語だけでなく「なぜそうなるか」と統計の順位・傾向を問う。</p>
 <ul>
 <li>「理由」を問う問題は、解説のキーワード（気圧帯・海流・地形・立地条件など）が2つ以上入っていれば正解とする。</li>
 <li>統計の順位は年によって入れ替わる。順位そのものより「上位にどの地域の国が並ぶか」「なぜその国が多いか」で覚える。統計を使った問題には年と出典を付けた（一覧は末尾）。</li>
@@ -40,14 +42,14 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 </ul>
 <p>答えは「答えを見る」で開く。開いたら自分で○か×を付けておくと、このブラウザに保存され、あとで×の問題だけを解き直せる。</p></div>
 <div class="bar">
-<label>分野 <select id="field"><option value="">全分野</option><option value="自然環境・気候">自然環境・気候</option><option value="地形">地形</option><option value="農林水産業">農林水産業</option><option value="鉱工業・エネルギー">鉱工業・エネルギー</option><option value="人口・都市">人口・都市</option><option value="村落・生活文化・民族・宗教">村落・生活文化・民族・宗教</option><option value="交通・通信・貿易">交通・通信・貿易</option><option value="地図・GIS・地域調査・防災">地図・GIS・地域調査・防災</option><option value="地誌">地誌</option><option value="環境問題・持続可能な開発">環境問題・持続可能な開発</option></select></label>
-<label>範囲 <select id="part"><option value="">全問</option><option value="base">Q1〜Q116</option><option value="add">Q117〜</option></select></label>
+<label>分野 <select id="field"><option value="">全分野</option><option value="自然環境・気候">自然環境・気候</option><option value="地形">地形</option><option value="農林水産業">農林水産業</option><option value="鉱工業・エネルギー">鉱工業・エネルギー</option><option value="人口・都市">人口・都市</option><option value="村落・生活文化・民族・宗教">村落・生活文化・民族・宗教</option><option value="交通・通信・貿易">交通・通信・貿易</option><option value="地図・GIS・地域調査・防災">地図・GIS・地域調査・防災</option><option value="地誌">地誌</option><option value="環境問題・持続可能な開発">環境問題・持続可能な開発</option><option value="補強：都市人口率">補強：都市人口率</option><option value="補強：コナーベーション・都市の形">補強：コナーベーション・都市の形</option><option value="補強：地形断面図・地形図読図">補強：地形断面図・地形図読図</option></select></label>
+<label>範囲 <select id="part"><option value="">全問</option><option value="base">Q1〜Q116</option><option value="add">Q117〜Q416</option><option value="add2">Q417〜</option></select></label>
 <label>表示 <select id="filter"><option value="all">全部</option><option value="ng">×だけ</option><option value="todo">まだ○×なし</option><option value="notok">○以外</option></select></label>
 <button id="closeall" type="button">答えを全部閉じる</button>
 <span id="score"></span>
 <button id="reset" type="button" style="margin-left:auto">○×を消す</button>
 </div>
-<nav class="nav"><a href="#s1">1. 自然環境・気候</a><a href="#s2">2. 地形</a><a href="#s3">3. 農林水産業</a><a href="#s4">4. 鉱工業・エネルギー</a><a href="#s5">5. 人口・都市</a><a href="#s6">6. 村落・生活文化・民族・宗教</a><a href="#s7">7. 交通・通信・貿易</a><a href="#s8">8. 地図・GIS・地域調査・防災</a><a href="#s9">9. 地誌</a><a href="#s10">10. 自然環境・気候 その2</a><a href="#s11">11. 地形 その2</a><a href="#s12">12. 農林水産業 その2</a><a href="#s13">13. 鉱工業・エネルギー その2</a><a href="#s14">14. 人口・都市 その2</a><a href="#s15">15. 村落・生活文化・民族・宗教 その2</a><a href="#s16">16. 交通・通信・貿易 その2</a><a href="#s17">17. 地図・GIS・地域調査・防災 その2</a><a href="#s18">18. 環境問題・持続可能な開発</a><a href="#s19">19. 地誌（アジア・アフリカ）</a><a href="#s20">20. 地誌（ヨーロッパ・ロシア・南北アメリカ・オセアニア）</a></nav>
+<nav class="nav"><a href="#s1">1. 自然環境・気候</a><a href="#s2">2. 地形</a><a href="#s3">3. 農林水産業</a><a href="#s4">4. 鉱工業・エネルギー</a><a href="#s5">5. 人口・都市</a><a href="#s6">6. 村落・生活文化・民族・宗教</a><a href="#s7">7. 交通・通信・貿易</a><a href="#s8">8. 地図・GIS・地域調査・防災</a><a href="#s9">9. 地誌</a><a href="#s10">10. 自然環境・気候 その2</a><a href="#s11">11. 地形 その2</a><a href="#s12">12. 農林水産業 その2</a><a href="#s13">13. 鉱工業・エネルギー その2</a><a href="#s14">14. 人口・都市 その2</a><a href="#s15">15. 村落・生活文化・民族・宗教 その2</a><a href="#s16">16. 交通・通信・貿易 その2</a><a href="#s17">17. 地図・GIS・地域調査・防災 その2</a><a href="#s18">18. 環境問題・持続可能な開発</a><a href="#s19">19. 地誌（アジア・アフリカ）</a><a href="#s20">20. 地誌（ヨーロッパ・ロシア・南北アメリカ・オセアニア）</a><a href="#s21">21. 補強：都市人口率</a><a href="#s22">22. 補強：コナーベーション・都市の形</a><a href="#s23">23. 補強：地形断面図・地形図読図</a><a href="#s24">24. 自然環境・気候 その3</a><a href="#s25">25. 地形 その3</a><a href="#s26">26. 農林水産業 その3</a><a href="#s27">27. 鉱工業・エネルギー その3</a><a href="#s28">28. 人口・都市 その3</a><a href="#s29">29. 村落・生活文化・民族・宗教 その3</a><a href="#s30">30. 交通・通信・貿易 その3</a><a href="#s31">31. 地誌 その3</a><a href="#s32">32. 環境問題・持続可能な開発 その2</a><a href="#s33">33. 地図・GIS・地域調査・防災 その3</a></nav>
 <p id="empty" class="intro" hidden>この条件に当てはまる問題はない。</p>
 <section id="s1" data-field="自然環境・気候" data-part="base"><h2>1. 自然環境・気候（Q1〜Q14）</h2>
 <p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
@@ -1753,6 +1755,1319 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 <div class="qt"><span class="no">Q416</span>カナダ北部に住む先住民を何というか。また、1999年にその人々の自治のためにつくられた準州は何か。</div>
 <div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
 <div class="ans" hidden><span class="no">A416</span>イヌイット。ヌナブト準州。</div>
+</li></ol></section><section id="s21" data-field="補強：都市人口率" data-part="add2"><h2>21. 補強：都市人口率（Q417〜Q456）</h2>
+<details class="note" open><summary>要点まとめ（先に読む）</summary><p><b>都市人口率は「都市の定義」しだい</b></p>
+<ul>
+<li>総人口のうち都市に住む人の割合。何を都市とするか（人口の規模、人口密度、市かどうか）は国ごとに違うので、国どうしの比較は目安にとどめる。</li>
+<li>日本の値は「市部に住む人の割合」。町村が合併して市になると上がる。市部人口の割合は1950年37.3％→1960年63.3％（昭和の大合併）→2000年78.7％→2005年86.3％→2010年90.7％（平成の大合併）。</li>
+<li>人が実際に密集して住む人口集中地区（DID）の人口は総人口の70.0％、面積は国土の3.5％（2020年国勢調査）。</li>
+</ul>
+<p><b>世界と地域の傾向（国連「世界都市化予測」2018年版）</b></p>
+<ul>
+<li>世界：1950年30％→2018年55％→2050年68％（予測）。都市人口は2018年に約42億人。</li>
+<li>地域別（2018年）：北アメリカ82％、ラテンアメリカ81％、ヨーロッパ74％、オセアニア68％、アジア約50％、アフリカ43％。</li>
+<li>都市人口の数ではアジアが世界の54％。2018〜2050年の都市人口の増加の35％を、インド・中国・ナイジェリアの3か国が占める。</li>
+</ul>
+<p><b>国の見分け方（散布図・推移グラフ・階級区分図で使う）</b></p>
+<ul>
+<li>先進国：おおむね75％以上。早くから高く、近年は横ばい。主要先進国ではイタリアが約70％とやや低い。</li>
+<li>ラテンアメリカ：所得のわりに高い（アルゼンチン・ウルグアイは90％超）。大土地所有制で農村に土地を持てない人が多く、早くから大都市へ人が流れた。首位都市とスラムが目立つ。</li>
+<li>南アジア・サハラ以南アフリカ：低い（インド・バングラデシュ・ケニア・エチオピアは40％未満）。農業で働く人が多い。ただし都市人口の増え方は大きい。</li>
+<li>中国：改革開放の後に急上昇し、2011年ごろ50％を超え、2021年に約63％。</li>
+<li>西アジアの産油国：高い（サウジアラビア約85％、クウェート100％）。乾燥して農業に向く土地が少なく、人が都市に集まる。</li>
+<li>オーストラリア・カナダ：国土は広く人口密度は低いのに、人口が沿岸の大都市に集まるので80％台。</li>
+<li>都市国家のシンガポールは100％。</li>
+</ul>
+<p><b>数字の新旧に注意</b></p>
+<ul>
+<li>教科書や共テの資料は、国連2018年版の各国定義による値が多い（このページの国別の値は、それをもとにしたCIA『World Factbook』の2021年値）。世界銀行の2025年の値ではトルコ約90％、タイ約63％など、それより高くなった国がある。</li>
+<li>国連の2025年版は、人口の規模と密度だけで全世界を同じ基準で分ける新しい方法（都市化度）に変わり、世界の人口の45％が都市、36％が町、19％が農村とされた。各国の定義で合計すると58％。</li>
+</ul></details>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="417">
+<div class="qt"><span class="no">Q417</span>日本の都市人口率は、何に住む人の割合として計算されているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A417</span>市部（市の区域）。市の中には農地や山林も含まれるので、実際に都市的な地域に住む人の割合より高く出る。</div>
+</li><li class="q" data-n="418">
+<div class="qt"><span class="no">Q418</span>日本の市部人口の割合が、1950年の約37％から1960年に約63％へ急に上がった主な理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A418</span>昭和の大合併（1950年代）で町村が合併して市になり、市部の人口が増えたから。戦後の都市への人口移動も加わった。</div>
+</li><li class="q" data-n="419">
+<div class="qt"><span class="no">Q419</span>日本の市部人口の割合が、2000年の78.7％から2010年に90.7％へ上がった主な理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A419</span>平成の大合併（2000年代）で多くの町村が市に合併されたから。都市化が急に進んだわけではない。</div>
+</li><li class="q" data-n="420">
+<div class="qt"><span class="no">Q420</span>国勢調査の人口集中地区（DID）とは、どのような基準で決められた地区か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A420</span>人口密度が1km²あたり4,000人以上の基本単位区（国勢調査の小さな集計区域）が隣り合い、合わせて人口5,000人以上になる地区。市町村の境界ではなく、人が実際に密集して住んでいる範囲を表す。</div>
+</li><li class="q" data-n="421">
+<div class="qt"><span class="no">Q421</span>2020年の国勢調査で、人口集中地区に住む人は日本の総人口のおよそ何％か。また、その面積は国土のおよそ何％か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A421</span>約70％（2020年は70.0％）。面積は国土の約3.5％。人口の7割が国土の3.5％に住んでいる。</div>
+</li><li class="q" data-n="422">
+<div class="qt"><span class="no">Q422</span>日本の市部人口の割合（90％超）と人口集中地区の人口割合（約70％）に差があるのはなぜか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A422</span>合併で山村や農村まで市になったため、市部の中に人口の少ない農山村が多く含まれるから。都市化の実態は人口集中地区のほうが表している。</div>
+</li><li class="q" data-n="423">
+<div class="qt"><span class="no">Q423</span>国連の推計で、世界の都市人口率は1950年と2018年にそれぞれおよそ何％か。2050年には何％になると予測されているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A423</span>1950年は約30％、2018年は約55％。2050年には約68％と予測されている（国連「世界都市化予測」2018年版）。</div>
+</li><li class="q" data-n="424">
+<div class="qt"><span class="no">Q424</span>2018年の世界の都市人口はおよそ何人か。また、世界の都市人口の半分以上が住む大陸はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A424</span>約42億人。アジア（世界の都市人口の54％）。アジアは都市人口率が約50％でも、人口が多いので都市人口の数が最大になる。</div>
+</li><li class="q" data-n="425">
+<div class="qt"><span class="no">Q425</span>2018年の地域別の都市人口率で、最も高い地域と最も低い地域を、値とともに答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A425</span>最も高いのは北アメリカ（82％）、最も低いのはアフリカ（43％）。</div>
+</li><li class="q" data-n="426">
+<div class="qt"><span class="no">Q426</span>ラテンアメリカとヨーロッパでは、2018年の都市人口率はどちらが高いか。それぞれおよその値も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A426</span>ラテンアメリカ（81％）のほうがヨーロッパ（74％）より高い。所得の高さと都市人口率が一致しない典型例。</div>
+</li><li class="q" data-n="427">
+<div class="qt"><span class="no">Q427</span>ラテンアメリカの国々で、所得水準のわりに都市人口率が高い理由を、農村の土地の持ち方に触れて説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A427</span>大土地所有制（大農園）のため、農村の多くの人が自分の土地を持てず、仕事を求めて早くから大都市に移り住んだから。農業が機械化され、農村で働く人が少なくて済むことも理由。大都市にはスラムが広がり、首位都市に人口が集中しやすい。</div>
+</li><li class="q" data-n="428">
+<div class="qt"><span class="no">Q428</span>1人当たりの所得がそれほど変わらないブラジルとタイでは、都市人口率はどちらが高いか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A428</span>ブラジル（約87％）。タイは約52％（いずれも2021年）。所得が同じくらいでも、ラテンアメリカは都市人口率が高く、東南アジアは低めになる。</div>
+</li><li class="q" data-n="429">
+<div class="qt"><span class="no">Q429</span>インドやバングラデシュの都市人口率はおよそ何％台か。低い理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A429</span>30％台（2021年はインド約35％、バングラデシュ約39％）。農業で働く人が多く、多くの人が農村に住んでいるから。</div>
+</li><li class="q" data-n="430">
+<div class="qt"><span class="no">Q430</span>2018〜2050年に都市人口が多く増えると予測される上位3か国を答えよ。また、3か国でその期間の世界の都市人口の増加の何％を占めるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A430</span>インド・中国・ナイジェリア。3か国で約35％を占める。インドは約4億1,600万人増えると予測された。</div>
+</li><li class="q" data-n="431">
+<div class="qt"><span class="no">Q431</span>インドの都市人口率は低いのに、都市人口の増加数は世界で最大級と予測されている。この2つが矛盾しない理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A431</span>総人口が非常に多いので、都市人口率が低くても、率が少し上がるだけで都市に住む人の数は大きく増えるから。率（割合）と数（絶対値）を区別すること。</div>
+</li><li class="q" data-n="432">
+<div class="qt"><span class="no">Q432</span>中国の都市人口率が50％を超えたのはいつごろか。急上昇した背景も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A432</span>2011年ごろ。1978年からの改革開放で沿岸部に工場が集まり、内陸の農村から大量の人が都市へ働きに出たから。2021年には約63％になった。</div>
+</li><li class="q" data-n="433">
+<div class="qt"><span class="no">Q433</span>中国で、農村から都市へ働きに出ても都市の戸籍を持てない出稼ぎ労働者を何というか。その背景にある制度は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A433</span>農民工。戸籍が農村戸籍と都市戸籍に分けられている戸籍制度のため、都市に住んでも教育や社会保障を都市住民と同じように受けにくい。</div>
+</li><li class="q" data-n="434">
+<div class="qt"><span class="no">Q434</span>サウジアラビアやクウェートなど西アジアの産油国で、都市人口率が高い理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A434</span>国土の大部分が砂漠で農業に向く土地が少なく、人々が水を得られる都市に集まって住むから。石油の収入で都市に雇用や住宅が整い、外国人労働者の多くも都市で働く。</div>
+</li><li class="q" data-n="435">
+<div class="qt"><span class="no">Q435</span>オーストラリアは人口密度が非常に低いのに、都市人口率が80％台後半と高い。その理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A435</span>内陸の大部分が乾燥地で人がほとんど住まず、人口がシドニー・メルボルンなど南東部を中心とした沿岸の大都市に集中しているから。人口密度が低いことと、都市人口率が高いことは両立する。</div>
+</li><li class="q" data-n="436">
+<div class="qt"><span class="no">Q436</span>都市人口率が100％の国の例を1つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A436</span>シンガポール（都市国家）。ほかにクウェートも100％（2021年）。</div>
+</li><li class="q" data-n="437">
+<div class="qt"><span class="no">Q437</span>日本・アメリカ合衆国・イギリス・ドイツ・フランス・イタリアのうち、都市人口率が最も低いのはどの国か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A437</span>イタリア（約71％）。ドイツ（約78％）も英仏（80％台）よりやや低い。日本は約92％、アメリカ約83％、イギリス約84％、フランス約81％（いずれも2021年）。</div>
+</li><li class="q" data-n="438">
+<div class="qt"><span class="no">Q438</span>都市人口率の推移のグラフで、1950年にすでに70％を超え、その後はほぼ横ばいの線は、どのような国のものと考えられるか。例も1つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A438</span>早くから工業化して都市化が進んだ先進国。例：イギリス。都市化がすでに進みきっているので、近年はほとんど伸びない。</div>
+</li><li class="q" data-n="439">
+<div class="qt"><span class="no">Q439</span>都市人口率の推移のグラフで、1980年代から急に上がり、2020年代に60％を超えた線は、中国・インド・ブラジル・日本のどれか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A439</span>中国。</div>
+</li><li class="q" data-n="440">
+<div class="qt"><span class="no">Q440</span>中国・インド・ブラジル・日本のうち、都市人口率が2020年代でも40％未満なのはどれか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A440</span>インド（約35％）。</div>
+</li><li class="q" data-n="441">
+<div class="qt"><span class="no">Q441</span>エジプトの都市人口率は約43％と、アフリカの中でも高くはない。人口の大部分が住む地域と、都市人口率が低めの理由を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A441</span>ナイル川沿いの細長い流域と河口の三角州（ナイルデルタ）に人口の大部分が住む。その多くはナイル川の水を使って農業を営む農村に住んでいるから。</div>
+</li><li class="q" data-n="442">
+<div class="qt"><span class="no">Q442</span>メガシティとは、人口がどれくらい以上の都市（都市圏）をいうか。2018年には世界に何都市あったか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A442</span>人口1,000万人以上。2018年は33都市（2030年には43都市と予測された）。</div>
+</li><li class="q" data-n="443">
+<div class="qt"><span class="no">Q443</span>国連の2018年版の推計で、世界最大の都市（都市圏）はどこか。その人口はおよそ何人か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A443</span>東京（約3,700万人）。2位デリー（約2,900万人）、3位シャンハイ（約2,600万人）。</div>
+</li><li class="q" data-n="444">
+<div class="qt"><span class="no">Q444</span>国連の2025年版の推計で、世界最大の都市とされたのはどこか。2位と3位も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A444</span>1位ジャカルタ（約4,200万人）、2位ダッカ、3位東京（約3,300万人）。上位10都市のうちアジア以外はカイロだけ。</div>
+</li><li class="q" data-n="445">
+<div class="qt"><span class="no">Q445</span>国連の2018年版と2025年版で東京の順位が下がった主な理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A445</span>2025年版から、都市の範囲を国ごとの行政区域ではなく、人口の規模と密度という全世界で同じ基準で決め直したから。東京の人口が急に減ったわけではない。基準が変わると順位も変わる例。</div>
+</li><li class="q" data-n="446">
+<div class="qt"><span class="no">Q446</span>国連の2025年版の新しい方法（都市化度）では、世界の人口は都市・町・農村にそれぞれ何％ずつ分かれるとされたか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A446</span>都市45％、町36％、農村19％（世界の人口82億人のうち）。</div>
+</li><li class="q" data-n="447">
+<div class="qt"><span class="no">Q447</span>国連の2025年版の新しい方法で「町」とされるのは、どのような基準を満たす地域か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A447</span>人口5,000人以上で、人口密度が1km²あたり300人以上の地域（都市の基準には届かないもの）。</div>
+</li><li class="q" data-n="448">
+<div class="qt"><span class="no">Q448</span>都市人口率の世界の階級区分図で、南アメリカ南部の90％以上の階級に入る国を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A448</span>アルゼンチン（約92％）とウルグアイ（約96％）。チリも約88％と高い（2021年）。</div>
+</li><li class="q" data-n="449">
+<div class="qt"><span class="no">Q449</span>アジアで都市人口率が約20％と特に低い国を1つ答えよ。また、その国の値が低い理由として、人口の分布以外に考えられることは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A449</span>スリランカ（約19％）。ネパールも約21％。スリランカは、都市として数える範囲が国の定義では狭く、それが値を低くしていると考えられる。都市の定義が国ごとに違う例。</div>
+</li><li class="q" data-n="450">
+<div class="qt"><span class="no">Q450</span>オセアニアで都市人口率が約13％と極端に低い国はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A450</span>パプアニューギニア（2021年に約13％）。山がちな地形で、多くの人が農村で自給的な農業を営む。</div>
+</li><li class="q" data-n="451">
+<div class="qt"><span class="no">Q451</span>1人当たりGNIと都市人口率の散布図で、両方とも高い右上に集まる国々と、両方とも低い左下に集まる国々は、それぞれどの地域の国か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A451</span>右上は西ヨーロッパ・北アメリカ・日本・オーストラリアなどの先進国。左下は南アジアやサハラ以南アフリカの国々。ラテンアメリカは「所得のわりに都市人口率が高い」位置に来る。</div>
+</li><li class="q" data-n="452">
+<div class="qt"><span class="no">Q452</span>発展途上国で都市人口が急に増える原因を、社会増と自然増の両方から説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A452</span>社会増：農村から仕事を求めて都市へ人が移り住む。自然増：都市に移った人の多くが若く、都市で子どもが生まれる（出生が死亡を上回る）。</div>
+</li><li class="q" data-n="453">
+<div class="qt"><span class="no">Q453</span>モンゴルは遊牧のイメージが強いが、都市人口率は約70％と高い。その理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A453</span>首都ウランバートルに人口が集中しているから（人口の半分近くが住む）。厳しい寒さや雪害（ゾド）で家畜を失った遊牧民が都市に移り住んだことも理由。</div>
+</li><li class="q" data-n="454">
+<div class="qt"><span class="no">Q454</span>アイスランドの都市人口率は90％を超える。その理由を、国土の自然環境と人口の分布から説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A454</span>国土の大部分が氷河や溶岩台地で人が住める土地が少なく、人口の多くが首都レイキャビク周辺の沿岸に集まっているから。</div>
+</li><li class="q" data-n="455">
+<div class="qt"><span class="no">Q455</span>ある国の都市人口率が、資料によって10ポイント以上違うことがある。考えられる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A455</span>資料によって、都市の定義、推計の方法、対象の年が違うから。例：タイは国連2018年版をもとにした値で約52％（2021年）、世界銀行の2025年の値で約63％。</div>
+</li><li class="q" data-n="456">
+<div class="qt"><span class="no">Q456</span>ケニアと南アフリカ共和国では、都市人口率はどちらが高いか。その理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A456</span>南アフリカ共和国（約68％）。ケニアは約29％（いずれも2021年）。南アフリカは鉱業や工業が発達し、ヨハネスブルクなどの都市に人口が集まる。ケニアは多くの人が農村で農業を営む。</div>
+</li></ol></section><section id="s22" data-field="補強：コナーベーション・都市の形" data-part="add2"><h2>22. 補強：コナーベーション・都市の形（Q457〜Q491）</h2>
+<details class="note" open><summary>要点まとめ（先に読む）</summary><p><b>似た用語の区別</b></p>
+<ul>
+<li>コナーベーション（連接都市）：もとは別々だった複数の都市の市街地が、広がるうちにつながって一続きになったもの。中心となる1つの大都市がなくてもよく、同じくらいの規模の都市が並ぶルール地方が典型。</li>
+<li>メトロポリス（巨大都市）：周りの広い地域に強い影響を及ぼす1つの大都市。</li>
+<li>大都市圏（都市圏）：中心都市と、そこへ通勤・通学する人が住む郊外をまとめた範囲。市街地がつながっているかではなく、人の動き（通勤・通学）で決まる。</li>
+<li>メガロポリス（巨帯都市）：いくつもの大都市圏が帯のように連なり、交通や通信で機能的に強く結びついた地域。地理学者ゴットマンが1961年にアメリカ北東部（ボストン〜ワシントンD.C.）を指して名付けた。日本では東京から大阪にかけての東海道メガロポリス。</li>
+<li>首位都市（プライメートシティ）：国内で人口や機能が飛び抜けて集中し、2位の都市を大きく上回る都市。</li>
+<li>世界都市：国境を越えて金融や企業活動の中枢を担う都市。</li>
+</ul>
+<p><b>コナーベーションの代表例</b></p>
+<ul>
+<li>ドイツのルール地方：エッセン、ドルトムント、デュースブルク、ボーフムなど。ルール炭田の石炭とライン川の水運をもとに鉄鋼業の都市がいくつも成長し、市街地がつながった。</li>
+<li>イギリス：マンチェスター周辺（綿工業）、バーミンガム周辺（鉄・金属工業）。「コナーベーション」という言葉自体が、イギリスのゲデスが1915年に使ったもの。</li>
+<li>オランダのランドスタット：アムステルダム・ロッテルダム・ハーグ・ユトレヒトが環状に並び、中央に農地や緑地の「グリーンハート」を残す。</li>
+<li>日本：京浜（東京〜川崎〜横浜）、阪神（大阪〜尼崎〜神戸）。北九州市は1963年に門司・小倉・戸畑・八幡・若松の5市が合併してできた。</li>
+</ul>
+<p><b>共テでの見分け方</b></p>
+<ul>
+<li>「同じくらいの規模の都市が連なる」「炭田や工業をもとに成長した」→コナーベーション。</li>
+<li>「大都市圏が帯状に連なる」「交通・情報で結びつく」→メガロポリス。</li>
+<li>「1つの都市に極端に集中」→首位都市。</li>
+<li>地形図や空中写真では、建物の密集地（市街地）が市町村の境界をまたいで途切れずに続いているかどうかで判断する。</li>
+</ul>
+<p><b>都市の内部構造のモデル</b></p>
+<ul>
+<li>同心円モデル（バージェス）：都心から外へ、中心業務地区→漸移地帯（推移地帯）→労働者住宅地帯→中流住宅地帯→通勤者住宅地帯と輪のように並ぶ。シカゴがもと。</li>
+<li>扇形モデル（ホイト）：交通路に沿って、同じ種類の土地利用が扇形に伸びる。</li>
+<li>多核心モデル（ハリスとウルマン）：都心のほかにも、いくつもの核（副都心、工業地区など）ができる。</li>
+</ul></details>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="457">
+<div class="qt"><span class="no">Q457</span>コナーベーションとメガロポリスの違いを、都市どうしの結びつき方に注目して説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A457</span>コナーベーションは、複数の都市の市街地が物理的につながって一続きになったもの。メガロポリスは、いくつもの大都市圏が帯状に連なり、市街地が途切れていても交通・通信や経済で機能的に強く結びついた地域。規模もメガロポリスのほうがはるかに大きい。</div>
+</li><li class="q" data-n="458">
+<div class="qt"><span class="no">Q458</span>コナーベーションと大都市圏（都市圏）の違いを、範囲の決め方に注目して説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A458</span>コナーベーションは市街地（建物の密集地）がつながっているかで決まる。大都市圏は、中心都市に通勤・通学する人の割合など、人の動きで範囲が決まる。</div>
+</li><li class="q" data-n="459">
+<div class="qt"><span class="no">Q459</span>ドイツのルール地方のコナーベーションを構成する都市を3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A459</span>エッセン、ドルトムント、デュースブルク（ほかにボーフム、ゲルゼンキルヒェンなど）。</div>
+</li><li class="q" data-n="460">
+<div class="qt"><span class="no">Q460</span>ルール地方で、同じくらいの規模の都市がいくつも成長してつながった理由を、資源と輸送の面から説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A460</span>ルール炭田の石炭が各地で掘られ、その近くに鉄鋼業などの工業都市がいくつも生まれたから。ライン川やその支流・運河の水運で、鉄鉱石や製品を安く運べたことも成長を支えた。1つの中心都市ではなく、炭田の上に同じくらいの都市が並んだ。</div>
+</li><li class="q" data-n="461">
+<div class="qt"><span class="no">Q461</span>ライン川とルール川の合流点にあり、世界最大級の内陸港を持つルール地方の都市はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A461</span>デュースブルク。</div>
+</li><li class="q" data-n="462">
+<div class="qt"><span class="no">Q462</span>ルール地方は、炭鉱の閉山や鉄鋼業の縮小のあと、どのように変わってきたか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A462</span>炭鉱は2018年までにすべて閉山し、鉄鋼業も縮小した。跡地は大学・研究機関、サービス業、物流、文化施設などに転換され、エッセンのツォルフェアアイン炭鉱業遺産群は世界遺産になっている。</div>
+</li><li class="q" data-n="463">
+<div class="qt"><span class="no">Q463</span>イギリスで、綿工業を中心に周りの都市の市街地がつながってできたコナーベーションの中心都市はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A463</span>マンチェスター（グレーターマンチェスター）。産業革命期に綿工業で発展した。</div>
+</li><li class="q" data-n="464">
+<div class="qt"><span class="no">Q464</span>イギリスで、バーミンガムを中心とするコナーベーションの地域名と、そこで19世紀に発達した工業を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A464</span>ウェストミッドランズ。鉄・金属工業（周辺は石炭と鉄鉱石を産し「ブラックカントリー」と呼ばれた）。</div>
+</li><li class="q" data-n="465">
+<div class="qt"><span class="no">Q465</span>「コナーベーション」という言葉を最初に使った人物と、その国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A465</span>パトリック・ゲデス（イギリス、1915年）。</div>
+</li><li class="q" data-n="466">
+<div class="qt"><span class="no">Q466</span>オランダのランドスタットを構成する4つの大都市を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A466</span>アムステルダム、ロッテルダム、ハーグ、ユトレヒト。</div>
+</li><li class="q" data-n="467">
+<div class="qt"><span class="no">Q467</span>ランドスタットの中央に残された農地や緑地を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A467</span>グリーンハート。</div>
+</li><li class="q" data-n="468">
+<div class="qt"><span class="no">Q468</span>オランダの首都と、国会や政府機関が置かれている都市を、それぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A468</span>首都はアムステルダム。国会や政府機関はハーグにある。</div>
+</li><li class="q" data-n="469">
+<div class="qt"><span class="no">Q469</span>ランドスタットの都市の並び方は、ルール地方のコナーベーションとどう違うか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A469</span>ルール地方は炭田の上に都市が帯状に密集してつながったが、ランドスタットは大都市が環状（リング状）に並び、中央に緑地を残して都市どうしの間を空ける計画が取られている。</div>
+</li><li class="q" data-n="470">
+<div class="qt"><span class="no">Q470</span>京浜のコナーベーションを構成する3つの都市を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A470</span>東京、川崎、横浜。</div>
+</li><li class="q" data-n="471">
+<div class="qt"><span class="no">Q471</span>阪神のコナーベーションを構成する主な都市を、大阪と神戸以外に2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A471</span>尼崎、西宮（ほかに芦屋など）。</div>
+</li><li class="q" data-n="472">
+<div class="qt"><span class="no">Q472</span>北九州市は1963年に5つの市が合併してできた。5つの市を答えよ。また、この合併がコナーベーションの例とされる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A472</span>門司、小倉、戸畑、八幡、若松。洞海湾の周りなどで別々に工業都市として発展した5市の市街地がつながっていて、それを1つの市にまとめたから。</div>
+</li><li class="q" data-n="473">
+<div class="qt"><span class="no">Q473</span>北九州に官営八幡製鉄所が建設された（1901年操業）理由を、原料の面から2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A473</span>近くの筑豊炭田から石炭を得やすかったこと。中国（大冶）からの鉄鉱石の輸入に便利な港があったこと。</div>
+</li><li class="q" data-n="474">
+<div class="qt"><span class="no">Q474</span>「メガロポリス」という言葉で、アメリカ北東部の都市の連なりを名付けた地理学者と、その年を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A474</span>ゴットマン（フランスの地理学者）。1961年。</div>
+</li><li class="q" data-n="475">
+<div class="qt"><span class="no">Q475</span>アメリカのメガロポリスに含まれる主な大都市を、北から順に5つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A475</span>ボストン、ニューヨーク、フィラデルフィア、ボルティモア、ワシントンD.C.。</div>
+</li><li class="q" data-n="476">
+<div class="qt"><span class="no">Q476</span>日本の東海道メガロポリスの範囲と、その都市どうしを結ぶ主な交通を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A476</span>東京から名古屋を経て大阪・神戸（京阪神）にかけての帯状の地域。東海道新幹線や東名・名神高速道路が都市どうしを結ぶ。</div>
+</li><li class="q" data-n="477">
+<div class="qt"><span class="no">Q477</span>メトロポリスとはどのような都市か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A477</span>周りの広い地域に政治・経済・文化の面で強い影響を及ぼす、規模の大きい中心都市。</div>
+</li><li class="q" data-n="478">
+<div class="qt"><span class="no">Q478</span>大都市圏（都市圏）の範囲を決めるときに、主な基準とするものは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A478</span>中心都市へ通勤・通学する人の割合（人の動き）。</div>
+</li><li class="q" data-n="479">
+<div class="qt"><span class="no">Q479</span>発展途上国で首位都市が生まれやすい理由を、歴史と経済の面から説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A479</span>植民地時代に、宗主国との貿易の拠点となった港町や首都に、行政・経済・交通の機能が集められたから。独立後も投資や雇用がその都市に集中し、国内の他の地域の開発が遅れたため、農村から人が集まり続けた。</div>
+</li><li class="q" data-n="480">
+<div class="qt"><span class="no">Q480</span>ドイツやアメリカ合衆国、オーストラリアで首位都市が見られず、同じくらいの規模の大都市が国内にいくつもある理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A480</span>ドイツは長く小さな国に分かれていた歴史と連邦制で、各地の州都に機能が分散している。アメリカは国土が広く連邦制で、政治（ワシントンD.C.）と経済（ニューヨーク）の中心も分かれている。オーストラリアも州ごとに州都が発達し、シドニーとメルボルンが並ぶ。</div>
+</li><li class="q" data-n="481">
+<div class="qt"><span class="no">Q481</span>地形図や空中写真を見て、ある地域をコナーベーションと判断する手がかりは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A481</span>建物の密集地（市街地）や道路網が、市町村の境界をまたいで途切れずに続いていること。</div>
+</li><li class="q" data-n="482">
+<div class="qt"><span class="no">Q482</span>都市の内部構造を、都心から外に向かって輪のように異なる地帯が並ぶ形で表したモデルを何というか。提唱者ともとになった都市も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A482</span>同心円モデル。バージェス。シカゴ（アメリカ合衆国）。</div>
+</li><li class="q" data-n="483">
+<div class="qt"><span class="no">Q483</span>同心円モデルで、中心業務地区のすぐ外側にあり、古い住宅や小さな工場が混ざる地帯を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A483</span>漸移地帯（推移地帯）。移民などが多く住み、インナーシティの問題が起こりやすい。</div>
+</li><li class="q" data-n="484">
+<div class="qt"><span class="no">Q484</span>交通路に沿って同じ種類の土地利用が扇形に伸びると考えたモデルを何というか。提唱者も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A484</span>扇形モデル。ホイト。</div>
+</li><li class="q" data-n="485">
+<div class="qt"><span class="no">Q485</span>都心のほかにも、副都心や工業地区など複数の核ができると考えたモデルを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A485</span>多核心モデル（ハリスとウルマン）。</div>
+</li><li class="q" data-n="486">
+<div class="qt"><span class="no">Q486</span>大都市の周りにあり、大都市と結びつきながら一定の役割を受け持つ都市を何というか。住宅地として発達したものを日本で何と呼ぶか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A486</span>衛星都市。住宅衛星都市はベッドタウンと呼ばれる。</div>
+</li><li class="q" data-n="487">
+<div class="qt"><span class="no">Q487</span>大都市の郊外にあるベッドタウンでは、昼夜間人口比率は100より大きいか小さいか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A487</span>100より小さい。昼は住民が大都市に通勤・通学して出ていき、昼間人口が夜間人口より少なくなるから。</div>
+</li><li class="q" data-n="488">
+<div class="qt"><span class="no">Q488</span>アメリカ合衆国で、郊外の高速道路の交差点付近にオフィスや商業施設が集まって生まれた、新しい都心を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A488</span>エッジシティ。</div>
+</li><li class="q" data-n="489">
+<div class="qt"><span class="no">Q489</span>中国の珠江デルタで、広州・深圳・東莞などの市街地がつながって巨大な都市域になった。その成長のきっかけとなった政策は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A489</span>1979〜80年に深圳・珠海などが経済特区に指定され、香港やマカオに近い条件を生かして外国企業の工場が集まった（改革開放政策）。</div>
+</li><li class="q" data-n="490">
+<div class="qt"><span class="no">Q490</span>インドネシアの首都ジャカルタと、周りのボゴール・デポック・タンゲラン・ブカシをまとめた大都市圏を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A490</span>ジャボデタベック。国連の2025年版の推計ではジャカルタが世界最大の都市とされた。</div>
+</li><li class="q" data-n="491">
+<div class="qt"><span class="no">Q491</span>職場と住宅が近く自然にも恵まれた都市として「田園都市」を提唱したイギリスの人物と、最初に建設された田園都市を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A491</span>エベネザー・ハワード。レッチワース（1903年に建設開始）。大ロンドン計画のニュータウンにも影響を与えた。</div>
+</li></ol></section><section id="s23" data-field="補強：地形断面図・地形図読図" data-part="add2"><h2>23. 補強：地形断面図・地形図読図（Q492〜Q531）</h2>
+<details class="note" open><summary>要点まとめ（先に読む）</summary><p><b>断面図を選ぶ手順</b></p>
+<ul>
+<li>①線分の両端の標高を読む。端の標高が合わない断面図をまず消す。線分の向き（A→BかB→Aか）も確かめる。</li>
+<li>②線分上で等高線が交わる順番を追い、山頂（高い所）と谷・鞍部（低い所）がいくつ、どの位置にあるかを数える。</li>
+<li>③等高線の間隔を見る。間隔が狭い所は急な斜面、広い所はゆるやかな斜面。断面図の傾きと合わせる。</li>
+<li>④計曲線（太い線）の数値で標高を確かめる。2万5千分の1は主曲線10m・計曲線50m、5万分の1は主曲線20m・計曲線100m。</li>
+<li>⑤川・湖や、等高線のない平らな所（低地・段丘面）を、断面図の平らな部分と対応させる。</li>
+</ul>
+<p><b>よくあるひっかけ</b></p>
+<ul>
+<li>縮尺の取り違え：主曲線の間隔を取り違えると、標高差を2倍か半分に読んでしまう。</li>
+<li>縦の誇張：断面図は縦を横より何倍にも引き伸ばすことが多い。見た目より実際の傾きはゆるい。</li>
+<li>左右反転：向きが逆の断面図が選択肢に入る。</li>
+<li>同じ数値の等高線が2本続けて現れる所は、山頂か谷底（鞍部）。どちらかは川や標高点で判断する。</li>
+<li>輪になった等高線の内側は普通は高いが、凹地の記号（等高線の内側に向けた短い線）があれば低い（火口やドリーネ）。</li>
+<li>等高線が低い方へ張り出すのが尾根、高い方へ食い込むのが谷。谷には川が流れ、等高線は川を横切るとき上流側にとがる。</li>
+</ul>
+<p><b>計算の型</b></p>
+<ul>
+<li>実際の距離＝地図上の長さ×縮尺の分母。面積は縦と横をそれぞれ実際の距離に直してからかける。</li>
+<li>勾配（傾き）＝標高差÷水平距離。水平距離500mで100m上がれば勾配は1/5（20％）。</li>
+<li>見通し：2地点を結ぶ直線より高い地点（尾根など）が間にあれば見えない。</li>
+</ul>
+<p><b>地形ごとの等高線と断面</b></p>
+<ul>
+<li>扇状地：扇頂を中心に等高線が同心円の弧のように並ぶ。断面は扇頂から扇端へなだらかに下がる。</li>
+<li>河岸段丘・海岸段丘：平らな段丘面と急な段丘崖が階段状に並ぶ。等高線は崖に集まり、段丘面ではまばら。</li>
+<li>成層火山：等高線がほぼ同心円で、山頂に近いほど間隔が狭い。断面は裾野が広く、山頂付近が急。</li>
+<li>カルスト地形：凹地の記号がついたドリーネが多数並ぶ。</li>
+<li>自然堤防と後背湿地：標高差は数mしかなく、等高線にはほとんど表れない。土地利用（集落・畑と水田）で読む。</li>
+</ul></details>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="492">
+<div class="qt"><span class="no">Q492</span>地形図の線分に合う断面図を選ぶとき、まず確かめるべきことを2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A492</span>線分の両端の標高（それに合わない選択肢を消す）と、線分の向き（どちらの端が断面図の左か）。</div>
+</li><li class="q" data-n="493">
+<div class="qt"><span class="no">Q493</span>2万5千分の1地形図と5万分の1地形図で、補助曲線（第1次）の間隔はそれぞれ何mか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A493</span>2万5千分の1は5m（第2次は2.5m）、5万分の1は10m（第2次は5m）。</div>
+</li><li class="q" data-n="494">
+<div class="qt"><span class="no">Q494</span>補助曲線は地形図上でどのように描かれ、どのような場所で使われるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A494</span>破線（細い破線）で描かれる。主曲線だけでは表しきれない、ゆるやかな斜面や平らな土地（台地・扇状地・山頂付近の平坦地など）に部分的に使われる。</div>
+</li><li class="q" data-n="495">
+<div class="qt"><span class="no">Q495</span>5万分の1地形図で、ある計曲線から隣の計曲線までの標高差は何mか。また、その間に主曲線は何本あるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A495</span>100m。主曲線（20mごと）が4本ある。</div>
+</li><li class="q" data-n="496">
+<div class="qt"><span class="no">Q496</span>5万分の1地形図を2万5千分の1地形図だと思い込んで等高線を数えると、標高差をどう読み違えるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A496</span>主曲線を20mでなく10mとして数えるので、標高差を実際の半分に読んでしまう。地形図の縮尺と計曲線の数値（50mごとか100mごとか）を必ず確かめる。</div>
+</li><li class="q" data-n="497">
+<div class="qt"><span class="no">Q497</span>2万5千分の1地形図上で2cm離れた2地点の標高差が100mのとき、2地点の間の平均の勾配はいくらか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A497</span>1/5（20％）。2cm×25,000＝50,000cm＝500m。100÷500＝0.2。</div>
+</li><li class="q" data-n="498">
+<div class="qt"><span class="no">Q498</span>5万分の1地形図上で3cm離れた2地点の間を、主曲線6本分上る。平均の勾配はいくらか（百分率で答えよ）。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A498</span>8％。3cm×50,000＝150,000cm＝1,500m。主曲線6本分は20m×6＝120m。120÷1,500＝0.08。</div>
+</li><li class="q" data-n="499">
+<div class="qt"><span class="no">Q499</span>2万5千分の1地形図上の1cm四方は、実際には何m²か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A499</span>62,500m²。1cmは250mなので、250m×250m。</div>
+</li><li class="q" data-n="500">
+<div class="qt"><span class="no">Q500</span>5万分の1地形図上で縦2cm・横3cmの長方形の範囲は、実際には何km²か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A500</span>1.5km²。2cmは1km、3cmは1.5km。</div>
+</li><li class="q" data-n="501">
+<div class="qt"><span class="no">Q501</span>縮尺が大きい地図とはどのような地図か。2万5千分の1と5万分の1ではどちらが大縮尺か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A501</span>縮尺の分母が小さく、狭い範囲をくわしく表す地図。2万5千分の1のほうが大縮尺。</div>
+</li><li class="q" data-n="502">
+<div class="qt"><span class="no">Q502</span>断面図の縦軸を横軸の5倍に引き伸ばして描くと、斜面は実際と比べてどう見えるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A502</span>実際より急に見える。断面図を選ぶときは、縦横の比が選択肢で同じかどうかにも注意する。</div>
+</li><li class="q" data-n="503">
+<div class="qt"><span class="no">Q503</span>断面図の選択肢に、正しい形を左右反転させたものが入ることが多い。これを見分けるには何を確かめればよいか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A503</span>線分の始点（A）と終点（B）の標高と、山頂や谷が始点からどれくらいの距離にあるか。</div>
+</li><li class="q" data-n="504">
+<div class="qt"><span class="no">Q504</span>等高線の間隔が狭い所と広い所では、斜面の傾きはそれぞれどうなっているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A504</span>間隔が狭い所は急な斜面、広い所はゆるやかな斜面。</div>
+</li><li class="q" data-n="505">
+<div class="qt"><span class="no">Q505</span>線分上に同じ数値の等高線が2本続けて現れたとき、その間はどのような地形と考えられるか。どう判断するか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A505</span>山頂（その間が一段高い）か、谷底や鞍部（その間が一段低い）。川の記号、標高点の数値、隣の等高線の数値で、どちらかを判断する。</div>
+</li><li class="q" data-n="506">
+<div class="qt"><span class="no">Q506</span>尾根の上の、山頂と山頂の間にある低い所を何というか。等高線ではどのように表れるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A506</span>鞍部（峠になることが多い）。2つの山頂を囲む輪の間で、同じ数値の等高線が向かい合うように並ぶ。</div>
+</li><li class="q" data-n="507">
+<div class="qt"><span class="no">Q507</span>尾根を横切る線分の断面と、尾根に沿う線分の断面は、それぞれどのような形になるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A507</span>尾根を横切ると、中央が高い山型になる。尾根に沿うと、山頂と鞍部が交互に現れ、高低差は小さめになる。</div>
+</li><li class="q" data-n="508">
+<div class="qt"><span class="no">Q508</span>等高線が川を横切るとき、等高線はどちらに向かってとがるか。そこから何がわかるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A508</span>上流（標高の高い方）に向かってとがる。等高線のとがる向きから、川が流れる向き（とがった向きと逆が下流）がわかる。</div>
+</li><li class="q" data-n="509">
+<div class="qt"><span class="no">Q509</span>輪になった等高線の内側が周りより低いことを示す地形図の記号は何か。この記号が使われる地形を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A509</span>凹地の記号（輪の内側に向けた短い線）。火口やカルデラ、ドリーネなど。</div>
+</li><li class="q" data-n="510">
+<div class="qt"><span class="no">Q510</span>山頂部に大きな凹地があり、その周りを急な斜面が取り囲む火山の地形を、等高線ではどう読み取れるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A510</span>山頂部に、凹地の記号がついた輪の等高線や湖・平地があり、その周りを間隔の狭い等高線（急な崖）が輪のように囲む。外側の斜面は外輪山にあたる。</div>
+</li><li class="q" data-n="511">
+<div class="qt"><span class="no">Q511</span>地形図上の地点Aから地点Bが見えるかどうかは、どのように判断するか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A511</span>2地点を結ぶ線分の断面図を描き、2地点を結ぶ直線より高い地点（尾根など）が間にないかを確かめる。間にあれば見えない。</div>
+</li><li class="q" data-n="512">
+<div class="qt"><span class="no">Q512</span>標高200mの地点Aと標高300mの地点Bのちょうど中間に、標高280mの尾根がある。AからBは見えるか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A512</span>見えない。A（200m）とB（300m）を結ぶ直線は、中間では250mの高さを通る。間にある尾根（280m）がそれより高く、視線をさえぎるから。</div>
+</li><li class="q" data-n="513">
+<div class="qt"><span class="no">Q513</span>扇状地の等高線はどのような形に並ぶか。断面はどのような形になるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A513</span>扇頂を中心とした同心円の弧のように並び、下流に向かってほぼ等間隔。断面は扇頂から扇端へなだらかに下がる、直線に近い形。</div>
+</li><li class="q" data-n="514">
+<div class="qt"><span class="no">Q514</span>河岸段丘を横切る線分の断面図はどのような形になるか。等高線の並び方とあわせて答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A514</span>平らな段丘面と急な段丘崖が交互に並ぶ階段状。等高線は崖の部分に集まって間隔が狭く、段丘面ではまばらになる。</div>
+</li><li class="q" data-n="515">
+<div class="qt"><span class="no">Q515</span>海岸段丘を海側から陸側へ横切る線分の断面図はどのような形になるか。日本の代表例も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A515</span>海から急な崖（海食崖・段丘崖）で上がり、その上に平らな段丘面が続く階段状。室戸岬（高知県）など。</div>
+</li><li class="q" data-n="516">
+<div class="qt"><span class="no">Q516</span>成層火山の等高線と断面の特徴を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A516</span>等高線がほぼ同心円状に並び、山頂に近いほど間隔が狭い。断面は裾野が広く、上ほど急になる円錐形。</div>
+</li><li class="q" data-n="517">
+<div class="qt"><span class="no">Q517</span>カルスト台地の地形図で、凹地の記号が多数並んでいる。この小さなくぼ地を何というか。日本の代表的なカルスト台地も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A517</span>ドリーネ。秋吉台（山口県）。</div>
+</li><li class="q" data-n="518">
+<div class="qt"><span class="no">Q518</span>自然堤防と後背湿地の高低差が、地形図の等高線にほとんど表れない理由は何か。代わりに何で読み取るか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A518</span>高低差が数mしかなく、主曲線（10mや20m）の間隔より小さいから。集落や畑（自然堤防）と水田（後背湿地）の分布で読み取る。</div>
+</li><li class="q" data-n="519">
+<div class="qt"><span class="no">Q519</span>地形図で、等高線が途切れて重なるような急な斜面に使われる記号は何か。断面図ではどう表れるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A519</span>崖の記号（土がけ・岩がけ）。断面図では、短い距離で標高が急に変わる、ほぼ垂直の部分として表れる。</div>
+</li><li class="q" data-n="520">
+<div class="qt"><span class="no">Q520</span>地形図の標高点（数値つきの点）は何を示すか。断面図を選ぶときにどう使うか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A520</span>その地点の標高。山頂や鞍部、谷底の正確な標高を確かめ、断面図の高い所・低い所と照らし合わせる。</div>
+</li><li class="q" data-n="521">
+<div class="qt"><span class="no">Q521</span>線分の途中に湖がある。断面図ではその部分はどう描かれるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A521</span>水面の標高で水平な線として描かれる（湖底の形は地形図からはわからない）。</div>
+</li><li class="q" data-n="522">
+<div class="qt"><span class="no">Q522</span>降った雨がどの川に流れ込むかの境目を何というか。地形図上ではどのような線をつないで決めるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A522</span>分水界（分水嶺）。尾根の上の、最も高い所を結んだ線（尾根線）をつないで決める。分水界で囲まれた範囲が流域。</div>
+</li><li class="q" data-n="523">
+<div class="qt"><span class="no">Q523</span>水は地形図上の等高線に対して、どの向きに流れるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A523</span>等高線に直角に、高い方から低い方へ流れる。</div>
+</li><li class="q" data-n="524">
+<div class="qt"><span class="no">Q524</span>新旧の地形図を比べて、谷を埋めて造成した住宅地を見つける手がかりは何か。そのような土地の災害上の注意点も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A524</span>旧図では谷（等高線が高い方へ食い込んでいた所）だった場所が、新図では等高線がまっすぐになり、住宅地になっていること。盛土の土地は、地震で揺れやすく、地盤沈下や地すべり・液状化が起こるおそれがある。</div>
+</li><li class="q" data-n="525">
+<div class="qt"><span class="no">Q525</span>地形図で、海抜0m以下の低い土地（ゼロメートル地帯）を見つける手がかりを2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A525</span>標高点の数値が0m付近や負の値（－）であること。海や川に沿った堤防の記号や、排水用の水路・排水機場があることなど。</div>
+</li><li class="q" data-n="526">
+<div class="qt"><span class="no">Q526</span>地形図で、海岸線が直線的で海側に四角く突き出した土地は、どのようにしてできた土地と考えられるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A526</span>埋立地。海岸を埋め立ててつくった土地は、海岸線が直線的で人工的な形になる。工場や港、倉庫が並ぶことが多い。</div>
+</li><li class="q" data-n="527">
+<div class="qt"><span class="no">Q527</span>地形図の上は普通どの方位を指すか。方位磁針の指す北と地図の北がずれることを何というか。日本ではどちらにずれるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A527</span>北（真北）。磁北とのずれを偏角という。日本では磁北が真北より西にずれている（西偏）。</div>
+</li><li class="q" data-n="528">
+<div class="qt"><span class="no">Q528</span>2枚の空中写真を重複させて、地形を立体的に見る方法を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A528</span>実体視（立体視）。</div>
+</li><li class="q" data-n="529">
+<div class="qt"><span class="no">Q529</span>地理院地図で、2地点を指定して標高の変化を調べたり、標高ごとに色分けして地形を見たりできる機能をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A529</span>断面図の機能（2点間の断面図を描く）と、色別標高図。</div>
+</li><li class="q" data-n="530">
+<div class="qt"><span class="no">Q530</span>谷を横切る線分の断面図で、谷の断面の形から、その谷が川によってできたか氷河によってできたかを見分けるにはどうするか。等高線の形も含めて答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A530</span>川によってできた谷は断面がV字形で、等高線は谷底に向かって鋭くとがる。氷河によってできた谷は断面がU字形で、谷底が広く平らで両側が急な崖になり、等高線は谷底付近で丸く広がる。</div>
+</li><li class="q" data-n="531">
+<div class="qt"><span class="no">Q531</span>2万5千分の1地形図で、計曲線の数値が「150」と「200」の間に主曲線が何本あるか。また、主曲線の1本目は何mか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A531</span>4本（160m・170m・180m・190m）。1本目は160m。</div>
+</li></ol></section><section id="s24" data-field="自然環境・気候" data-part="add2"><h2>24. 自然環境・気候 その3（Q532〜Q551）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="532">
+<div class="qt"><span class="no">Q532</span>ハイサーグラフは、縦軸と横軸に何をとって12か月の値を結んだグラフか。地中海性気候（Cs）のハイサーグラフは、どのような傾きになるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A532</span>縦軸に気温、横軸に降水量をとる。地中海性気候は、気温の高い夏に雨が少なく、気温の低い冬に雨が多いので、右下がりの形になる。</div>
+</li><li class="q" data-n="533">
+<div class="qt"><span class="no">Q533</span>砂漠で気温の日較差が大きくなる理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A533</span>空気が乾燥して雲や水蒸気が少ないため、昼は日射で地面が強く熱せられ、夜は熱が宇宙へ逃げやすく（放射冷却）急に冷えるから。</div>
+</li><li class="q" data-n="534">
+<div class="qt"><span class="no">Q534</span>ラパス・キト・ボゴタなど、低緯度の標高の高い都市の気候の特徴を、年較差と日較差に触れて答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A534</span>1年中気温の変化が小さく、春のような気候（常春）になる。年較差は小さいが、日較差は大きい。標高が高いので同じ緯度の低地より涼しい。</div>
+</li><li class="q" data-n="535">
+<div class="qt"><span class="no">Q535</span>熱帯雨林気候（Af）の地域では、気温の年較差より日較差のほうが大きい。その理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A535</span>赤道付近は1年中太陽が高く、季節による日射の変化が小さいので年較差は小さい。一方、昼の日射と夜の冷え込みの差は毎日あるから。</div>
+</li><li class="q" data-n="536">
+<div class="qt"><span class="no">Q536</span>照葉樹林と硬葉樹林の違いを、分布する気候と葉の特徴から説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A536</span>照葉樹林は、温暖で夏に雨の多い地域（日本の西南部や中国南部など）に分布し、葉の表面につやのある常緑広葉樹（シイ・カシ・クスなど）からなる。硬葉樹林は、夏に乾燥する地中海性気候の地域に分布し、乾燥に耐える硬くて小さい葉の常緑樹（オリーブ・コルクガシなど）からなる。</div>
+</li><li class="q" data-n="537">
+<div class="qt"><span class="no">Q537</span>地中海沿岸の硬葉樹で、樹皮がワインの栓などに使われる木は何か。その生産量が最も多い国も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A537</span>コルクガシ。ポルトガル。</div>
+</li><li class="q" data-n="538">
+<div class="qt"><span class="no">Q538</span>シベリア東部のタイガに広く見られる、冬に葉を落とす針葉樹は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A538</span>カラマツ。冬の厳しい寒さと乾燥に適応して落葉する。</div>
+</li><li class="q" data-n="539">
+<div class="qt"><span class="no">Q539</span>ゴビ砂漠やタクラマカン砂漠のように、中緯度の大陸の内部に砂漠ができる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A539</span>海から遠く、湿った空気が届きにくいから。タクラマカン砂漠は周りを高い山脈に囲まれ、湿った風がさえぎられることも理由。</div>
+</li><li class="q" data-n="540">
+<div class="qt"><span class="no">Q540</span>南半球の緯度40〜50度付近の海上で、偏西風が特に強く吹き続ける理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A540</span>南半球の中緯度には陸地が少なく、偏西風の勢いを弱める大陸や山脈がほとんどないから。</div>
+</li><li class="q" data-n="541">
+<div class="qt"><span class="no">Q541</span>ケッペンの気候区分で、温帯（C）と冷帯（D）を分ける基準は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A541</span>最寒月の平均気温が－3℃以上ならC、－3℃未満ならD（最暖月は10℃以上）。</div>
+</li><li class="q" data-n="542">
+<div class="qt"><span class="no">Q542</span>地中海性気候（Cs）が分布する地域を、地中海沿岸以外に4つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A542</span>アメリカ合衆国のカリフォルニア、チリの中部、南アフリカ共和国の南西端（ケープタウン付近）、オーストラリアの南西部と南部（パース・アデレード付近）。いずれも大陸西岸の緯度30〜40度付近。</div>
+</li><li class="q" data-n="543">
+<div class="qt"><span class="no">Q543</span>南半球で西岸海洋性気候（Cfb）が見られる地域を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A543</span>ニュージーランド、オーストラリア南東部（タスマニア島など）、チリ南部。</div>
+</li><li class="q" data-n="544">
+<div class="qt"><span class="no">Q544</span>日本で冷帯（亜寒帯）湿潤気候に区分される地域はどこか。また、その地域で梅雨がはっきりしない理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A544</span>北海道。梅雨前線が北上するころには勢力が弱まり、北海道までは届きにくいから。</div>
+</li><li class="q" data-n="545">
+<div class="qt"><span class="no">Q545</span>北半球と南半球の大洋で、海流はそれぞれどちら回りに流れるか。また、大陸の東岸と西岸を流れる海流は、一般に暖流と寒流のどちらか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A545</span>北半球は時計回り、南半球は反時計回り。中緯度では、大陸の東岸を暖流、西岸を寒流が流れることが多い。</div>
+</li><li class="q" data-n="546">
+<div class="qt"><span class="no">Q546</span>日本の近海を流れる暖流と寒流を、太平洋側と日本海側でそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A546</span>太平洋側は暖流の黒潮（日本海流）と寒流の親潮（千島海流）。日本海側は暖流の対馬海流と寒流のリマン海流。</div>
+</li><li class="q" data-n="547">
+<div class="qt"><span class="no">Q547</span>アフリカ大陸の西側を、赤道付近から北緯35度付近まで北上するとき、ケッペンの気候区はおおまかにどのような順に並ぶか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A547</span>熱帯雨林気候（Af）→サバナ気候（Aw）→ステップ気候（BS）→砂漠気候（BW）→ステップ気候（BS）→地中海性気候（Cs）。赤道付近の熱帯収束帯から亜熱帯高圧帯を経て、偏西風帯へと気圧帯が並ぶのに対応する。</div>
+</li><li class="q" data-n="548">
+<div class="qt"><span class="no">Q548</span>北半球で最も低い気温が観測された、シベリア東部の地域（寒極）の例を答えよ。そこが極端に寒くなる理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A548</span>オイミャコンやベルホヤンスク（ロシアのサハ共和国）。海から遠い大陸の内部で、冬は日照時間が短く、晴れた夜に放射冷却で強く冷え込み、冷たい空気が盆地にたまるから。</div>
+</li><li class="q" data-n="549">
+<div class="qt"><span class="no">Q549</span>オーストラリアの気候区の分布の特徴を、北部・内陸・南東部・南西部に分けて答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A549</span>北部はサバナ気候（Aw）、内陸は砂漠気候（BW）とその周りのステップ気候（BS）、南東部は温暖湿潤気候（Cfa）や西岸海洋性気候（Cfb）、南西部は地中海性気候（Cs）。内陸の乾燥地を囲むように同心円状に並ぶ。</div>
+</li><li class="q" data-n="550">
+<div class="qt"><span class="no">Q550</span>瀬戸内の地域で年降水量が少ない理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A550</span>北の中国山地と南の四国山地に挟まれ、夏の南東の季節風も冬の北西の季節風も山地にさえぎられて、湿った空気が届きにくいから。</div>
+</li><li class="q" data-n="551">
+<div class="qt"><span class="no">Q551</span>長野県の松本など中央高地で、気温の年較差が大きく降水量が少ない理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A551</span>海から離れた内陸で、周りを高い山地に囲まれ、季節風による湿った空気がさえぎられるから。内陸なので夏は暑く冬は寒くなり、年較差が大きい。</div>
+</li></ol></section><section id="s25" data-field="地形" data-part="add2"><h2>25. 地形 その3（Q552〜Q566）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="552">
+<div class="qt"><span class="no">Q552</span>本州の中央部を南北に横切り、東北日本と西南日本を分ける大きな溝状の地帯を何というか。その西の縁にあたる断層線も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A552</span>フォッサマグナ（大地溝帯）。西の縁は糸魚川－静岡構造線。</div>
+</li><li class="q" data-n="553">
+<div class="qt"><span class="no">Q553</span>西南日本を、日本海側（内帯）と太平洋側（外帯）に分ける大断層を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A553</span>中央構造線。</div>
+</li><li class="q" data-n="554">
+<div class="qt"><span class="no">Q554</span>日本列島で、火山が海溝とほぼ平行に帯状に並び、それより海溝側には火山がない。その海溝側の限界の線を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A554</span>火山前線（火山フロント）。沈み込んだプレートがある深さに達した所の上でマグマができるため、火山は海溝から一定の距離をおいて並ぶ。</div>
+</li><li class="q" data-n="555">
+<div class="qt"><span class="no">Q555</span>波の侵食でできた海岸の崖と、その前に広がる平らな岩場を、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A555</span>海食崖と波食棚（波食台）。</div>
+</li><li class="q" data-n="556">
+<div class="qt"><span class="no">Q556</span>山地の谷の底に、川が運んだ土砂が積もってできた細長い平地を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A556</span>谷底平野。</div>
+</li><li class="q" data-n="557">
+<div class="qt"><span class="no">Q557</span>ヒマラヤ山脈やチベット高原ができた理由を、プレートの動きから説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A557</span>インド・オーストラリアプレートがユーラシアプレートにぶつかり、大陸どうしが衝突して地層が押し上げられたから（せばまる境界の衝突帯）。</div>
+</li><li class="q" data-n="558">
+<div class="qt"><span class="no">Q558</span>日本最大級の海岸砂丘がある県を答えよ。また、海岸砂丘はどのようにしてできるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A558</span>鳥取県（鳥取砂丘）。川が海に運んだ砂が、波や沿岸流で海岸に打ち上げられ、それを風が内陸へ吹き寄せて積もる。砂の移動を防ぐため、防砂林が植えられることが多い。</div>
+</li><li class="q" data-n="559">
+<div class="qt"><span class="no">Q559</span>大きな平野をでき方で2つに分けると何と何か。それぞれの例も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A559</span>侵食平野と堆積平野。侵食平野は長い間の侵食でできた平野で、安定陸塊の構造平野（東ヨーロッパ平原など）や準平原。堆積平野は川などが運んだ土砂でできた平野で、沖積平野（関東平野の低地など）や洪積台地。</div>
+</li><li class="q" data-n="560">
+<div class="qt"><span class="no">Q560</span>世界で最も深い海溝はどこか。その深さはおよそ何mか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A560</span>マリアナ海溝（太平洋）。約1万900m（世界の海で最も深い）。</div>
+</li><li class="q" data-n="561">
+<div class="qt"><span class="no">Q561</span>河況係数とは何か。日本の川の河況係数が大きい理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A561</span>ある地点の川の最大流量を最小流量で割った値。日本の川は短く急で、梅雨や台風の大雨、雪どけで流量が一気に増える一方、渇水期には少なくなるので、値が大きい。</div>
+</li><li class="q" data-n="562">
+<div class="qt"><span class="no">Q562</span>鹿児島県に広く分布する、火山の噴出物が厚く積もってできた台地を何というか。主な土地利用も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A562</span>シラス台地。水はけが良すぎて水田に向かず、さつまいもや茶の栽培、畜産（豚・肉牛など）が盛ん。</div>
+</li><li class="q" data-n="563">
+<div class="qt"><span class="no">Q563</span>粘り気の強い溶岩が盛り上がってできた火山を何というか。日本の例を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A563</span>溶岩ドーム（溶岩円頂丘）。昭和新山（北海道）、雲仙普賢岳の平成新山（長崎県）。</div>
+</li><li class="q" data-n="564">
+<div class="qt"><span class="no">Q564</span>2024年1月の能登半島地震では、半島の北側の海岸で地形が大きく変わった。どのような変化が起きたか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A564</span>海岸が大きく隆起し（最大約4m）、海底だった所が陸地になって海岸線が沖へ移動した。漁港の海底が干上がり、船が出られなくなった所もある。</div>
+</li><li class="q" data-n="565">
+<div class="qt"><span class="no">Q565</span>海岸の地形を、沈水海岸と離水海岸に分けると、それぞれにどのような地形が含まれるか。2つずつ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A565</span>沈水海岸は、リアス海岸・フィヨルド・エスチュアリーなど。離水海岸は、海岸平野・海岸段丘など。</div>
+</li><li class="q" data-n="566">
+<div class="qt"><span class="no">Q566</span>川の上流から河口に向かって、沖積平野に見られる地形を順に3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A566</span>扇状地→氾濫原（自然堤防・後背湿地）→三角州。</div>
+</li></ol></section><section id="s26" data-field="農林水産業" data-part="add2"><h2>26. 農林水産業 その3（Q567〜Q586）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="567">
+<div class="qt"><span class="no">Q567</span>稲と小麦の栽培に適した気候の違いを説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A567</span>稲は高温で雨の多い気候に適し、特に成長期に多くの水を必要とする。小麦は冷涼で比較的乾燥した気候に適し、稲より少ない降水量でも栽培できる。</div>
+</li><li class="q" data-n="568">
+<div class="qt"><span class="no">Q568</span>茶の栽培に適した自然条件を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A568</span>高温で雨が多く、水はけの良い土地（丘陵や山の斜面など）。</div>
+</li><li class="q" data-n="569">
+<div class="qt"><span class="no">Q569</span>コーヒーの栽培に適した自然条件を答えよ。ブラジルで主な産地が高原にある理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A569</span>熱帯で、成長期に雨が多く収穫期に乾燥し、霜が降りず水はけの良い土地。高原は赤道に近い低地より涼しく、昼夜の気温差もあり、テラローシャなどの肥えた土があるから。</div>
+</li><li class="q" data-n="570">
+<div class="qt"><span class="no">Q570</span>カカオの栽培に適した自然条件を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A570</span>1年中高温で雨が多い熱帯（赤道付近の低地）。強い日差しを避けるため、日陰をつくる木と一緒に育てることが多い。</div>
+</li><li class="q" data-n="571">
+<div class="qt"><span class="no">Q571</span>綿花の栽培に適した自然条件を、成長期と収穫期に分けて答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A571</span>成長期は高温で雨が多く、収穫期は乾燥していることが必要。霜が降りない期間が年200日以上あることも条件。</div>
+</li><li class="q" data-n="572">
+<div class="qt"><span class="no">Q572</span>天然ゴムの木の原産地はどこか。また、主な産地が東南アジアになった理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A572</span>アマゾン川流域（南アメリカ）。19世紀にイギリスなどが苗を東南アジアの植民地に持ち込み、高温多雨の気候と豊富な労働力を生かしてプランテーションで大規模に栽培したから。</div>
+</li><li class="q" data-n="573">
+<div class="qt"><span class="no">Q573</span>冷涼な地域で栽培される砂糖の原料作物は何か。日本の主な産地も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A573</span>てんさい（さとうだいこん、ビート）。北海道。ヨーロッパの冷涼な地域でも多く栽培される。</div>
+</li><li class="q" data-n="574">
+<div class="qt"><span class="no">Q574</span>西アジアや北アフリカのオアシスで栽培され、果実が主食にもなる樹木は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A574</span>ナツメヤシ。</div>
+</li><li class="q" data-n="575">
+<div class="qt"><span class="no">Q575</span>同じ耕地で1年に2回、別の作物を栽培することを何というか。日本での典型的な組み合わせも答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A575</span>二毛作。夏に稲、冬に麦（米の裏作として麦）など。同じ作物を年2回つくるのは二期作。</div>
+</li><li class="q" data-n="576">
+<div class="qt"><span class="no">Q576</span>高知県や宮崎県で、冬でも温暖な気候とビニールハウスを使って野菜の出荷を早める栽培を何というか。また、長野県や群馬県の高原で夏の涼しさを生かして出荷時期を遅らせる栽培を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A576</span>促成栽培と抑制栽培（高原野菜の栽培）。他の産地が出荷できない時期に出荷して高く売れる。</div>
+</li><li class="q" data-n="577">
+<div class="qt"><span class="no">Q577</span>アルゼンチンやオーストラリアで、19世紀後半から牛肉や羊肉をヨーロッパへ輸出できるようになったきっかけは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A577</span>冷凍船の実用化。肉を冷凍したまま遠くまで運べるようになり、企業的牧畜が発達した。</div>
+</li><li class="q" data-n="578">
+<div class="qt"><span class="no">Q578</span>オーストラリアで、羊の飼育が多い地域と肉牛の飼育が多い地域は、降水量の面からどのように分かれているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A578</span>年降水量がやや少ない内陸寄り（グレートディヴァイディング山脈の西側など）で羊が多く、降水量が多い東部の沿岸や北部で肉牛が多い。さらに乾燥した中央部は牧畜にも使いにくい。</div>
+</li><li class="q" data-n="579">
+<div class="qt"><span class="no">Q579</span>ニュージーランドで、北島で盛んな農業と、南島の東部の平野で盛んな農業をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A579</span>北島は酪農（乳製品の生産）。南島の東部（カンタベリー平野）は羊の飼育と小麦の栽培など。南島の西部は偏西風で雨が多く、東部は山脈の風下で乾燥ぎみ。</div>
+</li><li class="q" data-n="580">
+<div class="qt"><span class="no">Q580</span>遺伝子組み換え作物として栽培が多い作物を2つと、栽培が多い国を3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A580</span>大豆ととうもろこし（ほかに綿花など）。アメリカ合衆国・ブラジル・アルゼンチン。</div>
+</li><li class="q" data-n="581">
+<div class="qt"><span class="no">Q581</span>農家が生産（第1次産業）だけでなく、加工（第2次）や販売（第3次）まで手がけて付加価値を高める取り組みを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A581</span>6次産業化（1×2×3）。</div>
+</li><li class="q" data-n="582">
+<div class="qt"><span class="no">Q582</span>ペルー沖でとれるアンチョビー（カタクチイワシの仲間）の主な用途は何か。また、エルニーニョ現象が起きると漁獲量はどうなるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A582</span>魚粉（家畜の飼料や養殖魚のえさ、肥料）に加工される。エルニーニョのときは、栄養分の多い冷たい海水がわき上がる湧昇流が弱まり、漁獲量が大きく減る。</div>
+</li><li class="q" data-n="583">
+<div class="qt"><span class="no">Q583</span>世界の三大漁場を答えよ。また、そこにある「バンク」とは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A583</span>北西太平洋（日本近海）、北東大西洋（北海など）、北西大西洋（ニューファンドランド島沖など）。バンクは、大陸棚の上で周りより浅くなった所（浅堆）で、プランクトンが多く好漁場になる（北海のドッガーバンク、ニューファンドランド島沖のグランドバンクなど）。</div>
+</li><li class="q" data-n="584">
+<div class="qt"><span class="no">Q584</span>日本の国土に占める森林の割合はおよそどれくらいか。国産の木材の利用が長く伸び悩んできた理由を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A584</span>約3分の2（約67％）。外国から安い木材が大量に輸入されたこと。山地が急で林道が少なく切り出しに費用がかかること、林業で働く人が減って高齢化したことなど。</div>
+</li><li class="q" data-n="585">
+<div class="qt"><span class="no">Q585</span>インドネシアやマレーシアが、丸太のままの木材の輸出を制限した理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A585</span>自国で合板などに加工してから輸出し、国内に雇用と利益を残すため。熱帯林の伐採を抑える目的もある。</div>
+</li><li class="q" data-n="586">
+<div class="qt"><span class="no">Q586</span>降水量が少ない地域でも、大河の水を使って大規模に小麦や綿花を栽培している国を、南アジアから1つ答えよ。利用している川も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A586</span>パキスタン。インダス川（灌漑で小麦・綿花・米を栽培）。</div>
+</li></ol></section><section id="s27" data-field="鉱工業・エネルギー" data-part="add2"><h2>27. 鉱工業・エネルギー その3（Q587〜Q606）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="587">
+<div class="qt"><span class="no">Q587</span>鉄鋼業の立地は、時代とともにどのように変わってきたか。3つの段階で答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A587</span>原料の石炭がとれる炭田の近く（炭田立地）→鉄鉱石の産地の近く（鉄山立地）→原料を輸入しやすい臨海部（臨海立地）。技術の進歩で必要な石炭が減り、原料を海外から船で輸入するようになったから。</div>
+</li><li class="q" data-n="588">
+<div class="qt"><span class="no">Q588</span>鉄鋼業の臨海立地の例を、日本以外から1つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A588</span>フランスのダンケルクやフォス（マルセイユ付近）、アメリカ合衆国東部のボルティモアなど。</div>
+</li><li class="q" data-n="589">
+<div class="qt"><span class="no">Q589</span>製紙・パルプ工業が立地するのに必要な条件を2つ答えよ。日本の代表的な工業都市も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A589</span>原料の木材が得やすいこと（森林地帯や輸入港の近く）と、大量のきれいな水が得られること。苫小牧（北海道）や富士（静岡県）。</div>
+</li><li class="q" data-n="590">
+<div class="qt"><span class="no">Q590</span>印刷・出版業が東京などの大都市に集まる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A590</span>情報が大都市に集まり、出版物の読者や広告の需要も大都市に多いから（市場指向型）。</div>
+</li><li class="q" data-n="591">
+<div class="qt"><span class="no">Q591</span>産業革命期に、イギリスのマンチェスター周辺で綿工業が発達した理由を3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A591</span>湿った気候で糸が切れにくかったこと、近くの炭田から動力の燃料（石炭）が得られたこと、リバプール港から原料の綿花を輸入できたこと。</div>
+</li><li class="q" data-n="592">
+<div class="qt"><span class="no">Q592</span>イタリア北部で、工業の中心となってきた「工業の三角地帯」を構成する3都市を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A592</span>ミラノ、トリノ、ジェノヴァ。</div>
+</li><li class="q" data-n="593">
+<div class="qt"><span class="no">Q593</span>中国の沿海部で工業が集中する3つの地域を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A593</span>長江デルタ（シャンハイなど）、珠江デルタ（広州・深圳など）、北京・天津を中心とする地域（京津冀・環渤海）。</div>
+</li><li class="q" data-n="594">
+<div class="qt"><span class="no">Q594</span>タイで自動車産業が発達し、「アジアのデトロイト」と呼ばれるようになった理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A594</span>日本などの自動車メーカーと部品工場が首都バンコク周辺に集まり、比較的安い労働力と政府の外資の誘致策で、東南アジアの生産・輸出拠点になったから。</div>
+</li><li class="q" data-n="595">
+<div class="qt"><span class="no">Q595</span>北関東工業地域が1980年代以降に発達した理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A595</span>高速道路（関越・東北自動車道など）の整備で東京への輸送が便利になり、地価の安い内陸に工業団地がつくられて、機械や電気機械の工場が東京から移ってきたから。</div>
+</li><li class="q" data-n="596">
+<div class="qt"><span class="no">Q596</span>北九州工業地帯の地位が、ほかの工業地帯に比べて低下した理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A596</span>石炭から石油へのエネルギー革命で筑豊炭田などの炭鉱が閉山し、原料・燃料の産地としての利点がなくなったこと。大消費地から遠く、鉄鋼などの素材型工業に偏っていて、機械工業の発達が遅れたことなど。</div>
+</li><li class="q" data-n="597">
+<div class="qt"><span class="no">Q597</span>1960年代に日本などで、主なエネルギー源が石炭から石油に変わったことを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A597</span>エネルギー革命。</div>
+</li><li class="q" data-n="598">
+<div class="qt"><span class="no">Q598</span>日本で、火力発電所・水力発電所・原子力発電所は、それぞれどのような場所に立地することが多いか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A598</span>火力は燃料を輸入しやすく電力の消費地に近い大都市周辺の臨海部、水力は山間部のダムの近く、原子力は大量の冷却水を得られ人口の少ない地域の海岸。</div>
+</li><li class="q" data-n="599">
+<div class="qt"><span class="no">Q599</span>再生可能エネルギーで発電した電気を、電力会社が一定の価格で一定期間買い取ることを国が約束した制度を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A599</span>固定価格買取制度（FIT）。</div>
+</li><li class="q" data-n="600">
+<div class="qt"><span class="no">Q600</span>経済が発展するにつれ、働く人の割合の中心が第1次産業から第2次産業、第3次産業へと移ることを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A600</span>産業構造の高度化（ペティ＝クラークの法則）。</div>
+</li><li class="q" data-n="601">
+<div class="qt"><span class="no">Q601</span>鉄鋼業で使う石炭と、発電に使う石炭は、それぞれ何と呼ばれるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A601</span>鉄鋼業でコークスにして使うのは原料炭、発電に使うのは一般炭。</div>
+</li><li class="q" data-n="602">
+<div class="qt"><span class="no">Q602</span>北海道でバターやチーズなどの乳製品工場が多い理由を、原料の性質から説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A602</span>原料の牛乳は重く腐りやすく、遠くへ運ぶのに向かないので、酪農地帯の近くで加工するから（原料指向型）。</div>
+</li><li class="q" data-n="603">
+<div class="qt"><span class="no">Q603</span>工場や人が1か所に集まりすぎたときに生じる不利益を何というか。具体例も2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A603</span>集積の不経済。地価の上昇、交通渋滞、工業用水の不足、公害など。</div>
+</li><li class="q" data-n="604">
+<div class="qt"><span class="no">Q604</span>日本の製造業が1980年代以降に海外で生産するようになった理由を3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A604</span>円高で輸出が不利になったこと、貿易摩擦を避けるため相手国で現地生産する必要があったこと、海外の安い労働力や広い市場を得るため。</div>
+</li><li class="q" data-n="605">
+<div class="qt"><span class="no">Q605</span>九州が1970年代以降「シリコンアイランド」と呼ばれた理由は何か。また、2024年に台湾の半導体企業の工場が稼働した県はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A605</span>空港や高速道路の近くにIC（集積回路）の工場が多く立地したから（ICは小さく軽く高価で航空機輸送に向く）。2024年に稼働したのは熊本県（菊陽町）。</div>
+</li><li class="q" data-n="606">
+<div class="qt"><span class="no">Q606</span>南アメリカで発電量の半分以上を水力に頼る大国と、その国がパラグアイと共同で建設した大規模なダムを答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A606</span>ブラジル（パラグアイはさらに水力の割合が高い）。イタイプダム（パラナ川）。</div>
+</li></ol></section><section id="s28" data-field="人口・都市" data-part="add2"><h2>28. 人口・都市 その3（Q607〜Q621）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="607">
+<div class="qt"><span class="no">Q607</span>1960年代に西ドイツが労働力不足を補うため、外国人労働者を多く受け入れた。その出身国として最も多かった国はどこか。このような外国人労働者をドイツ語で何と呼んだか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A607</span>トルコ。ガストアルバイター（ゲストワーカー）。</div>
+</li><li class="q" data-n="608">
+<div class="qt"><span class="no">Q608</span>地方から大都市に出た人が出身地に戻ることと、大都市出身の人が地方に移り住むこと、出身地に近い地方都市に移り住むことを、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A608</span>Uターン、Iターン、Jターン。</div>
+</li><li class="q" data-n="609">
+<div class="qt"><span class="no">Q609</span>発展途上国で平均寿命が短くなりやすい最大の理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A609</span>乳幼児の死亡率が高いから（栄養不足や感染症、医療・衛生の不足）。乳幼児の死亡が多いと平均寿命は大きく下がる。</div>
+</li><li class="q" data-n="610">
+<div class="qt"><span class="no">Q610</span>人口が1億人を超える国の中で、人口密度が特に高い南アジアの国はどこか。多くの人口を養える理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A610</span>バングラデシュ。ガンジス川などが運ぶ土砂でできた肥沃な三角州と、高温多雨の気候で稲作が盛んだから（米の二期作・三期作も行われる）。</div>
+</li><li class="q" data-n="611">
+<div class="qt"><span class="no">Q611</span>世界の人口のおよそ何割がアジアに住んでいるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A611</span>約6割（約59％）。</div>
+</li><li class="q" data-n="612">
+<div class="qt"><span class="no">Q612</span>近くの商店が閉店し、自動車を使えない高齢者などが日常の食料品を買うのに困る問題を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A612</span>買い物弱者（買い物難民）の問題。食料品店が近くにない地域は「フードデザート（食の砂漠）」とも呼ばれる。</div>
+</li><li class="q" data-n="613">
+<div class="qt"><span class="no">Q613</span>群馬県大泉町や静岡県浜松市などに、ブラジルなどから来た日系人が多く住むようになったきっかけは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A613</span>1990年の出入国管理法の改正で、日系人（日系2世・3世とその家族）が日本で働きやすくなり、自動車や電気機械の工場で働く人が多く来日したから。</div>
+</li><li class="q" data-n="614">
+<div class="qt"><span class="no">Q614</span>周りを塀やフェンスで囲み、出入り口に警備員を置いて住民以外の出入りを制限した住宅地を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A614</span>ゲーテッドコミュニティ。アメリカ合衆国や南アフリカ共和国、ラテンアメリカの大都市などに多い。</div>
+</li><li class="q" data-n="615">
+<div class="qt"><span class="no">Q615</span>大都市の中で、民族や所得の違う人々が別々の地区に分かれて住むことを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A615</span>セグリゲーション（住み分け、居住地の分離）。</div>
+</li><li class="q" data-n="616">
+<div class="qt"><span class="no">Q616</span>1960〜70年代に開発された大都市郊外のニュータウンで、近年起きている問題は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A616</span>同じ時期に同じ世代の家族が一斉に入居したため、住民の高齢化が一斉に進み、子どもが減って学校が統廃合され、建物も老朽化している（オールドタウン化）。多摩ニュータウンや千里ニュータウンなど。</div>
+</li><li class="q" data-n="617">
+<div class="qt"><span class="no">Q617</span>フランスやスウェーデンで、低下した出生率がある程度回復した理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A617</span>手厚い児童手当や保育サービス、育児休業制度など、子育てと仕事を両立しやすくする家族政策を進めたから。</div>
+</li><li class="q" data-n="618">
+<div class="qt"><span class="no">Q618</span>日本で、人口や企業、政治・経済の機能が東京圏に集中していることを何というか。それがわかる人口移動の統計の特徴も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A618</span>東京一極集中。東京圏（東京都と周辺3県）は、毎年、転入する人が転出する人を上回る転入超過が続き、特に進学や就職の年齢の若い人が多く移ってくる。</div>
+</li><li class="q" data-n="619">
+<div class="qt"><span class="no">Q619</span>難民の保護や支援を行う国連の機関を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A619</span>国連難民高等弁務官事務所（UNHCR）。</div>
+</li><li class="q" data-n="620">
+<div class="qt"><span class="no">Q620</span>紛争などで住む場所を追われたが、国境を越えずに自国内にとどまっている人々を何というか。難民との違いも答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A620</span>国内避難民。国境を越えた人が難民で、国境を越えずに国内で避難している人が国内避難民。</div>
+</li><li class="q" data-n="621">
+<div class="qt"><span class="no">Q621</span>合計特殊出生率が1を下回り、世界で最も低い水準にある東アジアの国はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A621</span>韓国（2023年に0.72）。</div>
+</li></ol></section><section id="s29" data-field="村落・生活文化・民族・宗教" data-part="add2"><h2>29. 村落・生活文化・民族・宗教 その3（Q622〜Q636）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="622">
+<div class="qt"><span class="no">Q622</span>城下町の道路に、T字路や鉤形の曲がり角、行き止まりが多いのはなぜか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A622</span>敵が城に攻め込みにくく、見通しを悪くするため（防御のため）。</div>
+</li><li class="q" data-n="623">
+<div class="qt"><span class="no">Q623</span>アメリカ合衆国の中西部などで、土地を1マイル四方の碁盤目に区切って開拓者に分け与えた制度を何というか。そこではどのような村落の形になったか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A623</span>タウンシップ制。農家が自分の耕地の中に家を建てたので、家が1軒ずつ離れて点在する散村になった。</div>
+</li><li class="q" data-n="624">
+<div class="qt"><span class="no">Q624</span>イスラームの女性が、髪や体を覆うために身につける布を何というか。2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A624</span>ヒジャブとチャドル（ほかにブルカなど）。</div>
+</li><li class="q" data-n="625">
+<div class="qt"><span class="no">Q625</span>インドの女性の伝統的な衣服で、1枚の長い布を体に巻きつけて着るものを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A625</span>サリー。</div>
+</li><li class="q" data-n="626">
+<div class="qt"><span class="no">Q626</span>イギリスの北アイルランドで長く続いた対立は、主に何と何の対立か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A626</span>イギリスへの残留を望むプロテスタント系住民と、アイルランドとの統一を望むカトリック系住民の対立。1998年の和平合意で武力紛争はおさまった。</div>
+</li><li class="q" data-n="627">
+<div class="qt"><span class="no">Q627</span>地中海の島国キプロスで、南北の対立の背景となっている2つの民族と、それぞれの主な宗教を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A627</span>南部のギリシャ系住民（ギリシャ正教）と、北部のトルコ系住民（イスラーム）。</div>
+</li><li class="q" data-n="628">
+<div class="qt"><span class="no">Q628</span>1994年にアフリカのルワンダで起きた大量虐殺の背景となった、2つの民族集団を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A628</span>フツとツチ。</div>
+</li><li class="q" data-n="629">
+<div class="qt"><span class="no">Q629</span>エルサレムを聖地とする3つの宗教と、それぞれの聖地となっている代表的な場所を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A629</span>ユダヤ教は「嘆きの壁」、キリスト教は聖墳墓教会（イエスの墓とされる所）、イスラームは岩のドーム。</div>
+</li><li class="q" data-n="630">
+<div class="qt"><span class="no">Q630</span>インドの連邦の公用語と、準公用語として広く使われる言語を答えよ。インドで多くの言語が使われることと州の区分には、どのような関係があるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A630</span>連邦の公用語はヒンディー語、準公用語は英語。言語の分布にあわせて州の境界が引かれている所が多く、州ごとに公用語が定められている。</div>
+</li><li class="q" data-n="631">
+<div class="qt"><span class="no">Q631</span>アフリカで、イスラームを信仰する人が多い地域と、キリスト教を信仰する人が多い地域を、それぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A631</span>イスラームは北アフリカとサハラ砂漠の南の縁（西アフリカの内陸など）に多い。キリスト教はサハラ以南の中部・南部に多い。</div>
+</li><li class="q" data-n="632">
+<div class="qt"><span class="no">Q632</span>ラテンアメリカの多くの国で、カトリックを信仰する人が多い理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A632</span>スペインやポルトガルの植民地として支配され、カトリックの布教が進められたから。</div>
+</li><li class="q" data-n="633">
+<div class="qt"><span class="no">Q633</span>ヨーロッパの地中海沿岸と、北欧や日本で、伝統的な住居の材料はそれぞれ何が多いか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A633</span>地中海沿岸は石造（森林が少なく、石灰岩などの石が得やすい）、北欧や日本は木造（森林が豊かで木材が得やすい）。</div>
+</li><li class="q" data-n="634">
+<div class="qt"><span class="no">Q634</span>インドの北部と南部では、主食がどのように違うか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A634</span>北部は小麦からつくるチャパティやナン、南部は米が主食。北部は比較的雨が少なく小麦の栽培に向き、南部や東部は雨が多く稲作に向くから。</div>
+</li><li class="q" data-n="635">
+<div class="qt"><span class="no">Q635</span>移民の多い社会を、カナダでは何にたとえることが多いか。アメリカ合衆国でのたとえ方とあわせて答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A635</span>カナダはモザイク（さまざまな文化がそれぞれの特色を保ったまま並ぶ）。アメリカ合衆国は、かつては「るつぼ」（溶け合って1つになる）、近年は「サラダボウル」（混ざっても溶け合わない）とたとえられる。</div>
+</li><li class="q" data-n="636">
+<div class="qt"><span class="no">Q636</span>チベットやモンゴルで広く信仰されている仏教を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A636</span>チベット仏教。</div>
+</li></ol></section><section id="s30" data-field="交通・通信・貿易" data-part="add2"><h2>30. 交通・通信・貿易 その3（Q637〜Q651）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="637">
+<div class="qt"><span class="no">Q637</span>マレー半島とスマトラ島の間にあり、中東から東アジアへ原油を運ぶタンカーの多くが通る海峡はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A637</span>マラッカ海峡。航路が集中する要所（チョークポイント）の1つ。</div>
+</li><li class="q" data-n="638">
+<div class="qt"><span class="no">Q638</span>ペルシア湾の出入り口にあり、世界の原油輸送の要所となっている海峡はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A638</span>ホルムズ海峡。</div>
+</li><li class="q" data-n="639">
+<div class="qt"><span class="no">Q639</span>パナマ運河とスエズ運河の仕組みの違いを説明せよ。パナマ運河が2023年ごろに通航を制限した理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A639</span>パナマ運河は、途中に標高の高い湖があり、閘門（水門）で水位を上下させて船を通す閘門式。スエズ運河は、海面と同じ高さの水路を掘った水平式。パナマ運河は閘門を動かすのに湖の水を使うため、2023年ごろの干ばつで湖の水位が下がり、通航する船の数や重さを制限した。</div>
+</li><li class="q" data-n="640">
+<div class="qt"><span class="no">Q640</span>地球温暖化で夏に氷が減り、ヨーロッパとアジアを結ぶ新しい航路として注目されている海の航路を何というか。スエズ運河経由と比べた利点も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A640</span>北極海航路。距離が短くなり、輸送の日数と燃料を減らせる。</div>
+</li><li class="q" data-n="641">
+<div class="qt"><span class="no">Q641</span>中国が2013年に打ち出した、陸と海でアジアからヨーロッパ・アフリカまでを結ぶ経済圏をつくる構想を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A641</span>一帯一路。</div>
+</li><li class="q" data-n="642">
+<div class="qt"><span class="no">Q642</span>日本・アメリカ合衆国・中国・オーストラリアなど、太平洋を囲む国と地域が経済協力を話し合う枠組みを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A642</span>APEC（アジア太平洋経済協力）。</div>
+</li><li class="q" data-n="643">
+<div class="qt"><span class="no">Q643</span>ASEAN（東南アジア諸国連合）が発足したのは何年か。2025年に新たに加盟した国はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A643</span>1967年。東ティモール（11か国目）。</div>
+</li><li class="q" data-n="644">
+<div class="qt"><span class="no">Q644</span>日本で輸出入の合計金額が最も多い港（空港を含む）はどこか。そこで多く扱われる品目の特徴も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A644</span>成田国際空港。半導体などの電子部品や医薬品など、小さく軽くて高価な品目が多い（航空輸送に向く）。</div>
+</li><li class="q" data-n="645">
+<div class="qt"><span class="no">Q645</span>日本の港で、自動車の輸出が特に多い港はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A645</span>名古屋港（周辺に自動車工業が集まる）。</div>
+</li><li class="q" data-n="646">
+<div class="qt"><span class="no">Q646</span>シンガポール港や釜山港のように、大型コンテナ船が寄港し、周辺の港へ向かう船に貨物を積みかえる拠点となる港を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A646</span>ハブ港。</div>
+</li><li class="q" data-n="647">
+<div class="qt"><span class="no">Q647</span>日本の国内の貨物輸送量（トンキロ）で、最も大きな割合を占める輸送手段と、2番目に大きい輸送手段を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A647</span>最も多いのは自動車（トラック）、次が内航海運（国内の船）。鉄道の割合は小さい。</div>
+</li><li class="q" data-n="648">
+<div class="qt"><span class="no">Q648</span>物の輸出入ではなく、旅行（観光）や運輸、特許などの使用料のやりとりを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A648</span>サービス貿易。</div>
+</li><li class="q" data-n="649">
+<div class="qt"><span class="no">Q649</span>EU加盟国のうち、共通通貨ユーロを導入していない国の例を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A649</span>デンマーク、スウェーデン、ポーランド、チェコ、ハンガリーなど。</div>
+</li><li class="q" data-n="650">
+<div class="qt"><span class="no">Q650</span>インターネット通販の拡大で、大型の物流センターが高速道路のインターチェンジ付近に多く建設されている。その理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A650</span>全国や大都市圏へトラックで速く配送でき、広い土地も得やすいから。</div>
+</li><li class="q" data-n="651">
+<div class="qt"><span class="no">Q651</span>2023年末から、アジアとヨーロッパを結ぶ多くの貨物船がスエズ運河を避けてアフリカ南端を回るようになった。その理由と、迂回による影響を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A651</span>イエメンの武装勢力が紅海を通る商船を攻撃するようになったから。喜望峰回りは距離が長くなり、輸送の日数と燃料費、運賃が増えた。</div>
+</li></ol></section><section id="s31" data-field="地誌" data-part="add2"><h2>31. 地誌 その3（Q652〜Q686）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="652">
+<div class="qt"><span class="no">Q652</span>韓国の経済成長を担ってきた、多くの業種にまたがる巨大な企業グループを何というか。韓国の主な輸出品を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A652</span>財閥（チェボル）。半導体などの電子部品、自動車（ほかに船舶、石油製品など）。</div>
+</li><li class="q" data-n="653">
+<div class="qt"><span class="no">Q653</span>香港がイギリスから中国に返還されたのは何年か。返還後に適用された、中国本土とは異なる制度を一定期間認める方式を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A653</span>1997年。一国二制度。</div>
+</li><li class="q" data-n="654">
+<div class="qt"><span class="no">Q654</span>長江の中流に建設された世界最大級のダムを何というか。建設の主な目的と、建設で生じた問題を1つずつ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A654</span>三峡ダム。洪水の防止と水力発電（ほかに水運の改善）。100万人以上が移住を強いられたこと、水質の悪化や生態系への影響など。</div>
+</li><li class="q" data-n="655">
+<div class="qt"><span class="no">Q655</span>中国で、水が豊富な長江の水を、水不足の華北へ運ぶ事業を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A655</span>南水北調。</div>
+</li><li class="q" data-n="656">
+<div class="qt"><span class="no">Q656</span>モンゴルの主な輸出品と、最大の輸出相手国を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A656</span>石炭や銅などの鉱産資源。最大の輸出相手国は中国。</div>
+</li><li class="q" data-n="657">
+<div class="qt"><span class="no">Q657</span>タイの首都バンコクを流れ、下流に広い三角州をつくって稲作の中心地となっている川は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A657</span>チャオプラヤ川。</div>
+</li><li class="q" data-n="658">
+<div class="qt"><span class="no">Q658</span>フィリピンで、国の経済を支える大きな柱となっている、海外で働く人々からの収入は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A658</span>海外で働く人々（出稼ぎ労働者）からの送金。中東の産油国や欧米などで、家事労働者や看護師、船員として働く人が多い。</div>
+</li><li class="q" data-n="659">
+<div class="qt"><span class="no">Q659</span>ベトナムの北部と南部で、稲作が盛んな2つの三角州と、それをつくった川をそれぞれ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A659</span>北部は紅河（ホン川）デルタ、南部はメコン川のメコンデルタ。</div>
+</li><li class="q" data-n="660">
+<div class="qt"><span class="no">Q660</span>国土が狭く水資源の乏しいシンガポールが、水を確保するために行っていることを3つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A660</span>マレーシアからの水の輸入、海水の淡水化、下水を高度に処理した再生水の利用（ほかに雨水をためる貯水池）。</div>
+</li><li class="q" data-n="661">
+<div class="qt"><span class="no">Q661</span>2002年にインドネシアから独立した東南アジアの国はどこか。国民の多くが信仰する宗教と、その理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A661</span>東ティモール。カトリック。長くポルトガルの植民地だったから。2025年にASEANに加盟した。</div>
+</li><li class="q" data-n="662">
+<div class="qt"><span class="no">Q662</span>1947年にイギリス領インドが、インドとパキスタンに分かれて独立した理由は何か。1971年にパキスタンから独立した国も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A662</span>宗教の違い。ヒンドゥー教徒が多い地域がインド、イスラームを信仰する人が多い地域がパキスタンとして独立した。1971年に東パキスタンがバングラデシュとして独立した。</div>
+</li><li class="q" data-n="663">
+<div class="qt"><span class="no">Q663</span>バングラデシュの輸出の大部分を占める工業製品は何か。その工業が発達した理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A663</span>衣類（縫製品）。賃金が安く、多くの労働力が得られるから。</div>
+</li><li class="q" data-n="664">
+<div class="qt"><span class="no">Q664</span>ヒマラヤ山脈の南にあるブータンが、隣のインドに輸出している主な商品は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A664</span>水力発電でつくった電力。</div>
+</li><li class="q" data-n="665">
+<div class="qt"><span class="no">Q665</span>サウジアラビアなど湾岸の国々で、飲み水や生活用水の多くを得ている方法は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A665</span>海水を真水に変える海水淡水化（大量のエネルギーを使い、石油や天然ガスの収入がそれを支える）。</div>
+</li><li class="q" data-n="666">
+<div class="qt"><span class="no">Q666</span>イスラエルで、乾燥地の農業に広く使われている、管から作物の根元に少しずつ水をたらす灌漑の方法を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A666</span>点滴灌漑（ドリップ灌漑）。少ない水で栽培でき、塩類集積も起こりにくい。</div>
+</li><li class="q" data-n="667">
+<div class="qt"><span class="no">Q667</span>コーヒーの木の原産地とされるアフリカの国はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A667</span>エチオピア。</div>
+</li><li class="q" data-n="668">
+<div class="qt"><span class="no">Q668</span>ナイジェリアの3つの大きな民族と、それぞれが主に住む地域を答えよ。1991年に首都を移した理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A668</span>北部のハウサ人（イスラームが多い）、南西部のヨルバ人、南東部のイボ人（キリスト教が多い）。民族の対立を和らげ、国土の中央に首都を置くため、海岸のラゴスから中部のアブジャに移した。</div>
+</li><li class="q" data-n="669">
+<div class="qt"><span class="no">Q669</span>ガーナでボルタ川に建設されたダムの電力を使って発達した工業は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A669</span>アルミニウムの精錬（大量の電力を使う）。</div>
+</li><li class="q" data-n="670">
+<div class="qt"><span class="no">Q670</span>アフリカ南部のボツワナの経済を支えてきた鉱産資源は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A670</span>ダイヤモンド。</div>
+</li><li class="q" data-n="671">
+<div class="qt"><span class="no">Q671</span>アフリカ北西部のモロッコ・アルジェリア・チュニジアをまとめて何と呼ぶか。この地域で主に使われる言語を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A671</span>マグレブ（マグリブ）。アラビア語とフランス語（フランスの植民地だった）。先住のベルベル人の言語も使われる。</div>
+</li><li class="q" data-n="672">
+<div class="qt"><span class="no">Q672</span>アフリカの鉄道の多くが、内陸から海岸の港へ向かって一直線に走り、国どうしを結ぶ路線が少ない理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A672</span>植民地時代に、内陸の鉱山や農園でとれた鉱産資源や農産物を、本国へ運び出すために港まで建設されたから。</div>
+</li><li class="q" data-n="673">
+<div class="qt"><span class="no">Q673</span>EU最大の農業国はどこか。その国の主な輸出農産物も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A673</span>フランス。小麦（ほかにワインなど）。</div>
+</li><li class="q" data-n="674">
+<div class="qt"><span class="no">Q674</span>ドイツやイギリスなど北西ヨーロッパの人々が、夏に地中海沿岸を多く訪れる理由を、気候の違いから説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A674</span>北西ヨーロッパは夏も涼しく日照が少ないが、地中海沿岸は夏に晴天が続いて乾燥し、日差しが強いから（夏のバカンスで多くの人が訪れる）。</div>
+</li><li class="q" data-n="675">
+<div class="qt"><span class="no">Q675</span>EUに加盟していないアルプスの永世中立国はどこか。その国で盛んな工業を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A675</span>スイス。時計などの精密機械工業、医薬品工業。</div>
+</li><li class="q" data-n="676">
+<div class="qt"><span class="no">Q676</span>ノルウェーがEUに加盟していない理由を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A676</span>漁業や農業をEUの共通の政策から守るため。北海油田の石油・天然ガスの収入があり、加盟しなくても経済的に困らないため。ほかに国民投票で加盟が否決されたこと。</div>
+</li><li class="q" data-n="677">
+<div class="qt"><span class="no">Q677</span>EU加盟国の中で、発電を特に石炭に多く頼ってきた東ヨーロッパの国はどこか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A677</span>ポーランド。</div>
+</li><li class="q" data-n="678">
+<div class="qt"><span class="no">Q678</span>世界で最も深い湖はどこか。その湖がある国と地域も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A678</span>バイカル湖（ロシアの東シベリア）。水深は約1,700mで世界最深。</div>
+</li><li class="q" data-n="679">
+<div class="qt"><span class="no">Q679</span>ロシアの人口の多くは、国土のどの部分に集中しているか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A679</span>ウラル山脈より西のヨーロッパロシア（特にモスクワ周辺など）。気候が比較的温和で、古くから開発が進み、工業や交通が集まっているから。シベリアでは主にシベリア鉄道沿いに都市が並ぶ。</div>
+</li><li class="q" data-n="680">
+<div class="qt"><span class="no">Q680</span>アメリカ合衆国の人口の重心（人口の中心）は、20世紀以降どの方向に移動してきたか。理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A680</span>西と南（南西）へ移動してきた。西部の開拓が進み、温暖なサンベルトに工業や人口が移ってきたから。</div>
+</li><li class="q" data-n="681">
+<div class="qt"><span class="no">Q681</span>1959年に開通し、五大湖から大西洋まで大型船が航行できるようにした水路を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A681</span>セントローレンス海路。</div>
+</li><li class="q" data-n="682">
+<div class="qt"><span class="no">Q682</span>カナダの人口の多くが、アメリカ合衆国との国境に近い南部に住んでいる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A682</span>北部ほど寒さが厳しく、農業や生活に適した土地が南部に限られるから。アメリカとの経済的な結びつきも強い。</div>
+</li><li class="q" data-n="683">
+<div class="qt"><span class="no">Q683</span>メキシコの首都メキシコシティの立地の特徴と、地盤沈下や地震の被害が大きくなりやすい理由を答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A683</span>標高約2,200mの高原にあり、低緯度でも過ごしやすい。かつての湖を埋め立てた軟らかい地盤の上にあり、地下水のくみ上げで地盤沈下し、地震のゆれも大きくなりやすい。</div>
+</li><li class="q" data-n="684">
+<div class="qt"><span class="no">Q684</span>日本以外で日系人が最も多く住む国はどこか。多く住む都市も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A684</span>ブラジル。サンパウロ。</div>
+</li><li class="q" data-n="685">
+<div class="qt"><span class="no">Q685</span>アルゼンチンの住民の多くがヨーロッパ系である理由を説明せよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A685</span>19世紀後半から20世紀初めにかけて、イタリアやスペインなどから多くの移民がパンパの農牧業や都市の仕事を求めて移り住み、先住民は少なかったから。</div>
+</li><li class="q" data-n="686">
+<div class="qt"><span class="no">Q686</span>オーストラリアの石炭の主な産地はどの地方か。日本への輸出が多い理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A686</span>東部（クイーンズランド州やニューサウスウェールズ州）。地表近くの炭層を露天掘りで安く大量に採掘でき、品質も良く、日本に比較的近く船で運びやすいから。</div>
+</li></ol></section><section id="s32" data-field="環境問題・持続可能な開発" data-part="add2"><h2>32. 環境問題・持続可能な開発 その2（Q687〜Q701）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="687">
+<div class="qt"><span class="no">Q687</span>地球温暖化への対策のうち、温室効果ガスの排出を減らす対策と、すでに起きている影響や避けられない影響に備える対策を、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A687</span>排出を減らすのは緩和策、影響に備えるのは適応策（堤防のかさ上げ、暑さに強い品種の開発など）。</div>
+</li><li class="q" data-n="688">
+<div class="qt"><span class="no">Q688</span>温室効果ガスの排出量と、森林などによる吸収量を差し引きゼロにすることを何というか。日本はそれを何年までに実現する目標を掲げているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A688</span>カーボンニュートラル（脱炭素）。2050年まで。</div>
+</li><li class="q" data-n="689">
+<div class="qt"><span class="no">Q689</span>生活排水や肥料に含まれる窒素やリンが湖や内湾に流れ込み、プランクトンが大量に増えることを何というか。その結果、海面が赤く変色して魚が死ぬ現象を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A689</span>富栄養化。赤潮（淡水の湖ではアオコ）。</div>
+</li><li class="q" data-n="690">
+<div class="qt"><span class="no">Q690</span>地下水をくみ上げすぎると起きる現象は何か。日本でこの問題が深刻だった地域と、おさまった理由も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A690</span>地盤沈下。東京の東部（江東区など）や大阪の臨海部、濃尾平野など。工業用水や生活用水のための地下水のくみ上げを法律や条例で規制したので、おさまってきた。</div>
+</li><li class="q" data-n="691">
+<div class="qt"><span class="no">Q691</span>1990年代に、中国の黄河で下流まで水が流れない日が続いた現象を何というか。原因も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A691</span>断流。上流や中流での灌漑用水や工業用水、生活用水の取水が増えたことと、降水量の少なさ。</div>
+</li><li class="q" data-n="692">
+<div class="qt"><span class="no">Q692</span>海水温の上昇などで、サンゴが共生する藻を失って白くなり、死んでしまうこともある現象を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A692</span>サンゴの白化（白化現象）。</div>
+</li><li class="q" data-n="693">
+<div class="qt"><span class="no">Q693</span>人間の活動によって、もともといなかった地域に持ち込まれた生物を何というか。生態系への影響の例も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A693</span>外来生物（外来種）。在来の生物を食べたり、すみかやえさを奪ったりして減らす。例：オーストラリアに持ち込まれたウサギが増えて草地を荒らした。</div>
+</li><li class="q" data-n="694">
+<div class="qt"><span class="no">Q694</span>温室効果ガスの排出に値段をつけて削減を促す仕組みのうち、排出量に応じて税をかけるものと、排出できる枠を企業や国の間で売り買いするものを、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A694</span>炭素税（環境税）と排出量取引。</div>
+</li><li class="q" data-n="695">
+<div class="qt"><span class="no">Q695</span>地球温暖化について科学的な知見を評価し、報告書をまとめている国連の組織を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A695</span>IPCC（気候変動に関する政府間パネル）。</div>
+</li><li class="q" data-n="696">
+<div class="qt"><span class="no">Q696</span>地球温暖化で海面が上昇する理由を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A696</span>海水の温度が上がって膨張する（熱膨張）こと。陸上の氷河や氷床がとけて海に流れ込むこと。</div>
+</li><li class="q" data-n="697">
+<div class="qt"><span class="no">Q697</span>オゾン層を壊すフロンに代わって使われるようになった代替フロンには、どのような問題があるか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A697</span>オゾン層は壊さないが、強い温室効果があり、地球温暖化を進める。</div>
+</li><li class="q" data-n="698">
+<div class="qt"><span class="no">Q698</span>ごみを減らすための3Rとは何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A698</span>リデュース（ごみを減らす）、リユース（くり返し使う）、リサイクル（資源として再生利用する）。</div>
+</li><li class="q" data-n="699">
+<div class="qt"><span class="no">Q699</span>ダムや道路など大規模な開発を行う前に、それが環境に与える影響を調査・予測・評価することを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A699</span>環境アセスメント（環境影響評価）。</div>
+</li><li class="q" data-n="700">
+<div class="qt"><span class="no">Q700</span>食料の重さと輸送距離をかけ合わせた指標を何というか。この値を小さくするために、地域で生産したものを地域で消費する取り組みを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A700</span>フードマイレージ。地産地消。</div>
+</li><li class="q" data-n="701">
+<div class="qt"><span class="no">Q701</span>1972年にユネスコの総会で採択された、人類共通の貴重な自然や文化を守るための条約を何というか。この条約で登録されるものの3つの種類も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A701</span>世界遺産条約。文化遺産・自然遺産・複合遺産。</div>
+</li></ol></section><section id="s33" data-field="地図・GIS・地域調査・防災" data-part="add2"><h2>33. 地図・GIS・地域調査・防災 その3（Q702〜Q716）</h2>
+<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+<ol class="qs"><li class="q" data-n="702">
+<div class="qt"><span class="no">Q702</span>地形図のように、さまざまな情報を総合的に表した地図と、土地利用図や人口分布図のように特定のテーマを表した地図を、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A702</span>一般図と主題図。</div>
+</li><li class="q" data-n="703">
+<div class="qt"><span class="no">Q703</span>経線が正弦曲線になる正積図法で、低緯度のひずみが小さく、アフリカや南アメリカの地図に使われるものを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A703</span>サンソン図法。高緯度のひずみを小さくしたモルワイデ図法と組み合わせたのがグード図法（ホモロサイン図法）。</div>
+</li><li class="q" data-n="704">
+<div class="qt"><span class="no">Q704</span>地域を同じ大きさの網の目（四角形の区画）に区切り、区画ごとの統計値を色分けして表した地図を何というか。市町村ごとの階級区分図と比べた利点も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A704</span>メッシュマップ。区画の大きさが同じなので、面積の違う市町村の境界に左右されずに、分布のかたよりを細かく比べられる。</div>
+</li><li class="q" data-n="705">
+<div class="qt"><span class="no">Q705</span>GISで扱うデータのうち、画像のように小さな四角形（画素）の集まりで表すものと、点・線・面の形と位置で表すものを、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A705</span>ラスタデータとベクタデータ。</div>
+</li><li class="q" data-n="706">
+<div class="qt"><span class="no">Q706</span>GISで、ある施設や道路などから一定の距離の範囲を描き、その中に含まれるものを調べる分析を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A706</span>バッファ分析（バッファリング）。例：駅から500m以内に住む人の数を調べる。</div>
+</li><li class="q" data-n="707">
+<div class="qt"><span class="no">Q707</span>国土交通省がウェブで公開している、洪水・土砂災害・高潮・津波などの危険な範囲を1つの地図に重ねて見られるサイトを何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A707</span>ハザードマップポータルサイト（「重ねるハザードマップ」）。</div>
+</li><li class="q" data-n="708">
+<div class="qt"><span class="no">Q708</span>静岡県の駿河湾から九州の東の沖にかけて延びる海底のくぼみで、近い将来に巨大地震の発生が心配されている場所を何というか。その地震で想定される主な被害を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A708</span>南海トラフ。強いゆれによる建物の倒壊と、太平洋沿岸の広い範囲をおそう大津波（ほかに火災や液状化など）。</div>
+</li><li class="q" data-n="709">
+<div class="qt"><span class="no">Q709</span>大雨などのとき、自治体が出す避難情報は何段階の警戒レベルで示されるか。危険な場所にいる人が全員避難すべきなのは、警戒レベルいくつか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A709</span>5段階。警戒レベル4（避難指示）で全員避難する。レベル5（緊急安全確保）はすでに災害が起きているか切迫した状態で、命を守る行動をとる。</div>
+</li><li class="q" data-n="710">
+<div class="qt"><span class="no">Q710</span>緊急地震速報はどのような仕組みで、強いゆれが来る前に知らせているか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A710</span>震源に近い地震計で、先に伝わる小さなゆれ（P波）をとらえ、震源や規模を素早く推定して、後から来る大きなゆれ（S波）が届く前に知らせる。</div>
+</li><li class="q" data-n="711">
+<div class="qt"><span class="no">Q711</span>洪水のとき、川からあふれた水を一時的にためて下流の水位を下げるため、川沿いに設けられた広い土地を何というか。栃木・群馬・埼玉・茨城の4県にまたがる代表例も答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A711</span>遊水地。渡良瀬遊水地。</div>
+</li><li class="q" data-n="712">
+<div class="qt"><span class="no">Q712</span>土砂災害のうち、急な斜面が突然くずれ落ちるものと、斜面の一部がゆっくりと広い範囲でずれ動くものを、それぞれ何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A712</span>がけ崩れ（急傾斜地の崩壊）と地すべり。</div>
+</li><li class="q" data-n="713">
+<div class="qt"><span class="no">Q713</span>火山の噴火で降った火山灰が、くらしや交通に与える影響を2つ答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A713</span>航空機のエンジンを傷めるので空港や航空路が使えなくなる。道路や線路に積もって交通を止める、農作物を傷める、停電や水道の汚れの原因になる、など。</div>
+</li><li class="q" data-n="714">
+<div class="qt"><span class="no">Q714</span>国土地理院が作成し、旧河道や自然堤防、後背湿地など、水害に関係する土地のでき方を示した地図を何というか。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A714</span>治水地形分類図。</div>
+</li><li class="q" data-n="715">
+<div class="qt"><span class="no">Q715</span>大雨のとき、地下街や地下鉄の駅などの地下空間が特に危険になる理由は何か。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A715</span>地上の浸水が階段などから一気に流れ込み、短い時間で水位が上がるから。ドアが水圧で開かなくなったり、地上の様子がわからず避難が遅れたりする。</div>
+</li><li class="q" data-n="716">
+<div class="qt"><span class="no">Q716</span>夏の間だけ時計を1時間進める制度を何というか。この制度を取り入れている地域の例と、その時期にその地域と日本との時差がどう変わるかを答えよ。</div>
+<div class="ctl"><button class="show" type="button">答えを見る</button><span class="mark"><button class="ok" type="button" title="できた">○</button><button class="ng" type="button" title="できなかった">×</button></span></div>
+<div class="ans" hidden><span class="no">A716</span>サマータイム（夏時間、デイライトセービングタイム）。ヨーロッパやアメリカ合衆国の多くの州など。その期間は日本との時差が1時間小さくなる（例：ロンドンは日本との時差が9時間から8時間になる）。</div>
 </li></ol></section>
 <section class="src"><h2 id="sources">出典</h2><p>統計の順位は、以下の資料を2026年12月に確認した。</p>
 <ul>
@@ -1789,6 +3104,13 @@ ol.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 <li><a href="https://www.nippon.com/ja/news/yjj2026101600225/" target="_blank" rel="noopener">nippon.com（出入国在留管理庁の発表）</a>（在留外国人）</li>
 <li><a href="https://www.jnto.go.jp/news/press/20260121_monthly.html" target="_blank" rel="noopener">日本政府観光局（JNTO）</a>（訪日外国人旅行者数）</li>
 <li><a href="https://www.customs.go.jp/toukei/shinbun/trade-st/2025/2025_117.html" target="_blank" rel="noopener">財務省貿易統計</a>（日本の貿易相手国）</li>
+<li><a href="https://population.un.org/wup/publications/Files/WUP2018-KeyFacts.pdf" target="_blank" rel="noopener">国連「世界都市化予測」2018年版 Key Facts</a>（世界・地域の都市人口率、メガシティ、最大の都市）</li>
+<li>国連「世界都市化予測」2025年版：<a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_key_messages_wup_2025.pdf" target="_blank" rel="noopener">要点（Key Messages）</a>・<a href="https://desapublications.un.org/un-desa-voice/feature/december-2025/latest-urbanization-data-reveal-worlds-most-populous-cities" target="_blank" rel="noopener">国連経済社会局の解説</a>（都市化度による都市・町・農村の割合、各国定義の合計58％、ジャカルタなど最大の都市、メガシティの数）</li>
+<li><a href="https://www.indexmundi.com/factbook/fields/urbanization" target="_blank" rel="noopener">CIA『World Factbook』の都市人口率（Index Mundi経由、2021年値）</a>（各国の都市人口率）</li>
+<li><a href="https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS" target="_blank" rel="noopener">世界銀行 World Development Indicators：都市人口率</a>（2025年の値との比較）</li>
+<li><a href="https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2008/T09-10.html" target="_blank" rel="noopener">国立社会保障・人口問題研究所『人口統計資料集2008』表9-10</a>・<a href="https://www.stat.go.jp/data/kokusei/2010/jinsoku/pdf/jinsoku.pdf" target="_blank" rel="noopener">総務省「平成22年国勢調査 人口速報集計」</a>（日本の市部人口の割合）</li>
+<li><a href="https://www.stat.go.jp/data/chiri/map/c_koku/kyokaizu/pdf/r2_gaiyo.pdf" target="_blank" rel="noopener">総務省統計局「令和2年国勢調査 人口集中地区の概要」</a>（人口集中地区の人口と面積）</li>
+<li><a href="https://www.gsi.go.jp/kohokocho/FAQ3.html" target="_blank" rel="noopener">国土地理院「地図と測量のQ&amp;A」</a>（等高線の間隔）</li>
 </ul></section>
 </main>
 <script>

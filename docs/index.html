@@ -54,7 +54,7 @@ td.low{color:var(--bad)}
 <section id="part" role="tabpanel" aria-labelledby="tab-part" hidden>
 <p class="desc">短い時間でできる演習。「一問一答」は頻出知識の確認用で、自分で○×を付けて×だけ解き直せる。「大問」は大問1つ分の演習（演習14）で、独立の判定はまだ受けていない。結果は「通し演習」タブの表にまとめて出る。</p>
 <ul class="cards"><li class="card" data-id="ichimon"><a href="ichimon/"><span class="tag">一問一答</span>
-<span class="name">共テ地理 重要知識一問一答</span><span class="meta">416問・10分野・答えはタップで表示</span>
+<span class="name">共テ地理 重要知識一問一答</span><span class="meta">716問・13分野・答えはタップで表示</span>
 <span class="best" id="ichimon-stat">未チェック</span></a></li><li class="card" data-id="14-q1-religion"><a href="14-q1-religion/"><span class="tag">大問</span>
 <span class="name">演習14　第1問　世界の言語・宗教と生活文化</span><span class="meta">4マーク・13点・目標8分</span>
 <span class="best" data-best="14-q1-religion">未挑戦</span><span class="prog" data-prog="14-q1-religion"></span></a></li><li class="card" data-id="14-q1-gis"><a href="14-q1-gis/"><span class="tag">大問</span>
@@ -114,7 +114,7 @@ td.low{color:var(--bad)}
   {
     const ic = get('geo-ichimon-v1', {}), vs = Object.values(ic);
     const ok = vs.filter((v) => v === 'ok').length, ng = vs.filter((v) => v === 'ng').length;
-    if (ok || ng) document.getElementById('ichimon-stat').textContent = '○' + ok + '・×' + ng + '（416問中）';
+    if (ok || ng) document.getElementById('ichimon-stat').textContent = '○' + ok + '・×' + ng + '（716問中）';
   }
   document.querySelectorAll('[data-prog]').forEach((el) => {
     const p = get('geo-progress-v1-' + el.dataset.prog, null);

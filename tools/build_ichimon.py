@@ -7,7 +7,8 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 SRC = os.path.join(ROOT, 'practice', 'ichimon', 'ichimon.md')
 DST = os.path.join(ROOT, 'docs', 'ichimon', 'index.html')
 STORE = 'geo-ichimon-v1'
-BASE_LAST = 116  # Q1〜Q116が最初の基本編、それより後が追加編
+BASE_LAST = 116  # Q1〜Q116が最初の基本編
+ADD_LAST = 416   # Q117〜Q416が追加編、Q417以降が追加編その2（補強つき）
 
 
 def inline(text):
@@ -39,7 +40,7 @@ def parse():
                 part, cur = 'sources', None
             else:
                 part = 'sec'
-                cur = {'title': head, 'qs': []}
+                cur = {'title': head, 'qs': [], 'notes': []}
                 sections.append(cur)
         elif part == 'intro' and line.strip():
             if '「解答・解説」を開いて' in line:
@@ -48,6 +49,9 @@ def parse():
         elif part == 'sources' and line.strip():
             sources.append(line)
         elif part == 'sec':
+            if line.startswith('> '):
+                cur['notes'].append(line[2:].strip())  # 分野の最初の要点まとめ
+                continue
             m = re.match(r'^-\s+\*\*Q(\d+)\*\*\s*(.*)$', line)
             if m:
                 cur['qs'].append({'n': int(m.group(1)), 'q': m.group(2), 'a': ''})
@@ -64,7 +68,7 @@ def field_of(title):
     """'19. 地誌（アジア・アフリカ）（Q367〜Q391）' → '地誌'。'その2' も同じ分野にまとめる。"""
     t = re.sub(r'^\d+\.\s*', '', title)
     t = re.sub(r'（Q\d+〜Q\d+）$', '', t)
-    return t.replace(' その2', '').split('（')[0].strip()
+    return re.sub(r' その\d+$', '', t).split('（')[0].strip()
 
 
 def label_of(title):
@@ -87,6 +91,12 @@ def lines_to_html(lines):
     return '\n'.join(out)
 
 
+def note_html(s):
+    if not s['notes']:
+        return ''
+    return f'<details class="note" open><summary>要点まとめ（先に読む）</summary>{lines_to_html(s["notes"])}</details>\n'
+
+
 def build():
     title, intro, sections, sources = parse()
     allq = [q for s in sections for q in s['qs']]
@@ -97,7 +107,8 @@ def build():
     fields = []
     for s in sections:
         s['field'] = field_of(s['title'])
-        s['part'] = 'base' if max(q['n'] for q in s['qs']) <= BASE_LAST else 'add'
+        top = max(q['n'] for q in s['qs'])
+        s['part'] = 'base' if top <= BASE_LAST else ('add' if top <= ADD_LAST else 'add2')
         if s['field'] not in fields:
             fields.append(s['field'])
     field_opts = ''.join(f'<option value="{html.escape(f)}">{html.escape(f)}</option>' for f in fields)
@@ -112,7 +123,7 @@ def build():
 <div class="ans" hidden><span class="no">A{q['n']}</span>{inline(q['a'])}</div>
 </li>""")
         body.append(f"""<section id="s{i + 1}" data-field="{html.escape(s['field'])}" data-part="{s['part']}"><h2>{html.escape(s['title'])}</h2>
-<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
+{note_html(s)}<p class="sectl"><button class="openall" type="button">この分野の答えを全部開く</button> <span class="sc"></span></p>
 <ol class="qs">{''.join(items)}</ol></section>""")
 
     page = f"""<!doctype html>
@@ -143,6 +154,8 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
 .q.ng .mark .ng{{background:var(--bad);color:#fff;border-color:var(--bad)}}
 .ans{{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}}
 .hide{{display:none}}
+.note{{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15px}}
+.note summary{{cursor:pointer;font-weight:700}} .note ul{{padding-left:1.2em;margin:4px 0}} .note p{{margin:10px 0 2px}}
 .src{{font-size:13px;color:var(--muted)}} .src ul{{padding-left:1.2em}}
 </style>
 <link rel="stylesheet" href="../neo.css">
@@ -153,7 +166,7 @@ ol.qs{{list-style:none;padding:0;margin:0;display:grid;gap:10px}}
 <p>答えは「答えを見る」で開く。開いたら自分で○か×を付けておくと、このブラウザに保存され、あとで×の問題だけを解き直せる。</p></div>
 <div class="bar">
 <label>分野 <select id="field"><option value="">全分野</option>{field_opts}</select></label>
-<label>範囲 <select id="part"><option value="">全問</option><option value="base">Q1〜Q{BASE_LAST}</option><option value="add">Q{BASE_LAST + 1}〜</option></select></label>
+<label>範囲 <select id="part"><option value="">全問</option><option value="base">Q1〜Q{BASE_LAST}</option><option value="add">Q{BASE_LAST + 1}〜Q{ADD_LAST}</option><option value="add2">Q{ADD_LAST + 1}〜</option></select></label>
 <label>表示 <select id="filter"><option value="all">全部</option><option value="ng">×だけ</option><option value="todo">まだ○×なし</option><option value="notok">○以外</option></select></label>
 <button id="closeall" type="button">答えを全部閉じる</button>
 <span id="score"></span>
