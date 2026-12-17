@@ -1,0 +1,217 @@
+{
+ "source": {
+  "fec": "World Bank WDI EG.FEC.RNEW.ZS（IEA ほか）。元リポジトリ tools/data/m10_q1_energy.json（2026-11-30 取得）から写した。",
+  "elc": "World Bank WDI EG.ELC.RNEW.ZS（Renewable electricity output, % of total electricity output）。https://api.worldbank.org/v2/country/.../indicator/EG.ELC.RNEW.ZS?format=json を今回の作業中（2026-12-16）に WebFetch で読み、手で書き写した。",
+  "owid": "Our World in Data energy-data（Energy Institute Statistical Review of World Energy 2025; Ember）。元リポジトリ tools/data/m13_q4_minerals.json の owid（https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv）から写した。other_renewables は水力・風力・太陽光以外の再生可能エネルギー（地熱・バイオマスなど）。"
+ },
+ "fec": {
+  "CHN": {
+   "2000": 29.6,
+   "2021": 15.2
+  },
+  "DEU": {
+   "2000": 3.7,
+   "2021": 17.6
+  },
+  "IND": {
+   "2000": 46.9,
+   "2021": 34.9
+  },
+  "DNK": {
+   "2000": 10.7,
+   "2021": 39.5
+  },
+  "ESP": {
+   "2000": 7.9,
+   "2021": 19
+  },
+  "JPN": {
+   "2000": 3.7,
+   "2021": 8.8
+  },
+  "NOR": {
+   "2000": 60.2,
+   "2021": 61.4
+  },
+  "BRA": {
+   "2000": 42.7,
+   "2021": 46.5
+  }
+ },
+ "elc": {
+  "BRA": {
+   "2000": 89.5,
+   "2021": 77.4
+  },
+  "CHN": {
+   "2000": 16.6,
+   "2021": 28.4
+  },
+  "DEU": {
+   "2000": 6.9,
+   "2021": 39.8
+  },
+  "DNK": {
+   "2000": 15.5,
+   "2021": 79.0
+  },
+  "ESP": {
+   "2000": 16.9,
+   "2021": 47.0
+  },
+  "IND": {
+   "2000": 14.0,
+   "2021": 19.1
+  },
+  "JPN": {
+   "2000": 10.3,
+   "2021": 21.1
+  },
+  "NOR": {
+   "2000": 99.7,
+   "2021": 99.1
+  }
+ },
+ "owid": {
+  "ISL": {
+   "2000": {
+    "electricity_generation": 7.61,
+    "hydro_share_elec": 82.654,
+    "gas_share_elec": 0.0,
+    "coal_share_elec": 0.0,
+    "nuclear_share_elec": 0.0,
+    "other_renewables_share_elec": 17.346,
+    "population": 281293.0
+   },
+   "2024": {
+    "electricity_generation": 19.05,
+    "hydro_share_elec": 70.656,
+    "gas_share_elec": 0.0,
+    "coal_share_elec": 0.0,
+    "nuclear_share_elec": 0.0,
+    "other_renewables_share_elec": 29.239,
+    "population": 393404.0
+   }
+  },
+  "BRA": {
+   "2000": {
+    "electricity_generation": 348.93,
+    "hydro_share_elec": 87.238,
+    "gas_share_elec": 1.166,
+    "coal_share_elec": 3.132,
+    "nuclear_share_elec": 1.734,
+    "other_renewables_share_elec": 2.253,
+    "population": 174018278.0
+   },
+   "2024": {
+    "electricity_generation": 745.72,
+    "hydro_share_elec": 55.411,
+    "gas_share_elec": 6.539,
+    "coal_share_elec": 2.174,
+    "nuclear_share_elec": 2.116,
+    "other_renewables_share_elec": 7.81,
+    "population": 211998565.0
+   }
+  },
+  "CAN": {
+   "2000": {
+    "electricity_generation": 603.82,
+    "hydro_share_elec": 59.084,
+    "gas_share_elec": 5.934,
+    "coal_share_elec": 19.249,
+    "nuclear_share_elec": 11.972,
+    "other_renewables_share_elec": 1.477,
+    "population": 30891800.0
+   },
+   "2024": {
+    "electricity_generation": 636.79,
+    "hydro_share_elec": 53.895,
+    "gas_share_elec": 17.211,
+    "coal_share_elec": 3.948,
+    "nuclear_share_elec": 13.422,
+    "other_renewables_share_elec": 1.544,
+    "population": 39742429.0
+   }
+  },
+  "NOR": {
+   "2000": {
+    "electricity_generation": 142.52,
+    "hydro_share_elec": 99.509,
+    "gas_share_elec": 0.147,
+    "coal_share_elec": 0.028,
+    "nuclear_share_elec": 0.0,
+    "other_renewables_share_elec": 0.182,
+    "population": 4490864.0
+   },
+   "2024": {
+    "electricity_generation": 157.11,
+    "hydro_share_elec": 88.823,
+    "gas_share_elec": 0.936,
+    "coal_share_elec": 0.0,
+    "nuclear_share_elec": 0.0,
+    "other_renewables_share_elec": 0.153,
+    "population": 5576656.0
+   }
+  },
+  "CHN": {
+   "2000": {
+    "electricity_generation": 1355.6,
+    "hydro_share_elec": 16.407,
+    "gas_share_elec": 0.426,
+    "coal_share_elec": 78.213,
+    "nuclear_share_elec": 1.235,
+    "other_renewables_share_elec": 0.187,
+    "population": 1269581174.0
+   },
+   "2024": {
+    "electricity_generation": 10086.88,
+    "hydro_share_elec": 13.426,
+    "gas_share_elec": 3.18,
+    "coal_share_elec": 57.774,
+    "nuclear_share_elec": 4.47,
+    "other_renewables_share_elec": 2.067,
+    "population": 1419321284.0
+   }
+  },
+  "JPN": {
+   "2000": {
+    "electricity_generation": 1099.67,
+    "hydro_share_elec": 7.681,
+    "gas_share_elec": 23.507,
+    "coal_share_elec": 21.665,
+    "nuclear_share_elec": 29.02,
+    "other_renewables_share_elec": 1.465,
+    "population": 127027794.0
+   },
+   "2024": {
+    "electricity_generation": 1016.39,
+    "hydro_share_elec": 7.817,
+    "gas_share_elec": 34.066,
+    "coal_share_elec": 32.185,
+    "nuclear_share_elec": 8.354,
+    "other_renewables_share_elec": 4.469,
+    "population": 123753041.0
+   }
+  },
+  "IND": {
+   "2000": {
+    "electricity_generation": 571.39,
+    "hydro_share_elec": 13.474,
+    "gas_share_elec": 9.794,
+    "coal_share_elec": 68.295,
+    "nuclear_share_elec": 2.76,
+    "other_renewables_share_elec": 0.296,
+    "population": 1057922731.0
+   },
+   "2024": {
+    "electricity_generation": 2036.52,
+    "hydro_share_elec": 7.686,
+    "gas_share_elec": 2.771,
+    "coal_share_elec": 74.534,
+    "nuclear_share_elec": 2.686,
+    "other_renewables_share_elec": 1.093,
+    "population": 1450935785.0
+   }
+  }
+ }
+}
