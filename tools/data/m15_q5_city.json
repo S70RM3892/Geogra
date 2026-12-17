@@ -1,0 +1,21 @@
+{
+ "source": {
+  "paris": "Wikipedia (en) 'Arrondissements of Paris' の表（Area、Population (2017 estimate)、Density (2017)、Peak of population）https://en.wikipedia.org/wiki/Arrondissements_of_Paris 。8区・20区のピーク人口は各区の記事（https://en.wikipedia.org/wiki/8th_arrondissement_of_Paris 、https://en.wikipedia.org/wiki/20th_arrondissement_of_Paris）。2026-12-16 WebFetch で読み、手で書き写した。",
+  "us": "Wikipedia (en) 'Largest cities in the United States by population by decade'（1950年国勢調査）、'List of United States cities by population'（2020年国勢調査、2020年の陸地面積）、'Detroit'・'Houston'・'Phoenix, Arizona' の Historical population 表（いずれも U.S. Census Bureau の国勢調査値）。2026-12-16 WebFetch で読み、手で書き写した。"
+ },
+ "paris": {
+  "パリ中心区（1〜4区）": {"area": 5.59, "pop2017": 100196, "dens": 17924, "peak": "1861年以前"},
+  "8区": {"area": 3.881, "pop2017": 37368, "dens": 9631, "peak": "1891", "peak_pop": 107485},
+  "11区": {"area": 3.666, "pop2017": 147470, "dens": 40183, "peak": "1911"},
+  "15区": {"area": 8.502, "pop2017": 235178, "dens": 27733, "peak": "1962"},
+  "16区": {"area": 16.305, "area_nowood": 7.846, "pop2017": 149500, "dens": 9169, "dens_nowood": 19054, "peak": "1962"},
+  "20区": {"area": 5.984, "pop2017": 191800, "dens": 32052, "peak": "1936", "peak_pop": 208115},
+  "_peak_all": {"1": "before 1861", "2": "before 1861", "3": "before 1861", "4": "before 1861", "5": "1911", "6": "1911", "7": "1926", "8": "1891", "9": "1901", "10": "1881", "11": "1911", "12": "1962", "13": "2005", "14": "1954", "15": "1962", "16": "1962", "17": "1954", "18": "1931", "19": "2005", "20": "1936"}
+ },
+ "detroit": {"1900": 285704, "1910": 465766, "1920": 993678, "1930": 1568662, "1940": 1623452, "1950": 1849568, "1960": 1670144, "1970": 1511482, "1980": 1203368, "1990": 1027974, "2000": 951270, "2010": 713777, "2020": 639111},
+ "us": {
+  "ヒューストン": {"p1950": 596163, "p2020": 2304580, "land2020_km2": 1658.6, "dens2020": 1390},
+  "フェニックス": {"p1950": 106818, "p2020": 1608139, "land2020_km2": 1341.6, "dens2020": 1199},
+  "クリーブランド": {"p1950": 914808, "p2020": 372624, "land2020_km2": 201.2, "dens2020": 1852}
+ }
+}
